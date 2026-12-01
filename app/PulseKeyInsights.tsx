@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { MobileCarousel } from "./MobileCarousel";
 /**
  * Pulse case study — "Key Insights" section (desktop + mobile).
  * Sits right before the Solution section. Same tokens as My Role /
  * Competitor Analysis (white, deep navy, Pulse purple, Inter).
  * Content is exactly the reference; edit the constants below.
  * Rows fade in one after another (once) when the section enters the viewport.
+ * Mobile: the four insights are a swipeable carousel.
  */
 
 /** Section number — consecutive with the other Pulse sections (desktop / mobile differ by the mobile-only Persona label). */
@@ -105,17 +107,22 @@ export function PulseKeyInsightsMobile() {
     <section ref={ref} data-name="Key Insights" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY }}>
       <div style={{ padding: "40px 24px 56px" }}>
         <Label desktop={false} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 30, marginTop: 30 }}>
-          {KEY_INSIGHTS.map((k, i) => (
-            <div key={k.title} style={row(i)}>
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <div style={{ width: 46, height: 40, borderRadius: 10, background: TILE_BG, display: "grid", placeItems: "center", flexShrink: 0, color: PURPLE, fontSize: 19, fontWeight: 800 }}>{num(i)}</div>
-                {/* same type scale as the mobile About section: title 24px, body 16px */}
-                <p style={{ margin: 0, fontSize: 24, lineHeight: "29px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>{k.title}</p>
+        {/* mobile: swipeable carousel, one insight per card (same tile, type and copy) */}
+        <div style={{ marginTop: 30 }}>
+          <MobileCarousel
+            label="Key insights"
+            slideWidth={300}
+            slides={KEY_INSIGHTS.map((k, i) => (
+              <div key={k.title} style={{ boxSizing: "border-box", width: 300, height: 164, padding: 20, borderRadius: 18, background: "#fff", boxShadow: "inset 0 0 0 1.5px #ece6fb", ...row(i) }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <div style={{ width: 46, height: 40, borderRadius: 10, background: TILE_BG, display: "grid", placeItems: "center", flexShrink: 0, color: PURPLE, fontSize: 19, fontWeight: 800 }}>{num(i)}</div>
+                  {/* same type scale as the mobile About section: title 24px, body 16px */}
+                  <p style={{ margin: 0, fontSize: 24, lineHeight: "29px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>{k.title}</p>
+                </div>
+                <p style={{ margin: "14px 0 0", fontSize: 16, lineHeight: "22px", color: NAVY }}>{k.text}</p>
               </div>
-              <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: "22px", color: NAVY }}>{k.text}</p>
-            </div>
-          ))}
+            ))}
+          />
         </div>
       </div>
     </section>

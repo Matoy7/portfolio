@@ -8,14 +8,15 @@
  *
  * Content is exactly the reference. Edit the constants below.
  *
- * Compact cards (one row of four on desktop, a list on mobile). Each shows
- * logo, name and category. On hover (desktop) the name moves up beside the
- * logo and the description replaces the category; on tap (mobile) the name and
- * category give way to the description while the logo stays. Fixed card
+ * Desktop: compact cards in one row of four; each shows logo, name and
+ * category, and on hover the name moves up beside the logo and the
+ * description replaces the category. Mobile: a swipeable carousel, one card at
+ * a time with everything visible. Fixed card
  * sizes, so nothing moves.
  */
 
 import { useState, type CSSProperties } from "react";
+import { MobileCarousel } from "./MobileCarousel";
 import gameAnalyticsLogo from "@/imports/PulseCompetitors/gameanalytics.svg";
 import unityLogo from "@/imports/PulseCompetitors/unity.svg";
 import amplitudeLogo from "@/imports/PulseCompetitors/amplitude.svg";
@@ -178,34 +179,33 @@ export function PulseCompetitorsDesktop() {
 }
 
 // ───────────────────────────── mobile (375 artboard) ─────────────────────────────
-const M = { h: 96, padX: 16, logo: 40 };
+// carousel slide: one competitor per card — logo, name, category and the description, all visible
+const M = { w: 300, h: 170, pad: 18, logo: 40 };
 
-function MobileCard({ c, active, onTap }: { c: (typeof COMPETITORS)[number]; active: boolean; onTap: () => void }) {
-  const right: CSSProperties = { position: "absolute", left: M.padX + M.logo + 14, right: M.padX, top: "50%" };
+function MobileCard({ c }: { c: (typeof COMPETITORS)[number] }) {
   return (
-    <div onClick={onTap} style={{ ...cardShell(active, 18, 1.5), height: M.h }}>
-      <div style={{ position: "absolute", left: M.padX, top: (M.h - M.logo) / 2 }}><Logo c={c} size={M.logo} /></div>
-      <div style={{ ...right, ...hideOnOpen(active), transform: `translateY(-50%) ${active ? "translateY(-8px)" : ""}` }}>
-        <p style={{ margin: 0, fontSize: 18, lineHeight: "22px", fontWeight: 700, letterSpacing: "-0.4px", color: NAVY, whiteSpace: "nowrap" }}>{c.name}</p>
-        <div style={{ marginTop: 6 }}><Pill d={false}>{c.category}</Pill></div>
+    <div style={{ position: "relative", width: M.w, height: M.h, boxSizing: "border-box", padding: M.pad, borderRadius: 18, background: CARD_BG }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <Logo c={c} size={M.logo} />
+        <div style={{ minWidth: 0 }}>
+          <p style={{ margin: 0, fontSize: 18, lineHeight: "22px", fontWeight: 700, letterSpacing: "-0.4px", color: NAVY, whiteSpace: "nowrap" }}>{c.name}</p>
+          <div style={{ marginTop: 6 }}><Pill d={false}>{c.category}</Pill></div>
+        </div>
       </div>
-      <p style={{ ...right, margin: 0, fontSize: 13, lineHeight: "19px", color: NAVY, ...showOnOpen(active), transform: `translateY(-50%) ${active ? "" : "translateY(8px)"}` }}>{c.text}</p>
+      <p style={{ margin: "14px 0 0", fontSize: 13, lineHeight: "19px", color: NAVY }}>{c.text}</p>
     </div>
   );
 }
 
 export function PulseCompetitorsMobile() {
-  const [open, setOpen] = useState<number | null>(null);
   return (
     <section data-name="Competitor Analysis" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY }}>
       <div style={{ padding: "40px 24px 56px" }}>
         <Label size="mobile" />
         <h2 style={{ margin: "24px 0 0", fontSize: 28, lineHeight: "34px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>{COMPETITORS_HEADING}</h2>
         <div style={{ width: 40, height: 4, borderRadius: 4, background: PURPLE, marginTop: 14 }} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 24 }}>
-          {COMPETITORS.map((c, i) => (
-            <MobileCard key={c.name} c={c} active={open === i} onTap={() => setOpen((cur) => (cur === i ? null : i))} />
-          ))}
+        <div style={{ marginTop: 24 }}>
+          <MobileCarousel label="Key players in the market" slideWidth={M.w} slides={COMPETITORS.map((c) => <MobileCard key={c.name} c={c} />)} />
         </div>
       </div>
     </section>

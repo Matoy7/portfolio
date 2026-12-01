@@ -1,5 +1,6 @@
-import { useEffect, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { TabletFrame, Screen, tabletFrameMetrics } from "./DeviceFrame";
+import { useLightbox } from "./Enlargeable";
 
 /**
  * Shared "sliding drawer" section used by the Pulse case study
@@ -72,9 +73,12 @@ export function DrawerSection({
   alt,
   g,
   background = "#fff",
+  lightboxWhenOpen = false,
   children,
 }: {
   name: string;
+  /** mobile: once pulled out, tapping the screen opens it in the full-screen lightbox */
+  lightboxWhenOpen?: boolean;
   /** the character on her own (transparent), on the `g.src` canvas */
   figure: string;
   /** the original screenshot shown in the tablet */
@@ -98,7 +102,20 @@ export function DrawerSection({
   const W0 = g.src.w * s;
   const H0 = g.src.h * s;
   const dev = { left: g.device.x * s, top: g.device.y * s, width: g.device.w * s, height: g.device.h * s };
-  const toggle = () => setOpen((o) => !o);
+  const hitRef = useRef<HTMLDivElement>(null);
+  const screenRatio = (g.device.w - 2 * g.bezel) / (g.device.h - 2 * g.bezel);
+  const lb = useLightbox(alt, (w) => {
+    const sw = w / 1.0604;
+    return (
+      <TabletFrame screenW={sw} screenH={sw / screenRatio}>
+        <Screen src={screen} alt={alt} />
+      </TabletFrame>
+    );
+  });
+  const toggle = () => {
+    if (open && lightboxWhenOpen && hitRef.current) lb.open(hitRef.current);
+    else setOpen((o) => !o);
+  };
   const onKey = (e: ReactKeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -171,6 +188,7 @@ export function DrawerSection({
 
           {/* the screen is the control: click to pull it out, click again to put it back */}
           <div
+            ref={hitRef}
             role="button"
             tabIndex={0}
             aria-expanded={open}
@@ -186,6 +204,7 @@ export function DrawerSection({
           />
         </div>
       </div>
+      {lb.node}
     </section>
   );
 }

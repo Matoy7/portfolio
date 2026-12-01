@@ -1,3 +1,4 @@
+import { EnlargeableImage } from "@/app/Enlargeable";
 import { PopularScreensDevice } from "@/app/PulsePopularScreens";
 import svgPaths from "./svg-c32dezqy18";
 import imgHero from "./cda0dcc5318739a22109aab6981c133a358108c2.png";
@@ -20,9 +21,10 @@ import { PulseKeyInsightsDesktop } from "@/app/PulseKeyInsights";
 function Hero() {
   return (
     <div className="content-stretch flex flex-col h-[1099px] items-start pb-[97px] pl-[452px] pr-[1173px] pt-[118px] relative shrink-0 w-[1920px]" data-name="hero">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* tap / click to enlarge (original 3840 × 2198 file) */}
+      <EnlargeableImage src={imgHero} aspect={3840 / 2198} label="Pulse dashboard on a tablet" style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
         <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgHero} />
-      </div>
+      </EnlargeableImage>
       <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-semibold leading-[25.803px] left-[1212px] not-italic text-[#2f2661] text-[22px] top-[1032px] tracking-[-0.172px] whitespace-nowrap" dir="auto">
         UX/UI Case Study • Dashboard App • Yotam Eliraz
       </p>
@@ -10928,7 +10930,9 @@ function Frame11() {
 function Frame10() {
   return (
     <div className="content-stretch flex h-[1623px] items-start justify-center relative shrink-0 w-full">
-      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame39} />
+      <EnlargeableImage src={imgFrame39} aspect={1920 / 1732} label="Pulse Retentions screen on a tablet" style={{ position: "absolute", inset: 0 }}>
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame39} />
+      </EnlargeableImage>
       <Frame11 />
     </div>
   );

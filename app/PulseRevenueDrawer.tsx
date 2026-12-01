@@ -61,7 +61,7 @@ export const REVENUE_MOBILE_GEOMETRY: DrawerGeometry = {
 
 export function PulseRevenueDrawerMobile({ children }: { children: ReactNode }) {
   return (
-    <DrawerSection name="Revenue" figure={figure} screen={screen} alt="Pulse Revenue screen with a character sitting on the tablet" g={REVENUE_MOBILE_GEOMETRY}>
+    <DrawerSection name="Revenue" figure={figure} screen={screen} alt="Pulse Revenue screen with a character sitting on the tablet" g={REVENUE_MOBILE_GEOMETRY} lightboxWhenOpen>
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "64px 24px 0" }}>{children}</div>
     </DrawerSection>
   );

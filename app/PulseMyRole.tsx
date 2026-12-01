@@ -1,7 +1,11 @@
 import { RoleCard, GRID_DESKTOP as G, GRID_MOBILE as GM } from "./PulseRoleBento";
+import { MobileCarousel } from "./MobileCarousel";
 
-const M_SCALE = 327 / GM.width;
-const M_HEIGHT = 6 * GM.cellH + 5 * GM.gap;
+// mobile carousel slide: the same cell, drawn in design units and scaled to 300px wide
+const SLIDE_W = 300;
+const CELL_W = 600;
+const CELL_H = 250;
+const M_SCALE = SLIDE_W / CELL_W;
 
 /**
  * Pulse case study — "My Role" section (desktop + mobile).
@@ -154,27 +158,19 @@ export function PulseMyRoleMobile() {
           ))}
         </div>
 
-        {/* same cells, one column, scaled from design units to the 327px column */}
-        <div style={{ position: "relative", width: 327, height: M_HEIGHT * M_SCALE, marginTop: 28 }}>
-          <div style={{ position: "absolute", left: 0, top: 0, width: GM.width, height: M_HEIGHT, transform: `scale(${M_SCALE})`, transformOrigin: "top left" }}>
-            {MY_ROLE_AREAS.map((a, i) => {
-              return (
-                <div key={a.title} style={{ position: "absolute", left: 0, top: i * (GM.cellH + GM.gap) }}>
-                  <RoleCard
-                    index={i}
-                    title={a.title}
-                    text={a.text}
-                    w={GM.width}
-                    h={GM.cellH}
-                    pad={GM.pad}
-                    titleSize={GM.titleSize}
-                    descSize={GM.descSize}
-                    indexSize={GM.indexSize}
-                  />
+        {/* mobile: the same cells as a swipeable carousel (one at a time, next one peeking) */}
+        <div style={{ marginTop: 28 }}>
+          <MobileCarousel
+            label="My role"
+            slideWidth={SLIDE_W}
+            slides={MY_ROLE_AREAS.map((a, i) => (
+              <div key={a.title} style={{ position: "relative", width: SLIDE_W, height: CELL_H * M_SCALE }}>
+                <div style={{ position: "absolute", left: 0, top: 0, transform: `scale(${M_SCALE})`, transformOrigin: "top left" }}>
+                  <RoleCard index={i} title={a.title} text={a.text} w={CELL_W} h={CELL_H} pad={GM.pad} titleSize={GM.titleSize} descSize={GM.descSize} indexSize={GM.indexSize} />
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            ))}
+          />
         </div>
       </div>
     </section>

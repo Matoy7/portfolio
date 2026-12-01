@@ -1,3 +1,4 @@
+import { Enlargeable, EnlargeableImage } from "@/app/Enlargeable";
 import { PopularScreensDevice } from "@/app/PulsePopularScreens";
 import { PulseKpiArt } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawerMobile } from "@/app/PulseRevenueDrawer";
@@ -21,7 +22,9 @@ import { PulseKeyInsightsMobile } from "@/app/PulseKeyInsights";
 function Frame6() {
   return (
     <div className="h-[600px] relative shrink-0 w-full">
-      <img alt="" className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame51} />
+      <EnlargeableImage src={imgFrame51} aspect={976 / 1611} label="Pulse dashboard on a phone" style={{ position: "absolute", inset: 0, zIndex: 1 }}>
+        <img alt="" className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame51} />
+      </EnlargeableImage>
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full" />
     </div>
   );
@@ -5776,7 +5779,9 @@ function ImagePrimaryKpiView() {
   // same character + premium tablet frame as desktop 08 (app/PulseKpiDrawer)
   return (
     <div className="relative shrink-0 w-full" data-name="Image (Primary KPI view)">
-      <PulseKpiArt width={343} />
+      <Enlargeable label="Pulse dashboard with the highlighted retention-rate KPI" render={(w) => <PulseKpiArt width={w} />}>
+        <PulseKpiArt width={343} />
+      </Enlargeable>
     </div>
   );
 }
@@ -5855,9 +5860,9 @@ function Container164() {
 function ImageRetentionAnalyticsView() {
   return (
     <div className="h-[362.984px] relative shrink-0 w-full" data-name="Image (Retention analytics view)">
-      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
+      <EnlargeableImage src={imgImageRetentionAnalyticsView} aspect={1920 / 1732} label="Pulse Retentions screen on a tablet" style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
         <img alt="" className="absolute h-[134.54%] left-[-19.73%] max-w-none top-[-36.56%] w-[144.36%]" src={imgImageRetentionAnalyticsView} />
-      </div>
+      </EnlargeableImage>
     </div>
   );
 }
