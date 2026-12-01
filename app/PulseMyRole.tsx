@@ -48,11 +48,14 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const abs = (s: React.CSSProperties): React.CSSProperties => ({ position: "absolute", margin: 0, ...s });
 
-function Crumb({ size }: { size: number }) {
+/** Same label as every other Pulse section ("01 / About", "03 / Problem" …). */
+function Label({ desktop }: { desktop: boolean }) {
   return (
-    <p style={{ margin: 0, fontSize: size, lineHeight: 1.2, color: NAVY, whiteSpace: "nowrap" }}>
-      <span style={{ color: PURPLE, fontWeight: 500 }}>{MY_ROLE_NUMBER}</span> / My Role
-    </p>
+    <div style={{ display: "flex", alignItems: "center", gap: desktop ? 11.073 : 8, lineHeight: desktop ? "41.621px" : "20px" }}>
+      <span style={{ color: "#7b5cf6", fontSize: desktop ? 27.747 : 16, fontWeight: 500, letterSpacing: desktop ? "0.5549px" : "0.7px" }}>{MY_ROLE_NUMBER}</span>
+      <span style={{ color: "#b9b4cf", fontSize: desktop ? 27.747 : 14 }}>/</span>
+      <span style={{ color: NAVY, fontSize: desktop ? 28 : 16, letterSpacing: desktop ? "0.5549px" : "1.4px", textTransform: desktop ? "none" : "uppercase" }}>My Role</span>
+    </div>
   );
 }
 
@@ -79,7 +82,7 @@ function Area({
       onClick={onTap}
       style={{
         boxSizing: "border-box",
-        minHeight: d ? 135 : 64,
+        ...(d ? { height: 176 } : { minHeight: 64 }),
         padding: d ? "0 48px" : "0 18px",
         display: "flex",
         flexDirection: "column",
@@ -93,7 +96,7 @@ function Area({
         WebkitTapHighlightColor: "transparent",
       }}
     >
-      <p style={{ margin: 0, paddingTop: active ? (d ? 22 : 14) : 0, fontSize: d ? 49 : 22, lineHeight: d ? "58px" : "28px", fontWeight: 400, letterSpacing: d ? "-0.6px" : "-0.2px", color: NAVY, transition: `padding-top 350ms ${EASE}` }}>
+      <p style={{ margin: 0, paddingTop: !d && active ? 14 : 0, fontSize: d ? 49 : 22, lineHeight: d ? "58px" : "28px", fontWeight: 400, letterSpacing: d ? "-0.6px" : "-0.2px", color: NAVY, transition: `padding-top 350ms ${EASE}` }}>
         {a.title}
       </p>
       <div
@@ -105,7 +108,7 @@ function Area({
           transition: `max-height 350ms ${EASE}, opacity 300ms ${EASE} ${active ? "60ms" : "0ms"}, transform 350ms ${EASE}`,
         }}
       >
-        <p style={{ margin: d ? "6px 0 24px" : "4px 0 14px", fontSize: d ? 29 : 15, lineHeight: d ? "40px" : "21px", color: DESC }}>{a.text}</p>
+        <p style={{ margin: d ? "6px 0 0" : "4px 0 14px", fontSize: d ? 29 : 15, lineHeight: d ? "40px" : "21px", color: DESC }}>{a.text}</p>
       </div>
     </div>
   );
@@ -124,11 +127,11 @@ export function PulseMyRoleDesktop() {
       <div aria-hidden style={abs({ left: 2000 - 520, top: -180 - 341, width: 1040, height: 682, borderRadius: "50%", background: BLOB })} />
       <div aria-hidden style={abs({ left: 60 - 380, top: 1245 - 380, width: 760, height: 760, borderRadius: "50%", background: BLOB })} />
 
-      <div style={abs({ left: 262, top: 52 })}>
-        <Crumb size={31} />
+      <div style={abs({ left: 153.68, top: 112 })}>
+        <Label desktop />
       </div>
 
-      <h2 style={abs({ left: 95, top: 253, fontSize: 97, lineHeight: "89px", fontWeight: 400, letterSpacing: "-1.6px", color: NAVY })}>
+      <h2 style={abs({ left: 95, top: 253, fontSize: 97, lineHeight: "92px", fontWeight: 800, letterSpacing: "-3.4px", color: NAVY })}>
         {MY_ROLE_HEADING[0]}
         <br />
         <span style={{ color: PURPLE }}>{MY_ROLE_HEADING[1]}</span>
@@ -138,23 +141,23 @@ export function PulseMyRoleDesktop() {
       {/* Role / Duration / Tools */}
       <div style={abs({ left: 63, top: 564, width: 633, height: 147, borderRadius: 49, background: META_BG })}>
         {MY_ROLE_DETAILS.map((d, i) => (
-          <div key={d.label} style={abs({ left: [34, 278, 443][i], top: 29 })}>
-            <p style={{ margin: 0, fontSize: 19, lineHeight: "24px", fontWeight: 600, textTransform: "uppercase", color: PURPLE }}>{d.label}</p>
-            <p style={{ margin: "6px 0 0", fontSize: 24, lineHeight: "34px", fontWeight: 400, color: NAVY }}>
+          <div key={d.label} style={abs({ left: [34, 266, 456][i], top: 26 })}>
+            <p style={{ margin: 0, fontSize: 27, lineHeight: "32px", fontWeight: 800, letterSpacing: "-0.3px", color: PURPLE }}>{d.label}</p>
+            <p style={{ margin: "6px 0 0", fontSize: 22, lineHeight: "31px", fontWeight: 400, color: NAVY }}>
               {d.value.map((v, j) => (
                 <span key={j} style={{ display: "block", whiteSpace: "nowrap" }}>{v}</span>
               ))}
             </p>
           </div>
         ))}
-        {[242, 410].map((x) => (
+        {[236, 426].map((x) => (
           <div key={x} aria-hidden style={abs({ left: x, top: 29, width: 2, height: 87, background: META_SEP })} />
         ))}
       </div>
 
       {/* six areas — 2 columns × 3 rows */}
       <div
-        style={abs({ left: 747, top: 222, width: 1116, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 45, rowGap: 42, alignItems: "stretch" })}
+        style={abs({ left: 747, top: 196, width: 1116, display: "grid", gridTemplateColumns: "1fr 1fr", gridAutoRows: 176, columnGap: 45, rowGap: 36, alignItems: "stretch" })}
         onMouseLeave={() => setActive(null)}
       >
         {MY_ROLE_AREAS.map((a, i) => (
@@ -182,8 +185,8 @@ export function PulseMyRoleMobile() {
       <div aria-hidden style={{ position: "absolute", left: -130, bottom: -160, width: 240, height: 210, borderRadius: "50%", background: BLOB }} />
 
       <div style={{ position: "relative", padding: "40px 24px 56px" }}>
-        <Crumb size={16} />
-        <h2 style={{ margin: "26px 0 0", fontSize: 46, lineHeight: "46px", fontWeight: 400, letterSpacing: "-1px", color: NAVY }}>
+        <Label desktop={false} />
+        <h2 style={{ margin: "26px 0 0", fontSize: 44, lineHeight: "46px", fontWeight: 800, letterSpacing: "-1.6px", color: NAVY }}>
           {MY_ROLE_HEADING[0]}
           <br />
           <span style={{ color: PURPLE }}>{MY_ROLE_HEADING[1]}</span>
@@ -193,8 +196,8 @@ export function PulseMyRoleMobile() {
         <div style={{ marginTop: 24, padding: "15px 14px", borderRadius: 22, background: META_BG, display: "grid", gridTemplateColumns: "1.15fr 0.8fr 1.1fr" }}>
           {MY_ROLE_DETAILS.map((d, i) => (
             <div key={d.label} style={{ minWidth: 0, padding: i === 0 ? "0 8px 0 0" : "0 0 0 10px", borderLeft: i === 0 ? "none" : `1.5px solid ${META_SEP}` }}>
-              <p style={{ margin: 0, fontSize: 11, lineHeight: "14px", fontWeight: 600, textTransform: "uppercase", color: PURPLE }}>{d.label}</p>
-              <p style={{ margin: "4px 0 0", fontSize: 13, lineHeight: "18px", fontWeight: 400, color: NAVY }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: "18px", fontWeight: 800, color: PURPLE }}>{d.label}</p>
+              <p style={{ margin: "4px 0 0", fontSize: 12, lineHeight: "17px", fontWeight: 400, color: NAVY }}>
                 {d.value.map((v, j) => (
                   <span key={j} style={{ display: "block" }}>{v}</span>
                 ))}
