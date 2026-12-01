@@ -2567,7 +2567,6 @@ function MobileCaseStudyAdaptation() {
       <Frame21 />
       <Frame22 />
       <Section2 />
-      <Section4 />
       <Section5 />
       <Frame12 />
       <Frame14 />
@@ -2585,7 +2584,7 @@ function MobileCaseStudyAdaptation() {
 
 function Frame20() {
   return (
-    <div className="h-[8650.76px] relative shrink-0 w-[373.51px]">
+    <div className="h-[7802.81px] relative shrink-0 w-[373.51px]">
       <MobileCaseStudyAdaptation />
     </div>
   );
@@ -2593,7 +2592,7 @@ function Frame20() {
 
 function Mobile() {
   return (
-    <div className="bg-white content-stretch flex flex-col h-[8821.78px] items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" data-name="Mobile">
+    <div className="bg-white content-stretch flex flex-col h-[7973.83px] items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" data-name="Mobile">
       <Frame20 />
     </div>
   );

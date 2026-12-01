@@ -4086,7 +4086,6 @@ function MainContent() {
       <Persona />
       <Presona />
       <OurSolution />
-      <Container />
       <OnboardingDescription />
       <MainContainer />
       <MainFrame />

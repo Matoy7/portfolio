@@ -4870,13 +4870,12 @@ export default function App() {
       <Hero />
       <Frame48 />
       <WhatCurioOffers />
-      <StyleGuide />
       <CatalogSection />
       <Frame50 />
       <Frame45 />
       <Frame47 />
       <Frame46 />
-      <p className="[word-break:break-word] absolute font-['Quicksand',sans-serif] font-bold leading-[normal] left-[15px] text-[78.493px] text-[rgba(255,255,255,0.25)] top-[3769px] whitespace-nowrap" dir="auto">
+      <p className="[word-break:break-word] absolute font-['Quicksand',sans-serif] font-bold leading-[normal] left-[15px] text-[78.493px] text-[rgba(255,255,255,0.25)] top-[3228px] whitespace-nowrap" dir="auto">
         CATALOG
       </p>
       <Closing />
