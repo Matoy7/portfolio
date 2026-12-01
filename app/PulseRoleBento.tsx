@@ -38,7 +38,11 @@ export function RoleCard({
   active: boolean;
   handlers: { onMouseEnter?: () => void; onMouseLeave?: () => void; onClick?: () => void };
 }) {
-  const slot: CSSProperties = { position: "absolute", left: pad, right: pad, bottom: pad - titleSize * 0.12, margin: 0, pointerEvents: "none" };
+  // title rests at the bottom; on hover it glides up under the number and the description appears beneath it
+  const titleLine = titleSize * 1.05;
+  const restTop = h - pad - titleLine + titleSize * 0.12;
+  const openTop = pad + indexSize * 1.2 + titleSize * 0.18;
+  const slot: CSSProperties = { position: "absolute", left: pad, right: pad, margin: 0, pointerEvents: "none" };
   return (
     <div
       {...handlers}
@@ -57,7 +61,7 @@ export function RoleCard({
       }}
     >
       {/* index */}
-      <p style={{ position: "absolute", left: pad, top: pad - indexSize * 0.2, margin: 0, fontSize: indexSize, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${indexSize * 0.04}px`, color: P, pointerEvents: "none", opacity: active ? 0 : 1, transition: `opacity 240ms ${EASE}` }}>
+      <p style={{ position: "absolute", left: pad, top: pad - indexSize * 0.2, margin: 0, fontSize: indexSize, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${indexSize * 0.04}px`, color: P, pointerEvents: "none" }}>
         {String(index + 1).padStart(2, "0")}
       </p>
 
@@ -71,19 +75,19 @@ export function RoleCard({
           letterSpacing: `${-titleSize * 0.03}px`,
           color: NAVY,
           whiteSpace: "nowrap",
-          opacity: active ? 0 : 1,
-          transform: active ? "translateY(-8px)" : "none",
-          transition: `opacity 260ms ${EASE}, transform 420ms ${EASE}`,
+          top: restTop,
+          transform: active ? `translateY(${openTop - restTop}px)` : "none",
+          transition: `transform 460ms ${EASE}`,
         }}
       >
         {title}
       </p>
 
-      {/* description — appears in the title's place */}
+      {/* description — appears under the title */}
       <p
         style={{
           ...slot,
-          bottom: pad - descSize * 0.1,
+          top: openTop + titleLine + descSize * 0.45,
           fontSize: descSize,
           lineHeight: 1.4,
           fontWeight: 400,
@@ -91,7 +95,7 @@ export function RoleCard({
           color: NAVY,
           opacity: active ? 1 : 0,
           transform: active ? "none" : "translateY(8px)",
-          transition: `opacity 340ms ${EASE} ${active ? "80ms" : "0ms"}, transform 420ms ${EASE}`,
+          transition: `opacity 340ms ${EASE} ${active ? "140ms" : "0ms"}, transform 460ms ${EASE}`,
         }}
       >
         {text}
@@ -100,8 +104,8 @@ export function RoleCard({
   );
 }
 
-/** Desktop (1920 artboard units): 3 × 2 grid of identical cells, aligned to the headline top and the info panel bottom. */
-export const GRID_DESKTOP = { left: 747, top: 253, cols: 3, cellW: 360, cellH: 220, gap: 18, pad: 38, titleSize: 36, descSize: 24, indexSize: 22 };
+/** Desktop (1920 artboard units): 3 × 2 grid of identical cells, centred on the headline + info panel. */
+export const GRID_DESKTOP = { left: 747, top: 233, cols: 3, cellW: 360, cellH: 240, gap: 18, pad: 32, titleSize: 36, descSize: 21, indexSize: 22 };
 
 /** Mobile (design units, 654 wide → scaled to the 327px column): one column of identical cells. */
-export const GRID_MOBILE = { width: 654, cellH: 172, gap: 16, pad: 34, titleSize: 58, descSize: 28, indexSize: 26 };
+export const GRID_MOBILE = { width: 654, cellH: 236, gap: 16, pad: 30, titleSize: 56, descSize: 26, indexSize: 24 };
