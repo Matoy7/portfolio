@@ -38,10 +38,11 @@ export function RoleCard({
   active: boolean;
   handlers: { onMouseEnter?: () => void; onMouseLeave?: () => void; onClick?: () => void };
 }) {
-  // title rests at the bottom; on hover it glides up under the number and the description appears beneath it
+  // the number stays top-left; the title rests in the vertical middle of the cell and,
+  // on hover, glides up under the number while the description appears beneath it
   const titleLine = titleSize * 1.05;
-  const restTop = h - pad - titleLine + titleSize * 0.12;
   const openTop = pad + indexSize * 1.2 + titleSize * 0.18;
+  const restTop = (h - titleLine) / 2;
   const slot: CSSProperties = { position: "absolute", left: pad, right: pad, margin: 0, pointerEvents: "none" };
   return (
     <div
@@ -75,8 +76,8 @@ export function RoleCard({
           letterSpacing: `${-titleSize * 0.03}px`,
           color: NAVY,
           whiteSpace: "nowrap",
-          top: restTop,
-          transform: active ? `translateY(${openTop - restTop}px)` : "none",
+          top: openTop,
+          transform: active ? "none" : `translateY(${restTop - openTop}px)`,
           transition: `transform 460ms ${EASE}`,
         }}
       >
