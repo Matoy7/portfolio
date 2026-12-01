@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { RoleCard, BENTO_DESKTOP } from "./PulseRoleBento";
+
+const M_SCALE = 327 / 642;
 
 /**
  * Pulse case study — "My Role" section (desktop + mobile).
@@ -36,10 +39,7 @@ export const MY_ROLE_NUMBER = "02";
 
 // colours sampled from the reference
 const NAVY = "#14123c";
-const DESC = "#4b4870";
 const PURPLE = "#5b0de6";
-const CARD_BORDER = "#ebe0fc";
-const HOVER_BG = "#f5effd";
 const META_BG = "#f6f0fd";
 const META_SEP = "#d2c1f6";
 const BLOB = "#f0e6fd";
@@ -55,61 +55,6 @@ function Label({ desktop }: { desktop: boolean }) {
       <span style={{ color: "#7b5cf6", fontSize: desktop ? 27.747 : 16, fontWeight: 500, letterSpacing: desktop ? "0.5549px" : "0.7px" }}>{MY_ROLE_NUMBER}</span>
       <span style={{ color: "#b9b4cf", fontSize: desktop ? 27.747 : 14 }}>/</span>
       <span style={{ color: NAVY, fontSize: desktop ? 28 : 16, letterSpacing: desktop ? "0.5549px" : "1.4px", textTransform: desktop ? "none" : "uppercase" }}>My Role</span>
-    </div>
-  );
-}
-
-/** One area: title only by default; description slides in when active. */
-function Area({
-  a,
-  active,
-  d,
-  onEnter,
-  onLeave,
-  onTap,
-}: {
-  a: (typeof MY_ROLE_AREAS)[number];
-  active: boolean;
-  d: boolean;
-  onEnter?: () => void;
-  onLeave?: () => void;
-  onTap: () => void;
-}) {
-  return (
-    <div
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      onClick={onTap}
-      style={{
-        boxSizing: "border-box",
-        ...(d ? { height: 176 } : { minHeight: 64 }),
-        padding: d ? "0 48px" : "0 18px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        border: `${d ? 2 : 1.5}px solid ${CARD_BORDER}`,
-        borderRadius: d ? 30 : 18,
-        background: active ? HOVER_BG : "#fff",
-        boxShadow: active ? `0 ${d ? 10 : 6}px ${d ? 30 : 18}px rgba(123, 92, 246, 0.14)` : "none",
-        transition: `background-color 300ms ${EASE}, box-shadow 300ms ${EASE}`,
-        cursor: "default",
-        WebkitTapHighlightColor: "transparent",
-      }}
-    >
-      <p style={{ margin: 0, paddingTop: !d && active ? 14 : 0, fontSize: d ? 49 : 22, lineHeight: d ? "58px" : "28px", fontWeight: 400, letterSpacing: d ? "-0.6px" : "-0.2px", color: NAVY, transition: `padding-top 350ms ${EASE}` }}>
-        {a.title}
-      </p>
-      <div
-        style={{
-          maxHeight: active ? (d ? 110 : 70) : 0,
-          opacity: active ? 1 : 0,
-          transform: active ? "translateY(0)" : "translateY(6px)",
-          overflow: "hidden",
-          transition: `max-height 350ms ${EASE}, opacity 300ms ${EASE} ${active ? "60ms" : "0ms"}, transform 350ms ${EASE}`,
-        }}
-      >
-        <p style={{ margin: d ? "6px 0 0" : "4px 0 14px", fontSize: d ? 29 : 15, lineHeight: d ? "40px" : "21px", color: DESC }}>{a.text}</p>
-      </div>
     </div>
   );
 }
@@ -155,22 +100,29 @@ export function PulseMyRoleDesktop() {
         ))}
       </div>
 
-      {/* six areas — 2 columns × 3 rows */}
-      <div
-        style={abs({ left: 747, top: 196, width: 1116, display: "grid", gridTemplateColumns: "1fr 1fr", gridAutoRows: 176, columnGap: 45, rowGap: 36, alignItems: "stretch" })}
-        onMouseLeave={() => setActive(null)}
-      >
-        {MY_ROLE_AREAS.map((a, i) => (
-          <Area
-            key={a.title}
-            a={a}
-            d
-            active={active === i}
-            onEnter={() => setActive(i)}
-            onLeave={() => setActive((cur) => (cur === i ? null : cur))}
-            onTap={() => setActive(i)}
-          />
-        ))}
+      {/* six areas — bento grid */}
+      <div onMouseLeave={() => setActive(null)}>
+        {MY_ROLE_AREAS.map((a, i) => {
+          const [x, row, w] = BENTO_DESKTOP.cells[i];
+          return (
+            <div key={a.title} style={abs({ left: BENTO_DESKTOP.left + x, top: BENTO_DESKTOP.top + row * (BENTO_DESKTOP.rowH + BENTO_DESKTOP.gap) })}>
+              <RoleCard
+                index={i}
+                title={a.title}
+                text={a.text}
+                w={w}
+                h={BENTO_DESKTOP.rowH}
+                active={active === i}
+                descWidth={i === 5 ? 226 : w > 600 ? 268 : w - 80}
+                handlers={{
+                  onMouseEnter: () => setActive(i),
+                  onMouseLeave: () => setActive((cur) => (cur === i ? null : cur)),
+                  onClick: () => setActive(i),
+                }}
+              />
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -206,9 +158,25 @@ export function PulseMyRoleMobile() {
           ))}
         </div>
 
+        {/* same bento cards, one per row, scaled from 642×250 design units to the 327px column */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 28 }}>
           {MY_ROLE_AREAS.map((a, i) => (
-            <Area key={a.title} a={a} d={false} active={open === i} onTap={() => setOpen((cur) => (cur === i ? null : i))} />
+            <div key={a.title} style={{ width: 327, height: 250 * M_SCALE, position: "relative" }}>
+              <div style={{ position: "absolute", left: 0, top: 0, transform: `scale(${M_SCALE})`, transformOrigin: "top left" }}>
+                <RoleCard
+                  index={i}
+                  title={a.title}
+                  text={a.text}
+                  w={642}
+                  h={250}
+                  titleSize={54}
+                  descSize={28}
+                  descWidth={300}
+                  active={open === i}
+                  handlers={{ onClick: () => setOpen((cur) => (cur === i ? null : i)) }}
+                />
+              </div>
+            </div>
           ))}
         </div>
       </div>
