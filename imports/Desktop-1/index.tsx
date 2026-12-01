@@ -158,7 +158,7 @@ function Text4() {
   return (
     <div className="h-[41.642px] relative shrink-0 w-[32.145px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.621px] left-0 not-italic text-[#7b5cf6] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">03</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.621px] left-0 not-italic text-[#aa96fc] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">03</p>
       </div>
     </div>
   );
@@ -168,7 +168,7 @@ function Text5() {
   return (
     <div className="h-[41.642px] relative shrink-0 w-[10.448px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[#0c0c1a] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">/</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[#3a3a5c] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">/</p>
       </div>
     </div>
   );
@@ -178,7 +178,7 @@ function Text6() {
   return (
     <div className="h-[41.642px] relative shrink-0 w-[111.927px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[#0c0c1a] text-[28px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">Problem</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[#e6e6fd] text-[28px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">Problem</p>
       </div>
     </div>
   );
@@ -200,13 +200,13 @@ function Heading1() {
   return (
     <div className="relative shrink-0 w-full" data-name="Heading 1">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[#0c0c1a] text-[92px] tracking-[-3.97px] w-[1555.2px] whitespace-pre-wrap">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[92px] tracking-[-3.97px] w-[1555.2px] whitespace-pre-wrap">
           <span className="leading-[100px]">
             {`Product managers shouldn't  `}
             <br aria-hidden />
             {`have to `}
           </span>
-          <span className="leading-[100px] text-[#7b5cf6]">jump between tools</span>
+          <span className="leading-[100px] text-[#aa96fc]">jump between tools</span>
         </p>
       </div>
     </div>
@@ -234,7 +234,7 @@ function ContainerMargin() {
 function Paragraph1() {
   return (
     <div className="h-[112.113px] relative shrink-0 w-full" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-[0.32px] not-italic text-[#0c0c1a] text-[28px] top-[-2.85px] tracking-[0.3202px] w-[1179px]">
+      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-[0.32px] not-italic text-[#e6e6fd] text-[28px] top-[-2.85px] tracking-[0.3202px] w-[1179px]">
         <span className="leading-[48.4px]">{`Key data lives in `}</span>
         <span className="font-['Inter',sans-serif] font-bold leading-[48.4px]">different platforms</span>
         <span className="leading-[48.4px]">{`, making it `}</span>
@@ -257,7 +257,7 @@ function ParagraphMargin1() {
 
 function Container1() {
   return (
-    <div className="bg-white h-[900px] max-w-[1920.0001220703125px] relative shrink-0 w-full" data-name="Container">
+    <div className="bg-[#0c0425] h-[900px] max-w-[1920.0001220703125px] relative shrink-0 w-full" data-name="Container">
       <div className="flex flex-col justify-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col items-start justify-center max-w-[inherit] px-[153.677px] py-[136.602px] relative size-full">
           <Container2 />

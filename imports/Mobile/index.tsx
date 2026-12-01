@@ -129,14 +129,14 @@ function Section1() {
 }
 
 function Section2() {
-  return <div className="absolute bg-white h-[301px] left-0 top-0 w-[375px]" data-name="Section" />;
+  return <div className="absolute bg-[#0c0425] h-[301px] left-0 top-0 w-[375px]" data-name="Section" />;
 }
 
 function Text3() {
   return (
     <div className="h-[20px] relative shrink-0 w-[19.078px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">03</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#aa96fc] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">03</p>
       </div>
     </div>
   );
@@ -156,7 +156,7 @@ function Text5() {
   return (
     <div className="h-[20px] relative shrink-0 w-[76.609px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[20px] left-0 not-italic text-[#0c0c1a] text-[16px] top-0 tracking-[1.4px] uppercase whitespace-nowrap">Problem</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[20px] left-0 not-italic text-[#e6e6fd] text-[16px] top-0 tracking-[1.4px] uppercase whitespace-nowrap">Problem</p>
       </div>
     </div>
   );
@@ -178,9 +178,9 @@ function Heading3() {
   return (
     <div className="relative shrink-0 w-full" data-name="Heading 2">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[24px] relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[#0c0c1a] text-[0px] tracking-[-1px] w-[327px]">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[0px] tracking-[-1px] w-[327px]">
           <span className="leading-[normal] text-[24px]">{`Product managers shouldn't have to `}</span>
-          <span className="leading-[normal] text-[#7b5cf6] text-[24px]">jump between tools</span>
+          <span className="leading-[normal] text-[#aa96fc] text-[24px]">jump between tools</span>
         </p>
       </div>
     </div>
@@ -191,11 +191,11 @@ function Paragraph1() {
   return (
     <div className="relative shrink-0 w-full" data-name="Paragraph">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[8px] relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[0] not-italic relative shrink-0 text-[#0c0c1a] text-[0px] w-[327px]">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[0] not-italic relative shrink-0 text-[#e6e6fd] text-[0px] w-[327px]">
           <span className="leading-[28px] text-[16px]">{`Key data lives in `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">different platforms</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">different platforms</span>
           <span className="leading-[28px] text-[16px]">{`, making it `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">hard to see the full picture</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">hard to see the full picture</span>
           <span className="leading-[28px] text-[16px]">, identify issues fast, and make confident decisions.</span>
         </p>
       </div>
@@ -205,7 +205,7 @@ function Paragraph1() {
 
 function Section3() {
   return (
-    <div className="absolute bg-white content-stretch flex flex-col h-[255px] items-start left-0 pb-[64px] pt-[24px] px-[24px] top-[0px] w-[375px]" data-name="Section">
+    <div className="absolute bg-[#0c0425] content-stretch flex flex-col h-[255px] items-start left-0 pb-[64px] pt-[24px] px-[24px] top-[0px] w-[375px]" data-name="Section">
       <SectionLabel1 />
       <Heading3 />
       <Paragraph1 />
@@ -4798,7 +4798,7 @@ function Container() {
 
 function Frame14() {
   return (
-    <div className="h-[330px] relative shrink-0 w-[375px]">
+    <div className="bg-[#0c0425] h-[330px] relative shrink-0 w-[375px]">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
         <Section2 />
         <Section3 />
