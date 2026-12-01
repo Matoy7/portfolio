@@ -6,24 +6,22 @@ import { DRAWER_DURATION, DRAWER_EASE } from "./PulseDrawer";
  * Tap / click to enlarge for the Pulse case study visuals (desktop + mobile).
  *
  * The visual zooms from its place on the page into a dark overlay, as large as
- * the window allows with its aspect ratio kept and nothing cropped. On a phone
- * held upright a wide screenshot is turned sideways when that makes it much
- * larger. Close: the ✕ button, a tap anywhere (outside or on the image), or Esc.
+ * the window allows with its aspect ratio kept and nothing cropped. It always
+ * stays aligned with the screen (never rotated), so nobody has to turn the phone.
+ * Close: the ✕ button, a tap anywhere (outside or on the image), or Esc.
  * Content is rendered at real pixel size in a portal (outside the scaled
  * artboard): framed devices are CSS so they stay crisp; images use the
  * original full-resolution file.
  */
 
-type Geo = { from: DOMRect; w: number; h: number; rotate: boolean };
+type Geo = { from: DOMRect; w: number; h: number };
 
+/** Largest size that fits the window with the aspect ratio kept — always screen-aligned, never rotated. */
 function fit(aspect: number) {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const plainW = Math.min(vw * 0.92, vh * 0.84 * aspect);
-  const turnedW = Math.min(vh * 0.84, vw * 0.92 * aspect); // content width laid along the screen height
-  const rotate = aspect > 1.15 && vh > vw && turnedW > plainW * 1.15;
-  const w = rotate ? turnedW : plainW;
-  return { w, h: w / aspect, rotate };
+  const w = Math.min(vw * 0.92, vh * 0.84 * aspect);
+  return { w, h: w / aspect };
 }
 
 export function useLightbox(label: string, render: (w: number, h: number) => ReactNode) {
@@ -74,12 +72,12 @@ export function useLightbox(label: string, render: (w: number, h: number) => Rea
   if (geo) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    // start: sitting on the page (centre on the original, scaled to its size, not turned)
+    // start: sitting on the page (centre on the original, scaled to its size)
     const cx = geo.from.left + geo.from.width / 2 - vw / 2;
     const cy = geo.from.top + geo.from.height / 2 - vh / 2;
     const s0 = Math.min(geo.from.width / geo.w, geo.from.height / geo.h);
     const atPage = phase === "opening" || phase === "closing";
-    const transform = atPage ? `translate(${cx}px, ${cy}px) scale(${s0}) rotate(0deg)` : `translate(0px, 0px) scale(1) rotate(${geo.rotate ? 90 : 0}deg)`;
+    const transform = atPage ? `translate(${cx}px, ${cy}px) scale(${s0})` : "translate(0px, 0px) scale(1)";
     const fade = `opacity ${DRAWER_DURATION * 0.6}ms ease`;
     node = createPortal(
       <div
