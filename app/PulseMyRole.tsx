@@ -29,7 +29,7 @@ export const MY_ROLE_AREAS: { icon: IconName; title: string; text: string }[] = 
 export const MY_ROLE_DETAILS: { icon: IconName; label: string; value: string }[] = [
   { icon: "user", label: "Role", value: "Product & UX/UI Designer" },
   { icon: "calendar", label: "Duration", value: "8 weeks" },
-  { icon: "layers", label: "Tools", value: "Figma, FigJam" },
+  { icon: "layers", label: "Tools", value: "Claude, Google Stitch, Figma Make, GPT, Gemini and Grok Bot" },
 ];
 /** Section number — Pulse sections are numbered consecutively; update if the order changes. */
 export const MY_ROLE_NUMBER = "02";
@@ -152,7 +152,7 @@ export function PulseMyRoleDesktop() {
         </div>
 
         {/* project details — Role 35% / Duration 20% / Tools 45% */}
-        <div style={{ display: "flex", marginTop: 84, width: "62%" }}>
+        <div style={{ display: "flex", marginTop: 84, width: "100%" }}>
           {MY_ROLE_DETAILS.map((d, i) => (
             <div
               key={d.label}
@@ -171,7 +171,7 @@ export function PulseMyRoleDesktop() {
               </div>
               <div style={{ minWidth: 0 }}>
                 <p style={{ margin: 0, fontSize: 28, lineHeight: "36px", fontWeight: 700, color: NAVY }}>{d.label}</p>
-                <p style={{ margin: "6px 0 0", fontSize: 24, lineHeight: "32px", color: SUB, whiteSpace: "nowrap" }}>{d.value}</p>
+                <p style={{ margin: "6px 0 0", fontSize: 24, lineHeight: "32px", color: SUB, whiteSpace: i === 2 ? "normal" : "nowrap" }}>{d.value}</p>
               </div>
             </div>
           ))}
