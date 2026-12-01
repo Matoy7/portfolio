@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { RoleCard, GRID_DESKTOP as G, GRID_MOBILE as GM } from "./PulseRoleBento";
 
 const M_SCALE = 327 / GM.width;
@@ -11,8 +10,8 @@ const M_HEIGHT = 6 * GM.cellH + 5 * GM.gap;
  * artboard (CaseStudyLayout scales it), with geometry and colours measured
  * from the approved reference (1774px wide → ×1.082).
  *
- * Six identical cells show only their titles; the description reveals on hover
- * (desktop) or tap (mobile). Edit the content constants below.
+ * Six identical cells, each showing its number, title and description.
+ * Edit the content constants below.
  */
 
 // ───────────────────────── editable content ─────────────────────────
@@ -64,7 +63,6 @@ function Label({ desktop }: { desktop: boolean }) {
 export const MY_ROLE_DESKTOP_HEIGHT = 830; // fixed so the desktop thank-you block offset stays exact
 
 export function PulseMyRoleDesktop() {
-  const [active, setActive] = useState<number | null>(null);
   return (
     <section
       data-name="My Role"
@@ -102,7 +100,7 @@ export function PulseMyRoleDesktop() {
       </div>
 
       {/* six areas — bento grid */}
-      <div onMouseLeave={() => setActive(null)}>
+      <div>
         {MY_ROLE_AREAS.map((a, i) => {
           const x = (i % G.cols) * (G.cellW + G.gap);
           const y = Math.floor(i / G.cols) * (G.cellH + G.gap);
@@ -118,12 +116,6 @@ export function PulseMyRoleDesktop() {
                 titleSize={G.titleSize}
                 descSize={G.descSize}
                 indexSize={G.indexSize}
-                active={active === i}
-                handlers={{
-                  onMouseEnter: () => setActive(i),
-                  onMouseLeave: () => setActive((cur) => (cur === i ? null : cur)),
-                  onClick: () => setActive(i),
-                }}
               />
             </div>
           );
@@ -135,7 +127,6 @@ export function PulseMyRoleDesktop() {
 
 // ───────────────────────────── mobile (375 artboard) ─────────────────────────────
 export function PulseMyRoleMobile() {
-  const [open, setOpen] = useState<number | null>(null);
   return (
     <section data-name="My Role" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", right: -150, top: -130, width: 300, height: 210, borderRadius: "50%", background: BLOB }} />
@@ -179,8 +170,6 @@ export function PulseMyRoleMobile() {
                     titleSize={GM.titleSize}
                     descSize={GM.descSize}
                     indexSize={GM.indexSize}
-                    active={open === i}
-                    handlers={{ onClick: () => setOpen((cur) => (cur === i ? null : i)) }}
                   />
                 </div>
               );
