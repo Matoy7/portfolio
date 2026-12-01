@@ -6,10 +6,11 @@
  * units; CaseStudyLayout / the mobile wrapper scale it.
  */
 import type { CSSProperties } from "react";
+import { PULSE } from "./pulseTokens";
 
-const NAVY = "#14123c";
-const P = "#5b0de6"; // Pulse purple
-const CELL = "#f4effd"; // one colour for every cell
+const NAVY = PULSE.color.ink;
+const P = PULSE.color.accent;
+const CELL = PULSE.color.lav100; // one colour for every cell
 
 export function RoleCard({
   index,
@@ -21,6 +22,7 @@ export function RoleCard({
   titleSize,
   descSize,
   indexSize,
+  radius = PULSE.radius.card,
 }: {
   index: number;
   title: string;
@@ -31,13 +33,15 @@ export function RoleCard({
   titleSize: number;
   descSize: number;
   indexSize: number;
+  /** corner radius in the card's own units (mobile cards are drawn at 2× and scaled down) */
+  radius?: number;
 }) {
   // number top-left, title right under it, description beneath
   const titleLine = titleSize * 1.05;
   const titleTop = pad + indexSize * 1.2 + titleSize * 0.18;
   const slot: CSSProperties = { position: "absolute", left: pad, right: pad, margin: 0 };
   return (
-    <div style={{ position: "relative", width: w, height: h, borderRadius: 24, overflow: "hidden", background: CELL, fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ position: "relative", width: w, height: h, borderRadius: radius, overflow: "hidden", background: CELL, fontFamily: PULSE.font }}>
       <p style={{ position: "absolute", left: pad, top: pad - indexSize * 0.2, margin: 0, fontSize: indexSize, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${indexSize * 0.04}px`, color: P }}>
         {String(index + 1).padStart(2, "0")}
       </p>
@@ -55,4 +59,4 @@ export function RoleCard({
 export const GRID_DESKTOP = { left: 747, top: 233, cols: 3, cellW: 360, cellH: 240, gap: 18, pad: 32, titleSize: 36, descSize: 21, indexSize: 22 };
 
 /** Mobile (design units, 654 wide → scaled to the 327px column): one column of identical cells. */
-export const GRID_MOBILE = { width: 654, cellH: 236, gap: 16, pad: 30, titleSize: 56, descSize: 26, indexSize: 24 };
+export const GRID_MOBILE = { width: 654, cellH: 236, gap: 16, pad: 30, titleSize: 48, descSize: 26, indexSize: 24 }; // drawn at 2×: 24px title, 13px body

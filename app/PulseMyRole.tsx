@@ -1,5 +1,7 @@
 import { RoleCard, GRID_DESKTOP as G, GRID_MOBILE as GM } from "./PulseRoleBento";
 import { MobileCarousel } from "./MobileCarousel";
+import { PULSE } from "./pulseTokens";
+import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
 
 // mobile carousel slide: the same cell, drawn in design units and scaled to 300px wide
 const SLIDE_W = 300;
@@ -38,30 +40,21 @@ export const MY_ROLE_DETAILS: { label: string; value: string[] }[] = [
 ];
 
 /** Section number — Pulse sections are numbered consecutively; update if the order changes. */
-export const MY_ROLE_NUMBER = "02";
+export const MY_ROLE_NUMBER = PULSE_SECTION.myRole;
 // ─────────────────────────────────────────────────────────────────────
 
-// colours sampled from the reference
-const NAVY = "#14123c";
-const PURPLE = "#5b0de6";
-const META_BG = "#f6f0fd";
-const META_SEP = "#d2c1f6";
-const BLOB = "#f0e6fd";
-const FONT = "'Inter', sans-serif";
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+// design tokens (app/pulseTokens)
+const NAVY = PULSE.color.ink;
+const PURPLE = PULSE.color.accent;
+const META_BG = PULSE.color.lav100;
+const META_SEP = PULSE.color.lav300;
+const BLOB = PULSE.color.lav100;
+const FONT = PULSE.font;
 
 const abs = (s: React.CSSProperties): React.CSSProperties => ({ position: "absolute", margin: 0, ...s });
 
-/** Same label as every other Pulse section ("01 / About", "03 / Problem" …). */
-function Label({ desktop }: { desktop: boolean }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: desktop ? 11.073 : 8, lineHeight: desktop ? "41.621px" : "20px" }}>
-      <span style={{ color: "#7b5cf6", fontSize: desktop ? 27.747 : 16, fontWeight: 500, letterSpacing: desktop ? "0.5549px" : "0.7px" }}>{MY_ROLE_NUMBER}</span>
-      <span style={{ color: "#b9b4cf", fontSize: desktop ? 27.747 : 14 }}>/</span>
-      <span style={{ color: NAVY, fontSize: desktop ? 28 : 16, letterSpacing: desktop ? "0.5549px" : "1.4px", textTransform: desktop ? "none" : "uppercase" }}>My Role</span>
-    </div>
-  );
-}
+/** Same label as every other Pulse section. */
+const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={MY_ROLE_NUMBER} text="My Role" desktop={desktop} />;
 
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
 export const MY_ROLE_DESKTOP_HEIGHT = 830; // fixed so the desktop thank-you block offset stays exact
@@ -79,15 +72,15 @@ export function PulseMyRoleDesktop() {
         <Label desktop />
       </div>
 
-      <h2 style={abs({ left: 95, top: 253, fontSize: 97, lineHeight: "92px", fontWeight: 800, letterSpacing: "-3.4px", color: NAVY })}>
+      <h2 style={abs({ left: 95, top: 253, fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: NAVY })}>
         {MY_ROLE_HEADING[0]}
         <br />
         <span style={{ color: PURPLE }}>{MY_ROLE_HEADING[1]}</span>
       </h2>
-      <div style={abs({ left: 97, top: 474, width: 101, height: 9, borderRadius: 9, background: PURPLE })} />
+      <div style={abs({ left: 97, top: 482, width: 101, height: 9, borderRadius: 9, background: PURPLE })} />
 
       {/* Role / Duration / Tools */}
-      <div style={abs({ left: 63, top: 564, width: 633, height: 147, borderRadius: 49, background: META_BG })}>
+      <div style={abs({ left: 63, top: 564, width: 633, height: 147, borderRadius: PULSE.radius.card, background: META_BG })}>
         {MY_ROLE_DETAILS.map((d, i) => (
           <div key={d.label} style={abs({ left: [34, 266, 456][i], top: 26 })}>
             <p style={{ margin: 0, fontSize: 27, lineHeight: "32px", fontWeight: 800, letterSpacing: "-0.3px", color: PURPLE }}>{d.label}</p>
@@ -136,16 +129,16 @@ export function PulseMyRoleMobile() {
       <div aria-hidden style={{ position: "absolute", right: -150, top: -130, width: 300, height: 210, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", left: -130, bottom: -160, width: 240, height: 210, borderRadius: "50%", background: BLOB }} />
 
-      <div style={{ position: "relative", padding: "40px 24px 56px" }}>
+      <div style={{ position: "relative", padding: "64px 24px 64px" }}>
         <Label desktop={false} />
-        <h2 style={{ margin: "26px 0 0", fontSize: 44, lineHeight: "46px", fontWeight: 800, letterSpacing: "-1.6px", color: NAVY }}>
+        <h2 style={{ margin: "24px 0 0", fontSize: 28, lineHeight: "34px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>
           {MY_ROLE_HEADING[0]}
           <br />
           <span style={{ color: PURPLE }}>{MY_ROLE_HEADING[1]}</span>
         </h2>
-        <div style={{ width: 48, height: 5, borderRadius: 5, background: PURPLE, marginTop: 18 }} />
+        <div style={{ width: 40, height: 4, borderRadius: 4, background: PURPLE, marginTop: 16 }} />
 
-        <div style={{ marginTop: 24, padding: "15px 14px", borderRadius: 22, background: META_BG, display: "grid", gridTemplateColumns: "1.15fr 0.8fr 1.1fr" }}>
+        <div style={{ marginTop: 24, padding: "15px 14px", borderRadius: PULSE.radius.cardMobile, background: META_BG, display: "grid", gridTemplateColumns: "1.15fr 0.8fr 1.1fr" }}>
           {MY_ROLE_DETAILS.map((d, i) => (
             <div key={d.label} style={{ minWidth: 0, padding: i === 0 ? "0 8px 0 0" : "0 0 0 10px", borderLeft: i === 0 ? "none" : `1.5px solid ${META_SEP}` }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: "18px", fontWeight: 800, color: PURPLE }}>{d.label}</p>
@@ -166,7 +159,7 @@ export function PulseMyRoleMobile() {
             slides={MY_ROLE_AREAS.map((a, i) => (
               <div key={a.title} style={{ position: "relative", width: SLIDE_W, height: CELL_H * M_SCALE }}>
                 <div style={{ position: "absolute", left: 0, top: 0, transform: `scale(${M_SCALE})`, transformOrigin: "top left" }}>
-                  <RoleCard index={i} title={a.title} text={a.text} w={CELL_W} h={CELL_H} pad={GM.pad} titleSize={GM.titleSize} descSize={GM.descSize} indexSize={GM.indexSize} />
+                  <RoleCard index={i} title={a.title} text={a.text} w={CELL_W} h={CELL_H} pad={GM.pad} titleSize={GM.titleSize} descSize={GM.descSize} indexSize={GM.indexSize} radius={PULSE.radius.cardMobile / M_SCALE} />
                 </div>
               </div>
             ))}

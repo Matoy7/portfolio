@@ -1,3 +1,4 @@
+import { PulseLabel, PULSE_SECTION } from "@/app/PulseLabel";
 import { EnlargeableImage } from "@/app/Enlargeable";
 import { PopularScreensDevice } from "@/app/PulsePopularScreens";
 import svgPaths from "./svg-c32dezqy18";
@@ -54,7 +55,7 @@ function Text1() {
   return (
     <div className="h-[36.563px] relative shrink-0 w-[8.897px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[35.987px] left-0 not-italic text-[#3a3a5c] text-[23.991px] top-[0.85px] tracking-[0.4798px] whitespace-nowrap">/</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[35.987px] left-0 not-italic text-[var(--pulse-slash-on-dark)] text-[27.75px] top-[0.85px] tracking-[0.4798px] whitespace-nowrap">/</p>
       </div>
     </div>
   );
@@ -64,7 +65,7 @@ function Text2() {
   return (
     <div className="h-[36.563px] relative shrink-0 w-[69.376px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[35.987px] left-0 not-italic text-[#e6e6fd] text-[28px] top-[0.85px] tracking-[0.4798px] whitespace-nowrap">About</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[35.987px] left-0 not-italic text-[var(--pulse-body-on-dark)] text-[28px] top-[0.85px] tracking-[1.6px] uppercase whitespace-nowrap">About</p>
       </div>
     </div>
   );
@@ -174,7 +175,7 @@ function Text5() {
   return (
     <div className="h-[41.642px] relative shrink-0 w-[10.448px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[#3a3a5c] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">/</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[var(--pulse-slash-on-dark)] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">/</p>
       </div>
     </div>
   );
@@ -184,7 +185,7 @@ function Text6() {
   return (
     <div className="h-[41.642px] relative shrink-0 w-[111.927px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[#e6e6fd] text-[28px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">Problem</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.621px] left-0 not-italic text-[var(--pulse-body-on-dark)] text-[28px] top-[0.97px] tracking-[1.6px] uppercase whitespace-nowrap">Problem</p>
       </div>
     </div>
   );
@@ -206,7 +207,7 @@ function Heading1() {
   return (
     <div className="relative shrink-0 w-full" data-name="Heading 1">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[92px] tracking-[-3.97px] w-[1555.2px] whitespace-pre-wrap">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[92px] tracking-[-3.4326px] w-[1555.2px] whitespace-pre-wrap">
           <span className="leading-[100px]">
             {`Product managers shouldn't  `}
             <br aria-hidden />
@@ -240,7 +241,7 @@ function ContainerMargin() {
 function Paragraph1() {
   return (
     <div className="h-[112.113px] relative shrink-0 w-full" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-[0.32px] not-italic text-[#e6e6fd] text-[28px] top-[-2.85px] tracking-[0.3202px] w-[1179px]">
+      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-[0.32px] not-italic text-[#e6e6fd] text-[28px] top-[-2.85px] tracking-[0.2768px] w-[1179px]">
         <span className="leading-[48.4px]">{`Key data lives in `}</span>
         <span className="font-['Inter',sans-serif] font-bold leading-[48.4px]">different platforms</span>
         <span className="leading-[48.4px]">{`, making it `}</span>
@@ -280,7 +281,7 @@ function ContainerMargin1() {
 }
 
 function Container5() {
-  return <div className="absolute bg-[#e2e2e2] h-[4.154px] left-[150px] top-[722.56px] w-[66.466px]" data-name="Container" />;
+  return <div className="absolute bg-[#e2e2e2] h-[4.154px] left-[150px] top-[792.56px] w-[66.466px]" data-name="Container" />;
 }
 
 function Paragraph2() {
@@ -298,7 +299,7 @@ function Paragraph2() {
 
 function ParagraphMargin2() {
   return (
-    <div className="absolute left-[150px] top-[355.56px]" data-name="Paragraph (margin)">
+    <div className="absolute left-[150px] top-[425.56px]" data-name="Paragraph (margin)">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pb-[66.466px] relative size-full">
         <Paragraph2 />
       </div>
@@ -318,7 +319,7 @@ function Container7() {
 
 function Container6() {
   return (
-    <div className="absolute left-[150px] top-[746.05px] w-[889.52px]" data-name="Container">
+    <div className="absolute left-[150px] top-[816.05px] w-[889.52px]" data-name="Container">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
         <Container7 />
         <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[43.203px] not-italic relative shrink-0 text-[#e2e2e2] text-[24px] tracking-[0.27px] w-[903.52px]">34 • Product Manager at Nova Arena Studios</p>
@@ -331,8 +332,12 @@ function Container4() {
   return (
     <div className="absolute content-stretch flex flex-col h-[1108px] items-start justify-center left-0 pl-[149.548px] pr-[132.932px] py-[132.932px] top-[-28.56px] w-[1172px]" data-name="Container">
       <ContainerMargin1 />
+      {/* section label — same position as every other section (112 from the top) */}
+      <div className="absolute left-[153.68px] top-[140.56px]">
+        <PulseLabel number={PULSE_SECTION.persona} text="Persona" desktop dark />
+      </div>
       <Container5 />
-      <p className="[word-break:break-word] absolute font-['Georgia',sans-serif] font-bold leading-[590.179px] left-[149.55px] not-italic text-[591.962px] text-[rgba(123,92,246,0.25)] top-[11.53px] tracking-[-11.8036px] whitespace-nowrap">“</p>
+      <p className="[word-break:break-word] absolute font-['Georgia',sans-serif] font-bold leading-[590.179px] left-[149.55px] not-italic text-[591.962px] text-[rgba(123,92,246,0.25)] top-[141.53px] tracking-[-11.8036px] whitespace-nowrap">“</p>
       <ParagraphMargin2 />
       <Container6 />
     </div>
@@ -354,7 +359,7 @@ function Text7() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[36.024px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#aa96fc] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">06</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#aa96fc] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">07</p>
       </div>
     </div>
   );
@@ -364,7 +369,7 @@ function Text8() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[10.448px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.71px] left-0 not-italic text-[#3a3a5c] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">/</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.71px] left-0 not-italic text-[var(--pulse-slash-on-dark)] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">/</p>
       </div>
     </div>
   );
@@ -374,7 +379,7 @@ function Text9() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[110.788px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.71px] left-0 not-italic text-[#e6e6fd] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">Solution</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.71px] left-0 not-italic text-[var(--pulse-body-on-dark)] text-[27.807px] top-[0.97px] tracking-[1.6px] uppercase whitespace-nowrap">Solution</p>
       </div>
     </div>
   );
@@ -396,7 +401,7 @@ function Heading2() {
   return (
     <div className="relative shrink-0 w-[1552.873px]" data-name="Heading 1">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[92px] tracking-[-3.9785px] w-[1555.2px] whitespace-pre-wrap">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[92px] tracking-[-3.4326px] w-[1555.2px] whitespace-pre-wrap">
           <span className="leading-[100px]">
             {`Pulse brings all your game data `}
             <br aria-hidden />
@@ -429,18 +434,18 @@ function ContainerMargin2() {
 function Paragraph3() {
   return (
     <div className="h-[168.891px] max-w-[1109.333251953125px] relative shrink-0 w-[1109.333px]" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-0 not-italic text-[#e6e6fd] text-[32.085px] top-[-2.92px] tracking-[0.3208px] w-[1109.333px]">
-        <span className="leading-[56.148px]">{`A `}</span>
-        <span className="font-['Inter',sans-serif] font-bold leading-[56.148px]">unified dashboard</span>
-        <span className="leading-[56.148px]">{` that combines `}</span>
-        <span className="font-['Inter',sans-serif] font-bold leading-[56.148px]">retention</span>
-        <span className="leading-[56.148px]">{`, `}</span>
-        <span className="font-['Inter',sans-serif] font-bold leading-[56.148px]">revenue</span>
-        <span className="leading-[56.148px]">{`, `}</span>
-        <span className="font-['Inter',sans-serif] font-bold leading-[56.148px]">player behavior</span>
-        <span className="leading-[56.148px]">{`, and `}</span>
-        <span className="font-['Inter',sans-serif] font-bold leading-[56.148px]">feature adoption</span>
-        <span className="leading-[56.148px]">{` so you can spot issues faster and make confident product decisions.`}</span>
+      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-0 not-italic text-[var(--pulse-body-on-dark)] text-[28px] top-[-2.92px] tracking-[0.2768px] w-[1109.333px]">
+        <span className="leading-[48.444px]">{`A `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">unified dashboard</span>
+        <span className="leading-[48.444px]">{` that combines `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">retention</span>
+        <span className="leading-[48.444px]">{`, `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">revenue</span>
+        <span className="leading-[48.444px]">{`, `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">player behavior</span>
+        <span className="leading-[48.444px]">{`, and `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">feature adoption</span>
+        <span className="leading-[48.444px]">{` so you can spot issues faster and make confident product decisions.`}</span>
       </p>
     </div>
   );
@@ -10792,7 +10797,7 @@ function Text33() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27px] tracking-[0.5561px] whitespace-nowrap">08</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27.747px] tracking-[0.5549px] whitespace-nowrap">09</p>
       </div>
     </div>
   );
@@ -10802,7 +10807,7 @@ function Text34() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[#3a3a5c] text-[27.807px] tracking-[0.5561px] whitespace-nowrap">/</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[var(--pulse-slash)] text-[27.747px] tracking-[0.5561px] whitespace-nowrap">/</p>
       </div>
     </div>
   );
@@ -10812,7 +10817,7 @@ function Text35() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[#0c0c1a] text-[27px] tracking-[0.5561px] whitespace-nowrap">DESIGN CONCEPTS</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[var(--pulse-ink)] text-[28px] tracking-[1.6px] whitespace-nowrap">DESIGN CONCEPTS</p>
       </div>
     </div>
   );
@@ -10832,11 +10837,11 @@ function Text36() {
   return (
     <div className="relative shrink-0 w-full" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[88px] whitespace-pre" dir="auto">
-          <span className="leading-[85px] text-[#7b5cf6]">Primary</span>
-          <span className="leading-[85px]">{` `}</span>
-          <span className="leading-[85px] text-[#7b5cf6]">KPI</span>
-          <span className="leading-[85px]">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[var(--pulse-ink)] text-[92px] tracking-[-3.4326px] whitespace-pre" dir="auto">
+          <span className="leading-[100px] text-[var(--pulse-accent)]">Primary</span>
+          <span className="leading-[100px]">{` `}</span>
+          <span className="leading-[100px] text-[var(--pulse-accent)]">KPI</span>
+          <span className="leading-[100px]">
             {` `}
             <br aria-hidden />
             at a Glance
@@ -10859,12 +10864,12 @@ function Frame16() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
       <Container1056 />
-      <p className="[word-break:break-word] font-['Inter',sans-serif] font-light leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[30px] w-[720px]" dir="auto">
-        <span className="leading-[40.618px]">{`The `}</span>
-        <span className="font-['Inter',sans-serif] font-medium leading-[40.618px]">highlighted KPI</span>
-        <span className="leading-[40.618px]">{` gives Product Managers an `}</span>
-        <span className="font-['Inter',sans-serif] font-medium leading-[40.618px]">{`instant view `}</span>
-        <span className="leading-[40.618px]">of player growth, helping them quickly assess product performance and identify trends.</span>
+      <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[0] not-italic relative shrink-0 text-[var(--pulse-ink)] text-[28px] tracking-[0.2768px] w-[720px]" dir="auto">
+        <span className="leading-[48.444px]">{`The `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">highlighted KPI</span>
+        <span className="leading-[48.444px]">{` gives Product Managers an `}</span>
+        <span className="font-['Inter',sans-serif] font-bold leading-[48.444px]">{`instant view `}</span>
+        <span className="leading-[48.444px]">of player growth, helping them quickly assess product performance and identify trends.</span>
       </p>
     </div>
   );
@@ -10872,7 +10877,7 @@ function Frame16() {
 
 function Frame15() {
   return (
-    <div className="absolute content-stretch flex flex-col gap-[44px] items-start left-0 pl-[80px] pr-[40px] top-[261px] w-[791px]">
+    <div className="absolute content-stretch flex flex-col gap-[44px] items-start left-0 pl-[153.68px] pr-[40px] top-[261px] w-[914px]">
       <Container1055 />
       <Frame16 />
     </div>
@@ -10889,16 +10894,13 @@ function Frame3() {
 }
 
 function Frame7() {
-  return <div className="bg-[#12053f] h-px relative shrink-0 w-full" />;
+  return <div className="bg-[var(--pulse-dark)] h-px relative shrink-0 w-full" />;
 }
 
 function Container1057() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-[1693px]" data-name="Container">
-      <p className="[word-break:break-word] font-['Segoe_UI:Regular',sans-serif] leading-[0] not-italic relative shrink-0 text-[0px] text-white tracking-[1.6174px] whitespace-nowrap">
-        <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">09</span>
-        <span className="leading-[30.325px] text-[27px]">{` / RETENTIONS`}</span>
-      </p>
+      <PulseLabel number={PULSE_SECTION.retentions} text="Retentions" desktop dark />
     </div>
   );
 }
@@ -10907,13 +10909,13 @@ function Frame4() {
   return (
     <div className="absolute content-stretch flex flex-col gap-[10px] h-[340px] items-start justify-center left-0 overflow-clip pt-[64px] px-[86px] top-[42px] w-[1920px]">
       <Container1057 />
-      <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] min-w-full not-italic relative shrink-0 text-[92px] text-center text-white w-[min-content] whitespace-pre-wrap" dir="auto">
-        <span className="leading-[98px]">
+      <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] min-w-full not-italic relative shrink-0 text-[92px] text-center text-white tracking-[-3.4326px] w-[min-content] whitespace-pre-wrap" dir="auto">
+        <span className="leading-[100px]">
           {`Understand what keeps players `}
           <br aria-hidden />
         </span>
-        <span className="leading-[98px] text-[#aa96fc]">coming back</span>
-        <span className="leading-[98px]">{` for more`}</span>
+        <span className="leading-[100px] text-[#aa96fc]">coming back</span>
+        <span className="leading-[100px]">{` for more`}</span>
       </p>
     </div>
   );
@@ -10942,7 +10944,7 @@ function Text37() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27px] tracking-[0.5561px] whitespace-nowrap">10</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27.747px] tracking-[0.5549px] whitespace-nowrap">11</p>
       </div>
     </div>
   );
@@ -10952,7 +10954,7 @@ function Text38() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[#3a3a5c] text-[27.807px] tracking-[0.5561px] whitespace-nowrap">/</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[var(--pulse-slash)] text-[27.747px] tracking-[0.5561px] whitespace-nowrap">/</p>
       </div>
     </div>
   );
@@ -10962,7 +10964,7 @@ function Text39() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[#0c0c1a] text-[27px] tracking-[0.5561px] whitespace-nowrap">REVENUE</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[41.71px] not-italic relative shrink-0 text-[var(--pulse-ink)] text-[28px] tracking-[1.6px] whitespace-nowrap">REVENUE</p>
       </div>
     </div>
   );
@@ -10982,13 +10984,13 @@ function Text40() {
   return (
     <div className="relative shrink-0 w-full" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[0px] w-[576px]" dir="auto">
-          <span className="leading-[85px] text-[88px]">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[var(--pulse-ink)] text-[0px] tracking-[-3.4326px] w-[620px]" dir="auto">
+          <span className="leading-[100px] text-[92px]">
             Revenue
             <br aria-hidden />
             {`Fuels `}
           </span>
-          <span className="leading-[85px] text-[#6220c7] text-[88px]">Growth</span>
+          <span className="leading-[100px] text-[var(--pulse-accent)] text-[92px]">Growth</span>
         </p>
       </div>
     </div>
@@ -10999,7 +11001,7 @@ function Container1059() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-name="Container">
       <Text40 />
-      <p className="[word-break:break-word] font-['Inter',sans-serif] font-light leading-[40.618px] not-italic relative shrink-0 text-[#1e293b] text-[30px] whitespace-nowrap" dir="auto">
+      <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[48.444px] not-italic relative shrink-0 text-[var(--pulse-ink)] text-[28px] tracking-[0.2768px] whitespace-nowrap" dir="auto">
         How players turn engagement
         <br aria-hidden />
         into revenue
@@ -11010,7 +11012,7 @@ function Container1059() {
 
 function Frame14() {
   return (
-    <div className="absolute content-stretch flex flex-col gap-[44px] items-start left-0 px-[80px] py-[10px] top-[285.5px] w-[756.312px]">
+    <div className="absolute content-stretch flex flex-col gap-[44px] items-start left-0 pl-[153.68px] pr-[80px] py-[10px] top-[285.5px] w-[860px]">
       <Container1058 />
       <Container1059 />
     </div>
@@ -11067,12 +11069,11 @@ function Container1060() {
 
 function Frame5() {
   return (
-    <div className="bg-[#040022] content-stretch shadow-[-320px_-525px_123px_rgba(197,17,232,0.01),-180px_-295px_103.5px_rgba(197,17,232,0.05),-80px_-131px_77px_rgba(197,17,232,0.09),-20px_-33px_42.5px_rgba(197,17,232,0.1)] isolate flex flex-col gap-[10px] h-[1571px] items-center justify-center p-[10px] relative shrink-0 w-[1920px]">
-      <Container1060 />
-      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Inter',sans-serif] font-extrabold leading-[0] left-[1006px] not-italic text-[92px] text-center text-white top-[360px] whitespace-pre" dir="auto">
-        <span className="leading-[98px]">{`See which `}</span>
-        <span className="leading-[98px] text-[#aa96fc]">screens</span>
-        <span className="leading-[98px]">
+    <div className="bg-[var(--pulse-dark)] content-stretch shadow-[-320px_-525px_123px_rgba(197,17,232,0.01),-180px_-295px_103.5px_rgba(197,17,232,0.05),-80px_-131px_77px_rgba(197,17,232,0.09),-20px_-33px_42.5px_rgba(197,17,232,0.1)] isolate flex flex-col gap-[10px] h-[1571px] items-center justify-center p-[10px] relative shrink-0 w-[1920px]">
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Inter',sans-serif] font-extrabold leading-[0] left-[1006px] not-italic text-[92px] text-center text-white top-[360px] tracking-[-3.4326px] whitespace-pre" dir="auto">
+        <span className="leading-[100px]">{`See which `}</span>
+        <span className="leading-[100px] text-[#aa96fc]">screens</span>
+        <span className="leading-[100px]">
           {` `}
           <br aria-hidden />
           players play the most
@@ -11082,11 +11083,9 @@ function Frame5() {
         {/* original screenshot in the shared premium tablet frame (app/PulsePopularScreens) */}
         <PopularScreensDevice width={1094} />
       </div>
-      <p className="[word-break:break-word] absolute font-['Segoe_UI:Regular',sans-serif] leading-[0] left-[893px] not-italic text-[0px] text-white top-[291px] tracking-[1.6174px] whitespace-nowrap" dir="auto">
-        <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">11</span>
-        <span className="leading-[30.325px] text-[27px]">{` / `}</span>
-        <span className="leading-[30.325px] text-[27px]">Features</span>
-      </p>
+      <div className="absolute left-[1006px] top-[291px] -translate-x-1/2">
+        <PulseLabel number={PULSE_SECTION.features} text="Features" desktop dark />
+      </div>
     </div>
   );
 }
@@ -11116,7 +11115,7 @@ function Frame20() {
     <div className="-translate-x-1/2 absolute bg-[#05081d] content-stretch flex items-center justify-center left-[calc(50%+0.5px)] top-[273px]">
       <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[0px] text-center text-white whitespace-nowrap" dir="auto">
         <span className="leading-[153.883px] text-[110px]">{`Thank you for `}</span>
-        <span className="leading-[153.883px] text-[#7b6cf5] text-[110px]">scroling</span>
+        <span className="leading-[153.883px] text-[var(--pulse-accent-on-dark)] text-[110px]">scroling</span>
       </p>
     </div>
   );

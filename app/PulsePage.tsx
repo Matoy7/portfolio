@@ -1,9 +1,13 @@
 import Desktop1 from "@/imports/Desktop-1/index";
 import MobileComponent from "@/imports/Mobile/index";
 import { CaseStudy } from "./CaseStudyLayout";
+import { PULSE_CSS_VARS } from "./pulseTokens";
 
 export default function PulsePage({ onNavigate }: { onNavigate: (page: string) => void }) {
   return (
+    <>
+    {/* Pulse design tokens as CSS variables (--pulse-*) for the exported artboards */}
+    <style>{PULSE_CSS_VARS}</style>
     <CaseStudy
       current="pulse"
       onNavigate={onNavigate}
@@ -20,5 +24,6 @@ export default function PulsePage({ onNavigate }: { onNavigate: (page: string) =
         reveal: { rootSelectors: ['[data-name="Mobile"]', ":scope > *"], skip: [0], offset: 32 },
       }}
     />
+    </>
   );
 }

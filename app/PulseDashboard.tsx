@@ -3,6 +3,8 @@ import lightDashboard from "@/imports/PulseDevices/dashboard-light.webp";
 import darkDashboard from "@/imports/PulseDevices/dashboard-dark.webp";
 import { TabletFrame, Screen } from "./DeviceFrame";
 import { Enlargeable } from "./Enlargeable";
+import { PULSE } from "./pulseTokens";
+import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
 
 /**
  * Pulse case study — "Dashboard" section (desktop + mobile).
@@ -14,32 +16,21 @@ import { Enlargeable } from "./Enlargeable";
  * (desktop 1920, mobile 375); CaseStudyLayout scales them.
  */
 
-/** Section number — consecutive with the other Pulse sections (mobile is one higher: it has the Persona label). */
-export const DASHBOARD_NUMBER_DESKTOP = "07";
-export const DASHBOARD_NUMBER_MOBILE = "08";
+/** Section number — consecutive and identical on desktop and mobile (app/PulseLabel). */
+export const DASHBOARD_NUMBER = PULSE_SECTION.dashboard;
 export const DASHBOARD_HEADLINE: [string, string, string] = ["Total ", "visibility", " from the main screen"];
 
-const NAVY = "#14123c";
-const PURPLE = "#5b0de6";
-const LABEL_PURPLE = "#7b5cf6";
-const BG = "#f7f4fe";
-const BLOB = "#efe8fc";
-const TRACK_OFF = "#ddd6f0";
-const FONT = "'Inter', sans-serif";
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+// design tokens (app/pulseTokens)
+const NAVY = PULSE.color.ink;
+const PURPLE = PULSE.color.accent;
+const BG = PULSE.color.lav50;
+const BLOB = PULSE.color.lav100;
+const TRACK_OFF = PULSE.color.lav200;
+const FONT = PULSE.font;
+const EASE = PULSE.ease;
 const SCREEN_RATIO = 960 / 1315; // the original light/dark screens (cut from the earlier mockups, unaltered)
 
-function Label({ desktop }: { desktop: boolean }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: desktop ? 11.073 : 8, lineHeight: desktop ? "41.621px" : "20px" }}>
-      <span style={{ color: LABEL_PURPLE, fontSize: desktop ? 27.747 : 16, fontWeight: 500, letterSpacing: desktop ? "0.5549px" : "0.7px" }}>
-        {desktop ? DASHBOARD_NUMBER_DESKTOP : DASHBOARD_NUMBER_MOBILE}
-      </span>
-      <span style={{ color: "#b9b4cf", fontSize: desktop ? 27.747 : 14 }}>/</span>
-      <span style={{ color: NAVY, fontSize: desktop ? 28 : 16, letterSpacing: desktop ? "1.6px" : "1.4px", textTransform: "uppercase" }}>Dashboard</span>
-    </div>
-  );
-}
+const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={DASHBOARD_NUMBER} text="Dashboard" desktop={desktop} />;
 
 function Headline({ size, line, tracking }: { size: number; line: number; tracking: number }) {
   return (

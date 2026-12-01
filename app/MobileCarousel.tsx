@@ -10,8 +10,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * The scroller contains its own overflow, so the page never scrolls sideways.
  */
 
-const DOT = "#d9d0f5";
-const DOT_ON = "#6220c7";
+import { PULSE } from "./pulseTokens";
+
+const DOT = PULSE.color.lav300;
+const DOT_ON = PULSE.color.accent;
 
 export function MobileCarousel({
   label,

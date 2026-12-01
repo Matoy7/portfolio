@@ -17,13 +17,15 @@
 
 import { useState, type CSSProperties } from "react";
 import { MobileCarousel } from "./MobileCarousel";
+import { PULSE } from "./pulseTokens";
+import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
 import gameAnalyticsLogo from "@/imports/PulseCompetitors/gameanalytics.svg";
 import unityLogo from "@/imports/PulseCompetitors/unity.svg";
 import amplitudeLogo from "@/imports/PulseCompetitors/amplitude.svg";
 import datadogLogo from "@/imports/PulseCompetitors/datadog.svg";
 
 /** Section number — Pulse sections are numbered consecutively; update if the order changes. */
-export const COMPETITORS_NUMBER = "04";
+export const COMPETITORS_NUMBER = PULSE_SECTION.competitors;
 
 export const COMPETITORS: {
   name: string;
@@ -58,14 +60,14 @@ export const COMPETITORS: {
   },
 ];
 
-const NAVY = "#13103a";
-const PURPLE = "#6220c7";
-const LABEL_PURPLE = "#7b5cf6";
-const CARD_BG = "#f1edfa";
-const PILL_BG = "#e3dbfb";
-const PILL_TEXT = "#3b1e8f";
-const FONT = "'Inter', sans-serif";
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+// design tokens (app/pulseTokens)
+const NAVY = PULSE.color.ink;
+const PURPLE = PULSE.color.accent;
+const CARD_BG = PULSE.color.lav100;
+const PILL_BG = PULSE.color.lav200;
+const PILL_TEXT = PULSE.color.accentStrong;
+const FONT = PULSE.font;
+const EASE = PULSE.ease;
 export const COMPETITORS_HEADING = "Key Players in the Market";
 
 function Logo({ c, size }: { c: (typeof COMPETITORS)[number]; size: number }) {
@@ -74,16 +76,7 @@ function Logo({ c, size }: { c: (typeof COMPETITORS)[number]; size: number }) {
   return <div aria-hidden style={{ width: size, height: size, flexShrink: 0 }} />;
 }
 
-function Label({ size }: { size: "desktop" | "mobile" }) {
-  const d = size === "desktop";
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: d ? 11.073 : 8, lineHeight: d ? "41.621px" : "20px" }}>
-      <span style={{ color: LABEL_PURPLE, fontSize: d ? 27.747 : 16, fontWeight: 500, letterSpacing: d ? "0.5549px" : "0.7px" }}>{COMPETITORS_NUMBER}</span>
-      <span style={{ color: "#b9b4cf", fontSize: d ? 27.747 : 14 }}>/</span>
-      <span style={{ color: NAVY, fontSize: d ? 28 : 16, letterSpacing: d ? "0.5549px" : "1.4px", textTransform: d ? "none" : "uppercase" }}>Competitor Analysis</span>
-    </div>
-  );
-}
+const Label = ({ size }: { size: "desktop" | "mobile" }) => <PulseLabel number={COMPETITORS_NUMBER} text="Competitor Analysis" desktop={size === "desktop"} />;
 
 function Pill({ children, d }: { children: string; d: boolean }) {
   return (
@@ -130,7 +123,7 @@ const NAME_OPEN_Y = D.pad + (D.logo - D.name * NAME_OPEN_SCALE) / 2 - NAME_REST_
 
 function DesktopCard({ c, active, onEnter, onLeave }: { c: (typeof COMPETITORS)[number]; active: boolean; onEnter: () => void; onLeave: () => void }) {
   return (
-    <div onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={onEnter} style={{ ...cardShell(active, 24, 1.5), height: D.h }}>
+    <div onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={onEnter} style={{ ...cardShell(active, PULSE.radius.card, 1.5), height: D.h }}>
       <div style={{ position: "absolute", left: D.pad, top: D.pad }}><Logo c={c} size={D.logo} /></div>
       <p
         style={{
@@ -166,7 +159,7 @@ export function PulseCompetitorsDesktop() {
     <section data-name="Competitor Analysis" style={{ position: "relative", flexShrink: 0, width: "100%", height: COMPETITORS_DESKTOP_HEIGHT, background: "#fff", fontFamily: FONT, color: NAVY }}>
       <div style={{ boxSizing: "border-box", padding: "112px 153.677px 0" }}>
         <Label size="desktop" />
-        <h2 style={{ margin: "48px 0 0", fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.6px", color: NAVY }}>{COMPETITORS_HEADING}</h2>
+        <h2 style={{ margin: "48px 0 0", fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: NAVY }}>{COMPETITORS_HEADING}</h2>
         <div style={{ width: 120, height: 7, borderRadius: 7, background: PURPLE, marginTop: 30 }} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24, marginTop: 64 }} onMouseLeave={() => setActive(null)}>
           {COMPETITORS.map((c, i) => (
@@ -184,7 +177,7 @@ const M = { w: 300, h: 170, pad: 18, logo: 40 };
 
 function MobileCard({ c }: { c: (typeof COMPETITORS)[number] }) {
   return (
-    <div style={{ position: "relative", width: M.w, height: M.h, boxSizing: "border-box", padding: M.pad, borderRadius: 18, background: CARD_BG }}>
+    <div style={{ position: "relative", width: M.w, height: M.h, boxSizing: "border-box", padding: M.pad, borderRadius: PULSE.radius.cardMobile, background: CARD_BG }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <Logo c={c} size={M.logo} />
         <div style={{ minWidth: 0 }}>
@@ -200,7 +193,7 @@ function MobileCard({ c }: { c: (typeof COMPETITORS)[number] }) {
 export function PulseCompetitorsMobile() {
   return (
     <section data-name="Competitor Analysis" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY }}>
-      <div style={{ padding: "40px 24px 56px" }}>
+      <div style={{ padding: "64px 24px 64px" }}>
         <Label size="mobile" />
         <h2 style={{ margin: "24px 0 0", fontSize: 28, lineHeight: "34px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>{COMPETITORS_HEADING}</h2>
         <div style={{ width: 40, height: 4, borderRadius: 4, background: PURPLE, marginTop: 14 }} />
