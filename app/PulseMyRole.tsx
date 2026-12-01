@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { RoleCard, BENTO_DESKTOP } from "./PulseRoleBento";
+import { RoleCard, BENTO_DESKTOP, BENTO_MOBILE } from "./PulseRoleBento";
 
-const M_SCALE = 327 / 642;
+const M_SCALE = 327 / BENTO_MOBILE.width;
 
 /**
  * Pulse case study — "My Role" section (desktop + mobile).
@@ -103,15 +103,14 @@ export function PulseMyRoleDesktop() {
       {/* six areas — bento grid */}
       <div onMouseLeave={() => setActive(null)}>
         {MY_ROLE_AREAS.map((a, i) => {
-          const [x, row, w] = BENTO_DESKTOP.cells[i];
+          const c = BENTO_DESKTOP.cells[i];
           return (
-            <div key={a.title} style={abs({ left: BENTO_DESKTOP.left + x, top: BENTO_DESKTOP.top + row * (BENTO_DESKTOP.rowH + BENTO_DESKTOP.gap) })}>
+            <div key={a.title} style={abs({ left: BENTO_DESKTOP.left + c.x, top: BENTO_DESKTOP.top + c.y })}>
               <RoleCard
                 index={i}
                 title={a.title}
                 text={a.text}
-                w={w}
-                h={BENTO_DESKTOP.rowH}
+                cell={c}
                 active={active === i}
                 handlers={{
                   onMouseEnter: () => setActive(i),
@@ -157,25 +156,25 @@ export function PulseMyRoleMobile() {
           ))}
         </div>
 
-        {/* same bento cards, one per row, scaled from 642×250 design units to the 327px column */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 28 }}>
-          {MY_ROLE_AREAS.map((a, i) => (
-            <div key={a.title} style={{ width: 327, height: 250 * M_SCALE, position: "relative" }}>
-              <div style={{ position: "absolute", left: 0, top: 0, transform: `scale(${M_SCALE})`, transformOrigin: "top left" }}>
-                <RoleCard
-                  index={i}
-                  title={a.title}
-                  text={a.text}
-                  w={642}
-                  h={250}
-                  titleSize={68}
-                  descSize={34}
-                  active={open === i}
-                  handlers={{ onClick: () => setOpen((cur) => (cur === i ? null : i)) }}
-                />
-              </div>
-            </div>
-          ))}
+        {/* same bento, two-column mobile arrangement, scaled from design units to the 327px column */}
+        <div style={{ position: "relative", width: 327, height: BENTO_MOBILE.height * M_SCALE, marginTop: 28 }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: BENTO_MOBILE.width, height: BENTO_MOBILE.height, transform: `scale(${M_SCALE})`, transformOrigin: "top left" }}>
+            {MY_ROLE_AREAS.map((a, i) => {
+              const c = BENTO_MOBILE.cells[i];
+              return (
+                <div key={a.title} style={{ position: "absolute", left: c.x, top: c.y }}>
+                  <RoleCard
+                    index={i}
+                    title={a.title}
+                    text={a.text}
+                    cell={c}
+                    active={open === i}
+                    handlers={{ onClick: () => setOpen((cur) => (cur === i ? null : i)) }}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
