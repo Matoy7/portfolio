@@ -251,7 +251,7 @@ export function PulseMyRoleMobile() {
     >
       <Atmosphere waveW={240} waveH={64} waveScale={0.5} />
 
-      <div style={{ position: "relative", padding: "40px 24px 104px" }}>
+      <div style={{ position: "relative", padding: "40px 24px 56px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, lineHeight: "20px" }}>
           <span style={{ color: LAVENDER, fontSize: 16, fontWeight: 500, letterSpacing: "0.7px" }}>{MY_ROLE_NUMBER}</span>
           <span style={{ color: "#3a3a5c", fontSize: 14 }}>/</span>

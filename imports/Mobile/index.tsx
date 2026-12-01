@@ -203,7 +203,7 @@ function Paragraph1() {
 
 function Section3() {
   return (
-    <div className="absolute bg-white content-stretch flex flex-col h-[255px] items-start left-0 pb-[64px] pt-[24px] px-[24px] top-[269px] w-[375px]" data-name="Section">
+    <div className="absolute bg-white content-stretch flex flex-col h-[255px] items-start left-0 pb-[64px] pt-[24px] px-[24px] top-[0px] w-[375px]" data-name="Section">
       <SectionLabel1 />
       <Heading3 />
       <Paragraph1 />
@@ -4796,11 +4796,10 @@ function Container() {
 
 function Frame14() {
   return (
-    <div className="h-[599px] relative shrink-0 w-[375px]">
+    <div className="h-[330px] relative shrink-0 w-[375px]">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
         <Section2 />
         <Section3 />
-        <Container />
       </div>
     </div>
   );
@@ -5669,6 +5668,12 @@ function Section8() {
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start overflow-clip relative rounded-[inherit] size-full">
         <Container157 />
         <ImageWireframeMockup />
+        {/* dark-mode dashboard (moved here from the Problem section) — bleeds off the right edge like its original composition */}
+        <div className="relative shrink-0 w-full h-[324px]">
+          <div className="absolute left-0 top-[52px]">
+            <Container />
+          </div>
+        </div>
         <Container159 />
       </div>
     </div>
