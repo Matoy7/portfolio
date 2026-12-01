@@ -10,6 +10,7 @@ import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
 import imgFrame49 from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
 import imgImage30 from "./e36a1b9952b7bcd1e980428ed3348c0e08451764.png";
 import { PulseMyRoleDesktop } from "@/app/PulseMyRole";
+import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
 
 function Hero() {
   return (
@@ -346,7 +347,7 @@ function Text7() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[36.024px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#7b5cf6] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">04</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#7b5cf6] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">05</p>
       </div>
     </div>
   );
@@ -10676,7 +10677,7 @@ function Container1053() {
     <div className="relative shrink-0 w-[581.268px]" data-name="Container">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
         <p className="[word-break:break-word] font-['Segoe_UI:Regular',sans-serif] leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[0px] tracking-[1.6174px] whitespace-nowrap">
-          <span className="leading-[30.325px] text-[#3200ff] text-[27px]">05</span>
+          <span className="leading-[30.325px] text-[#3200ff] text-[27px]">06</span>
           <span className="leading-[30.325px] text-[27px]">{` / DASHBOARD`}</span>
         </p>
       </div>
@@ -10784,7 +10785,7 @@ function Text33() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27px] tracking-[0.5561px] whitespace-nowrap">06</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27px] tracking-[0.5561px] whitespace-nowrap">07</p>
       </div>
     </div>
   );
@@ -10890,7 +10891,7 @@ function Container1057() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-[1693px]" data-name="Container">
       <p className="[word-break:break-word] font-['Segoe_UI:Regular',sans-serif] leading-[0] not-italic relative shrink-0 text-[0px] text-white tracking-[1.6174px] whitespace-nowrap">
-        <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">07</span>
+        <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">08</span>
         <span className="leading-[30.325px] text-[27px]">{` / RETENTIONS`}</span>
       </p>
     </div>
@@ -10934,7 +10935,7 @@ function Text37() {
   return (
     <div className="relative shrink-0" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27px] tracking-[0.5561px] whitespace-nowrap">08</p>
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-medium leading-[41.71px] not-italic relative shrink-0 text-[#7b5cf6] text-[27px] tracking-[0.5561px] whitespace-nowrap">09</p>
       </div>
     </div>
   );
@@ -11074,7 +11075,7 @@ function Frame5() {
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage281} />
       </div>
       <p className="[word-break:break-word] absolute font-['Segoe_UI:Regular',sans-serif] leading-[0] left-[893px] not-italic text-[0px] text-white top-[291px] tracking-[1.6174px] whitespace-nowrap" dir="auto">
-        <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">09</span>
+        <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">10</span>
         <span className="leading-[30.325px] text-[27px]">{` / `}</span>
         <span className="leading-[30.325px] text-[27px]">Features</span>
       </p>
@@ -11113,7 +11114,7 @@ function Frame20() {
 
 function Frame21() {
   return (
-    <div className="absolute h-[791px] left-0 top-[13304px] w-[1920px]">
+    <div className="absolute h-[791px] left-0 top-[14614px] w-[1920px]">
       <div className="absolute h-[791px] left-0 top-0 w-[1920px]" data-name="image 30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="" className="absolute h-[136.66%] left-[-0.02%] max-w-none top-[-20.23%] w-[100.04%]" src={imgImage30} />
@@ -11131,6 +11132,7 @@ export default function Desktop() {
       <CreateWireframesForApp />
       <PulseMyRoleDesktop />
       <Container1 />
+      <PulseCompetitorsDesktop />
       <Frame />
       <Container8 />
       <Frame6 />
