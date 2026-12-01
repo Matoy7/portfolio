@@ -1,3 +1,4 @@
+import { PulseRevenueDrawerMobile } from "@/app/PulseRevenueDrawer";
 import { PulseDashboardMobile } from "@/app/PulseDashboard";
 import svgPaths from "./svg-0vcmwq8lts";
 import imgFrame51 from "./8e3397b1cc7c9da7591fe5d03f126bfa8629900b.png";
@@ -5988,13 +5989,11 @@ function Container168() {
 }
 
 function Section11() {
+  // 11 / Revenue — shared sliding drawer (app/PulseRevenueDrawer)
   return (
-    <div className="bg-white h-[766px] relative shrink-0 w-full" data-name="Section">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <Container166 />
-        <Container168 />
-      </div>
-    </div>
+    <PulseRevenueDrawerMobile>
+      <Frame13 />
+    </PulseRevenueDrawerMobile>
   );
 }
 
