@@ -4923,7 +4923,7 @@ function Text50() {
   return (
     <div className="h-[20px] relative shrink-0 w-[19.219px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">07</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#aa96fc] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">07</p>
       </div>
     </div>
   );
@@ -4943,7 +4943,7 @@ function Text52() {
   return (
     <div className="h-[20px] relative shrink-0 w-[83.281px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[20px] left-0 not-italic text-[#0c0c1a] text-[16px] top-0 tracking-[1.4px] uppercase whitespace-nowrap">Solution</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[20px] left-0 not-italic text-[#e6e6fd] text-[16px] top-0 tracking-[1.4px] uppercase whitespace-nowrap">Solution</p>
       </div>
     </div>
   );
@@ -4965,9 +4965,9 @@ function Heading5() {
   return (
     <div className="relative shrink-0 w-full" data-name="Heading 2">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[24px] relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[#0c0c1a] text-[0px] tracking-[-1px] w-[327px]">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[0px] tracking-[-1px] w-[327px]">
           <span className="leading-[normal] text-[24px]">{`Pulse brings all your game data `}</span>
-          <span className="leading-[normal] text-[#7b5cf6] text-[24px]">into one place</span>
+          <span className="leading-[normal] text-[#aa96fc] text-[24px]">into one place</span>
         </p>
       </div>
     </div>
@@ -4978,17 +4978,17 @@ function Paragraph88() {
   return (
     <div className="relative shrink-0 w-full" data-name="Paragraph">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[8px] relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[0] not-italic relative shrink-0 text-[#0c0c1a] text-[0px] w-[327px]">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-normal leading-[0] not-italic relative shrink-0 text-[#e6e6fd] text-[0px] w-[327px]">
           <span className="leading-[28px] text-[16px]">{`A `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">unified dashboard</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">unified dashboard</span>
           <span className="leading-[28px] text-[16px]">{` that combines `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">retention</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">retention</span>
           <span className="leading-[28px] text-[16px]">{`, `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">revenue</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">revenue</span>
           <span className="leading-[28px] text-[16px]">{`, `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">player behavior</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">player behavior</span>
           <span className="leading-[28px] text-[16px]">{`, and `}</span>
-          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px]">feature adoption</span>
+          <span className="font-['Inter',sans-serif] font-bold leading-[28px] text-[16px] text-white">feature adoption</span>
           <span className="leading-[28px] text-[16px]">{` so you can spot issues faster and make confident product decisions.`}</span>
         </p>
       </div>
@@ -4998,7 +4998,7 @@ function Paragraph88() {
 
 function Section5() {
   return (
-    <div className="bg-white relative shrink-0 w-full" data-name="Section">
+    <div className="bg-[#0c0425] relative shrink-0 w-full" data-name="Section">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[24px] py-[64px] relative size-full">
         <SectionLabel3 />
         <Heading5 />

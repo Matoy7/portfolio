@@ -348,7 +348,7 @@ function Text7() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[36.024px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#7b5cf6] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">06</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#aa96fc] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">06</p>
       </div>
     </div>
   );
@@ -368,7 +368,7 @@ function Text9() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[110.788px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.71px] left-0 not-italic text-[#0c0c1a] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">Solution</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[41.71px] left-0 not-italic text-[#e6e6fd] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">Solution</p>
       </div>
     </div>
   );
@@ -390,12 +390,12 @@ function Heading2() {
   return (
     <div className="relative shrink-0 w-[1552.873px]" data-name="Heading 1">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[#0c0c1a] text-[92px] tracking-[-3.9785px] w-[1555.2px] whitespace-pre-wrap">
+        <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-white text-[92px] tracking-[-3.9785px] w-[1555.2px] whitespace-pre-wrap">
           <span className="leading-[100px]">
             {`Pulse brings all your game data `}
             <br aria-hidden />
           </span>
-          <span className="leading-[100px] text-[#7b5cf6]">into one place</span>
+          <span className="leading-[100px] text-[#aa96fc]">into one place</span>
         </p>
       </div>
     </div>
@@ -423,7 +423,7 @@ function ContainerMargin2() {
 function Paragraph3() {
   return (
     <div className="h-[168.891px] max-w-[1109.333251953125px] relative shrink-0 w-[1109.333px]" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-0 not-italic text-[#0c0c1a] text-[32.085px] top-[-2.92px] tracking-[0.3208px] w-[1109.333px]">
+      <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-normal leading-[0] left-0 not-italic text-[#e6e6fd] text-[32.085px] top-[-2.92px] tracking-[0.3208px] w-[1109.333px]">
         <span className="leading-[56.148px]">{`A `}</span>
         <span className="font-['Inter',sans-serif] font-bold leading-[56.148px]">unified dashboard</span>
         <span className="leading-[56.148px]">{` that combines `}</span>
@@ -452,7 +452,7 @@ function ParagraphMargin3() {
 
 function Container8() {
   return (
-    <div className="bg-white h-[900px] relative shrink-0 w-full" data-name="Container">
+    <div className="bg-[#0c0425] h-[900px] relative shrink-0 w-full" data-name="Container">
       <div className="flex flex-col justify-center size-full">
         <div className="content-stretch flex flex-col items-start justify-center px-[154.007px] py-[136.895px] relative size-full">
           <Container9 />
