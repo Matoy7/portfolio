@@ -11,6 +11,7 @@ import imgImageRevenueAnalytics from "./362c93b00f2285705f315b8a57cc4d242b42b940
 import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
 import imgSection1 from "./e36a1b9952b7bcd1e980428ed3348c0e08451764.png";
 import { imgSvg, imgImage3Vectorized, imgSvg1, imgIcon, imgIcon1, imgIcon2, imgIcon3, imgIcon4 } from "./svg-dp0w6";
+import { PulseMyRoleMobile } from "@/app/PulseMyRole";
 
 function Frame6() {
   return (
@@ -6075,6 +6076,7 @@ export default function Mobile() {
     <div className="bg-white content-stretch flex flex-col items-start relative size-full" data-name="Mobile">
       <Section />
       <Section1 />
+      <PulseMyRoleMobile />
       <Frame14 />
       <Section4 />
       <Section5 />

@@ -9,6 +9,7 @@ import imgFrame39 from "./0cdf4e90a762e29c664d6f8eae9808ec45f8eca5.png";
 import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
 import imgFrame49 from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
 import imgImage30 from "./e36a1b9952b7bcd1e980428ed3348c0e08451764.png";
+import { PulseMyRoleDesktop } from "@/app/PulseMyRole";
 
 function Hero() {
   return (
@@ -11112,7 +11113,7 @@ function Frame20() {
 
 function Frame21() {
   return (
-    <div className="absolute h-[791px] left-0 top-[13334px] w-[1920px]">
+    <div className="absolute h-[791px] left-0 top-[14374px] w-[1920px]">
       <div className="absolute h-[791px] left-0 top-0 w-[1920px]" data-name="image 30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="" className="absolute h-[136.66%] left-[-0.02%] max-w-none top-[-20.23%] w-[100.04%]" src={imgImage30} />
@@ -11128,6 +11129,7 @@ export default function Desktop() {
     <div className="bg-white content-stretch flex flex-col items-start relative size-full" data-name="Desktop">
       <MainContent />
       <CreateWireframesForApp />
+      <PulseMyRoleDesktop />
       <Container1 />
       <Frame />
       <Container8 />
