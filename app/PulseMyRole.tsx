@@ -61,7 +61,7 @@ function Label({ desktop }: { desktop: boolean }) {
 }
 
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
-export const MY_ROLE_DESKTOP_HEIGHT = 960; // fixed so the desktop thank-you block offset stays exact
+export const MY_ROLE_DESKTOP_HEIGHT = 830; // fixed so the desktop thank-you block offset stays exact
 
 export function PulseMyRoleDesktop() {
   const [active, setActive] = useState<number | null>(null);
@@ -71,7 +71,7 @@ export function PulseMyRoleDesktop() {
       style={{ position: "relative", flexShrink: 0, width: "100%", height: MY_ROLE_DESKTOP_HEIGHT, background: "#fff", fontFamily: FONT, color: NAVY, overflow: "hidden" }}
     >
       <div aria-hidden style={abs({ left: 2000 - 520, top: -180 - 341, width: 1040, height: 682, borderRadius: "50%", background: BLOB })} />
-      <div aria-hidden style={abs({ left: 60 - 380, top: 1245 - 380, width: 760, height: 760, borderRadius: "50%", background: BLOB })} />
+      <div aria-hidden style={abs({ left: 60 - 380, top: 1115 - 380, width: 760, height: 760, borderRadius: "50%", background: BLOB })} />
 
       <div style={abs({ left: 153.68, top: 112 })}>
         <Label desktop />
@@ -104,16 +104,16 @@ export function PulseMyRoleDesktop() {
       {/* six areas — bento grid */}
       <div onMouseLeave={() => setActive(null)}>
         {MY_ROLE_AREAS.map((a, i) => {
-          const x = (i % G.cols) * (G.cell + G.gap);
-          const y = Math.floor(i / G.cols) * (G.cell + G.gap);
+          const x = (i % G.cols) * (G.cellW + G.gap);
+          const y = Math.floor(i / G.cols) * (G.cellH + G.gap);
           return (
             <div key={a.title} style={abs({ left: G.left + x, top: G.top + y })}>
               <RoleCard
                 index={i}
                 title={a.title}
                 text={a.text}
-                w={G.cell}
-                h={G.cell}
+                w={G.cellW}
+                h={G.cellH}
                 pad={G.pad}
                 titleSize={G.titleSize}
                 descSize={G.descSize}

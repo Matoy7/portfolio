@@ -57,7 +57,7 @@ export function RoleCard({
       }}
     >
       {/* index */}
-      <p style={{ position: "absolute", left: pad, top: pad - indexSize * 0.2, margin: 0, fontSize: indexSize, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${indexSize * 0.04}px`, color: P, pointerEvents: "none" }}>
+      <p style={{ position: "absolute", left: pad, top: pad - indexSize * 0.2, margin: 0, fontSize: indexSize, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${indexSize * 0.04}px`, color: P, pointerEvents: "none", opacity: active ? 0 : 1, transition: `opacity 240ms ${EASE}` }}>
         {String(index + 1).padStart(2, "0")}
       </p>
 
@@ -100,8 +100,8 @@ export function RoleCard({
   );
 }
 
-/** Desktop (1920 artboard units): 3 × 2 grid of identical square cells. */
-export const GRID_DESKTOP = { left: 747, top: 170, cols: 3, cell: 360, gap: 18, pad: 40, titleSize: 36, descSize: 25, indexSize: 22 };
+/** Desktop (1920 artboard units): 3 × 2 grid of identical cells, aligned to the headline top and the info panel bottom. */
+export const GRID_DESKTOP = { left: 747, top: 253, cols: 3, cellW: 360, cellH: 220, gap: 18, pad: 38, titleSize: 36, descSize: 24, indexSize: 22 };
 
 /** Mobile (design units, 654 wide → scaled to the 327px column): one column of identical cells. */
-export const GRID_MOBILE = { width: 654, cellH: 210, gap: 18, pad: 36, titleSize: 60, descSize: 30, indexSize: 26 };
+export const GRID_MOBILE = { width: 654, cellH: 172, gap: 16, pad: 34, titleSize: 58, descSize: 28, indexSize: 26 };
