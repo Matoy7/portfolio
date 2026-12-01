@@ -1,3 +1,4 @@
+import { PulseDashboardMobile } from "@/app/PulseDashboard";
 import svgPaths from "./svg-0vcmwq8lts";
 import imgFrame51 from "./8e3397b1cc7c9da7591fe5d03f126bfa8629900b.png";
 import imgImage from "./e80369b0bde9bc36bf18f9bf130673329ab18cff.png";
@@ -6089,7 +6090,7 @@ export default function Mobile() {
       <Section4 />
       <PulseKeyInsightsMobile />
       <Section5 />
-      <Section8 />
+      <PulseDashboardMobile />
       <Section9 />
       <Section10 />
       <Section11 />
