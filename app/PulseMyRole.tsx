@@ -1,11 +1,11 @@
 /**
  * Pulse case study — "My Role" section (desktop + mobile).
  *
- * Sits between "01 / About" (Product Overview) and "02 / Problem".
+ * Sits between "01 / About" (Product Overview) and "03 / Problem".
  * Built in the case study's own artboard units (desktop 1920px, mobile 375px
- * wide; the artboards are scaled to the viewport by CaseStudyLayout) and in
- * Pulse's existing tokens: navy #0c0425, lavender #aa96fc, violet #7b5cf6,
- * body #e6e6fd, Inter.
+ * wide; the artboards are scaled to the viewport by CaseStudyLayout).
+ * White version: white background, deep navy text, Pulse purple accents,
+ * Inter — no gradients or decorative wave.
  *
  * CONTENT IS DRAFT — edit the constants below. Nothing here is confirmed
  * project fact yet; it mirrors the reference copy and is to be validated.
@@ -35,15 +35,17 @@ export const MY_ROLE_DETAILS: { icon: IconName; label: string; value: string }[]
 export const MY_ROLE_NUMBER = "02";
 // ─────────────────────────────────────────────────────────────────────
 
-const NAVY = "#0c0425";
-const LAVENDER = "#aa96fc";
-const VIOLET = "#7b5cf6";
-const BODY = "#e6e6fd";
-const MUTED = "#b4aed6";
+const NAVY = "#13103a"; // deep navy (not black)
+const SUB = "#4a4766"; // secondary navy/gray
+const PURPLE = "#6220c7"; // Pulse primary — icons, underline
+const LABEL_PURPLE = "#7b5cf6"; // section-number purple, same as the other Pulse sections
+const TILE_BG = "#f3effe"; // very light purple icon background
+const BORDER = "#e4dafb"; // subtle light-purple card border
+const DIVIDER = "#ece6fb";
 const FONT = "'Inter', sans-serif";
 
 /** Lucide icon paths (ISC), inlined — the project has no icon package. */
-function Icon({ name, size, color = LAVENDER, stroke = 1.75 }: { name: IconName; size: number; color?: string; stroke?: number }) {
+function Icon({ name, size, color = PURPLE, stroke = 1.75 }: { name: IconName; size: number; color?: string; stroke?: number }) {
   const p = { fill: "none", stroke: color, strokeWidth: stroke, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const paths: Record<IconName, JSX.Element> = {
     search: (<><circle cx="11" cy="11" r="8" {...p} /><path d="m21 21-4.3-4.3" {...p} /></>),
@@ -86,146 +88,90 @@ function Icon({ name, size, color = LAVENDER, stroke = 1.75 }: { name: IconName;
   );
 }
 
-/** Soft violet glow + the light "wave" from the reference, purely decorative. */
-function Atmosphere({ waveW, waveH, waveScale }: { waveW: number; waveH: number; waveScale: number }) {
+function Label({ desktop }: { desktop: boolean }) {
   return (
-    <div aria-hidden style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(ellipse 55% 60% at 0% 0%, rgba(123,92,246,0.22), transparent 70%)`,
-        }}
-      />
-      <svg
-        width={waveW}
-        height={waveH}
-        viewBox="0 0 600 200"
-        preserveAspectRatio="none"
-        style={{ position: "absolute", right: 0, bottom: 0 }}
-      >
-        <defs>
-          <linearGradient id={`mr-wave-${waveScale}`} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor={VIOLET} stopOpacity="0" />
-            <stop offset="0.45" stopColor="#9a6bff" stopOpacity="0.95" />
-            <stop offset="1" stopColor={VIOLET} stopOpacity="0.35" />
-          </linearGradient>
-          <linearGradient id={`mr-fill-${waveScale}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor={VIOLET} stopOpacity="0.28" />
-            <stop offset="1" stopColor={VIOLET} stopOpacity="0" />
-          </linearGradient>
-          <filter id={`mr-glow-${waveScale}`} x="-20%" y="-50%" width="140%" height="200%">
-            <feGaussianBlur stdDeviation={6 * waveScale} />
-          </filter>
-        </defs>
-        <path d="M0 200 C 150 200, 210 190, 260 120 C 310 50, 420 40, 600 80 L600 200 Z" fill={`url(#mr-fill-${waveScale})`} />
-        <path d="M0 200 C 150 200, 210 190, 260 120 C 310 50, 420 40, 600 80" fill="none" stroke={`url(#mr-wave-${waveScale})`} strokeWidth={10 * waveScale} filter={`url(#mr-glow-${waveScale})`} />
-        <path d="M0 200 C 150 200, 210 190, 260 120 C 310 50, 420 40, 600 80" fill="none" stroke={`url(#mr-wave-${waveScale})`} strokeWidth={2.5 * waveScale} />
-      </svg>
+    <div style={{ display: "flex", alignItems: "center", gap: desktop ? 11.073 : 8, lineHeight: desktop ? "41.621px" : "20px" }}>
+      <span style={{ color: LABEL_PURPLE, fontSize: desktop ? 27.747 : 16, fontWeight: 500, letterSpacing: desktop ? "0.5549px" : "0.7px" }}>{MY_ROLE_NUMBER}</span>
+      <span style={{ color: "#b9b4cf", fontSize: desktop ? 27.747 : 14 }}>/</span>
+      <span style={{ color: NAVY, fontSize: desktop ? 28 : 16, letterSpacing: desktop ? "0.5549px" : "1.4px", textTransform: desktop ? "none" : "uppercase" }}>My Role</span>
     </div>
   );
 }
 
-const PANEL_BG = "rgba(255,255,255,0.035)";
-const PANEL_BORDER = "1px solid rgba(170,150,252,0.16)";
-const TILE_BG = "rgba(123,92,246,0.20)";
-
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
-export const MY_ROLE_DESKTOP_HEIGHT = 1040;
+// Side margins match the other Pulse sections (153.68px ≈ 8%). Of the content
+// width: left column 38%, gap 5%, right card 57%.
+export const MY_ROLE_DESKTOP_HEIGHT = 990; // fixed so the desktop thank-you block offset stays exact
 
 export function PulseMyRoleDesktop() {
   return (
     <section
       data-name="My Role"
-      style={{
-        position: "relative",
-        flexShrink: 0,
-        width: "100%",
-        height: MY_ROLE_DESKTOP_HEIGHT,
-        background: NAVY,
-        fontFamily: FONT,
-        color: BODY,
-      }}
+      style={{ position: "relative", flexShrink: 0, width: "100%", height: MY_ROLE_DESKTOP_HEIGHT, background: "#fff", fontFamily: FONT, color: NAVY }}
     >
-      <Atmosphere waveW={1020} waveH={190} waveScale={1} />
-
-      <div
-        style={{
-          position: "relative",
-          height: "100%",
-          boxSizing: "border-box",
-          padding: "136px 153.68px 120px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-        }}
-      >
-        {/* top: heading + intro | responsibilities panel */}
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 88 }}>
-          <div style={{ width: 540, flexShrink: 0, paddingTop: 10 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 11.073, lineHeight: "35.987px", letterSpacing: "0.4798px" }}>
-              <span style={{ color: LAVENDER, fontSize: 27.75, fontWeight: 500 }}>{MY_ROLE_NUMBER}</span>
-              <span style={{ color: "#3a3a5c", fontSize: 23.991 }}>/</span>
-              <span style={{ color: BODY, fontSize: 28 }}>My Role</span>
-            </div>
-            <h2 style={{ margin: "59px 0 0", fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: "#fff" }}>
-              My Role
-            </h2>
-            <div style={{ width: 100, height: 6, borderRadius: 6, background: VIOLET, marginTop: 34 }} />
-            <p style={{ margin: "52px 0 0", fontSize: 28, lineHeight: "44px", letterSpacing: "0.2768px", color: BODY, opacity: 0.86 }}>
-              {MY_ROLE_INTRO}
-            </p>
+      <div style={{ boxSizing: "border-box", padding: "112px 153.68px 0" }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: "5%" }}>
+          {/* left column — 38% */}
+          <div style={{ flex: "0 0 38%", minWidth: 0 }}>
+            <Label desktop />
+            <h2 style={{ margin: "64px 0 0", fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: NAVY }}>My Role</h2>
+            <div style={{ width: 100, height: 5, borderRadius: 5, background: PURPLE, marginTop: 34 }} />
+            <p style={{ margin: "56px 0 0", maxWidth: 520, fontSize: 28, lineHeight: 1.5, color: NAVY }}>{MY_ROLE_INTRO}</p>
           </div>
 
+          {/* right column — 57%: responsibilities card */}
           <div
             style={{
-              flex: 1,
-              background: PANEL_BG,
-              border: PANEL_BORDER,
+              flex: "0 0 57%",
+              minWidth: 0,
+              boxSizing: "border-box",
+              marginTop: 40,
+              padding: "44px 48px",
+              border: `2px solid ${BORDER}`,
               borderRadius: 32,
-              padding: "52px 56px",
+              background: "#fff",
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              columnGap: 44,
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              columnGap: 40,
             }}
           >
-            {MY_ROLE_AREAS.map((a, i) => (
-              <div
-                key={a.title}
-                style={{
-                  padding: i < 3 ? "0 0 44px" : "44px 0 0",
-                  borderBottom: i < 3 ? "1px solid rgba(170,150,252,0.14)" : "none",
-                }}
-              >
-                <div style={{ width: 76, height: 76, borderRadius: 20, background: TILE_BG, display: "grid", placeItems: "center" }}>
-                  <Icon name={a.icon} size={38} />
+            {MY_ROLE_AREAS.flatMap((a, i) => {
+              const cell = (
+                <div key={a.title} style={{ padding: i < 3 ? "0 0 28px" : "28px 0 0" }}>
+                  <div style={{ width: 64, height: 64, borderRadius: 16, background: TILE_BG, display: "grid", placeItems: "center" }}>
+                    <Icon name={a.icon} size={32} />
+                  </div>
+                  <p style={{ margin: "18px 0 0", fontSize: 26, lineHeight: "32px", fontWeight: 700, color: NAVY, letterSpacing: "-0.3px" }}>{a.title}</p>
+                  <p style={{ margin: "6px 0 0", fontSize: 22, lineHeight: "30px", color: SUB }}>{a.text}</p>
                 </div>
-                <p style={{ margin: "26px 0 0", fontSize: 30, lineHeight: "38px", fontWeight: 700, color: "#fff", letterSpacing: "-0.3px" }}>{a.title}</p>
-                <p style={{ margin: "8px 0 0", fontSize: 23, lineHeight: "32px", color: MUTED }}>{a.text}</p>
-              </div>
-            ))}
+              );
+              // one continuous divider between the two rows
+              return i === 2 ? [cell, <div key="divider" style={{ gridColumn: "1 / -1", height: 2, background: DIVIDER }} />] : [cell];
+            })}
           </div>
         </div>
 
-        {/* bottom: project details */}
-        <div style={{ display: "flex", alignItems: "stretch" }}>
+        {/* project details — Role 35% / Duration 20% / Tools 45% */}
+        <div style={{ display: "flex", marginTop: 84, width: "62%" }}>
           {MY_ROLE_DETAILS.map((d, i) => (
             <div
               key={d.label}
               style={{
+                flex: `0 0 ${[35, 20, 45][i]}%`,
+                boxSizing: "border-box",
                 display: "flex",
                 gap: 22,
                 alignItems: "flex-start",
-                padding: i === 0 ? "0 64px 0 0" : "0 64px",
-                borderLeft: i === 0 ? "none" : "1px solid rgba(170,150,252,0.22)",
+                padding: i === 0 ? "0 40px 0 0" : "0 40px",
+                borderLeft: i === 0 ? "none" : `2px solid ${DIVIDER}`,
               }}
             >
               <div style={{ paddingTop: 2 }}>
-                <Icon name={d.icon} size={38} color="#9d7dff" stroke={1.9} />
+                <Icon name={d.icon} size={40} stroke={1.8} />
               </div>
-              <div>
-                <p style={{ margin: 0, fontSize: 26, lineHeight: "34px", fontWeight: 700, color: "#fff" }}>{d.label}</p>
-                <p style={{ margin: "4px 0 0", fontSize: 24, lineHeight: "32px", color: MUTED }}>{d.value}</p>
+              <div style={{ minWidth: 0 }}>
+                <p style={{ margin: 0, fontSize: 28, lineHeight: "36px", fontWeight: 700, color: NAVY }}>{d.label}</p>
+                <p style={{ margin: "6px 0 0", fontSize: 24, lineHeight: "32px", color: SUB, whiteSpace: "nowrap" }}>{d.value}</p>
               </div>
             </div>
           ))}
@@ -238,74 +184,47 @@ export function PulseMyRoleDesktop() {
 // ───────────────────────────── mobile (375 artboard) ─────────────────────────────
 export function PulseMyRoleMobile() {
   return (
-    <section
-      data-name="My Role"
-      style={{
-        position: "relative",
-        flexShrink: 0,
-        width: "100%",
-        background: NAVY,
-        fontFamily: FONT,
-        color: BODY,
-      }}
-    >
-      <Atmosphere waveW={240} waveH={64} waveScale={0.5} />
+    <section data-name="My Role" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY }}>
+      <div style={{ padding: "40px 24px 48px" }}>
+        <Label desktop={false} />
+        <h2 style={{ margin: "24px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>My Role</h2>
+        <div style={{ width: 40, height: 4, borderRadius: 4, background: PURPLE, marginTop: 14 }} />
+        <p style={{ margin: "18px 0 0", fontSize: 16, lineHeight: 1.5, color: NAVY }}>{MY_ROLE_INTRO}</p>
 
-      <div style={{ position: "relative", padding: "40px 24px 56px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, lineHeight: "20px" }}>
-          <span style={{ color: LAVENDER, fontSize: 16, fontWeight: 500, letterSpacing: "0.7px" }}>{MY_ROLE_NUMBER}</span>
-          <span style={{ color: "#3a3a5c", fontSize: 14 }}>/</span>
-          <span style={{ color: BODY, fontSize: 16, letterSpacing: "1.4px", textTransform: "uppercase" }}>My Role</span>
-        </div>
-        <h2 style={{ margin: "24px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800, letterSpacing: "-1px", color: "#fff" }}>My Role</h2>
-        <div style={{ width: 40, height: 4, borderRadius: 4, background: VIOLET, marginTop: 14 }} />
-        <p style={{ margin: "18px 0 0", fontSize: 16, lineHeight: "24px", color: BODY, opacity: 0.86 }}>{MY_ROLE_INTRO}</p>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 24 }}>
+        {/* responsibilities — 2-column grid inside one card */}
+        <div
+          style={{
+            marginTop: 24,
+            padding: "20px 16px",
+            border: `1.5px solid ${BORDER}`,
+            borderRadius: 20,
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            columnGap: 14,
+            rowGap: 20,
+          }}
+        >
           {MY_ROLE_AREAS.map((a) => (
-            <div
-              key={a.title}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                padding: "12px 14px",
-                background: PANEL_BG,
-                border: PANEL_BORDER,
-                borderRadius: 14,
-              }}
-            >
-              <div style={{ width: 40, height: 40, borderRadius: 11, background: TILE_BG, display: "grid", placeItems: "center", flexShrink: 0 }}>
+            <div key={a.title} style={{ minWidth: 0 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 11, background: TILE_BG, display: "grid", placeItems: "center" }}>
                 <Icon name={a.icon} size={20} />
               </div>
-              <div style={{ minWidth: 0 }}>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: "20px", fontWeight: 700, color: "#fff" }}>{a.title}</p>
-                <p style={{ margin: "2px 0 0", fontSize: 13, lineHeight: "18px", color: MUTED }}>{a.text}</p>
-              </div>
+              <p style={{ margin: "10px 0 0", fontSize: 15, lineHeight: "20px", fontWeight: 700, color: NAVY }}>{a.title}</p>
+              <p style={{ margin: "3px 0 0", fontSize: 13, lineHeight: "18px", color: SUB }}>{a.text}</p>
             </div>
           ))}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", marginTop: 28 }}>
+        {/* project details — stacked */}
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 20 }}>
           {MY_ROLE_DETAILS.map((d, i) => (
             <div
               key={d.label}
-              style={{
-                display: "flex",
-                gap: 7,
-                alignItems: "flex-start",
-                padding: i === 0 ? "0 8px 0 0" : "0 0 0 10px",
-                borderLeft: i === 0 ? "none" : "1px solid rgba(170,150,252,0.22)",
-                minWidth: 0,
-              }}
+              style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 2px", borderTop: i === 0 ? "none" : `1px solid ${DIVIDER}` }}
             >
-              <div style={{ paddingTop: 1 }}>
-                <Icon name={d.icon} size={17} color="#9d7dff" stroke={1.9} />
-              </div>
-              <div style={{ minWidth: 0 }}>
-                <p style={{ margin: 0, fontSize: 13, lineHeight: "17px", fontWeight: 700, color: "#fff" }}>{d.label}</p>
-                <p style={{ margin: "2px 0 0", fontSize: 12, lineHeight: "16px", color: MUTED }}>{d.value}</p>
-              </div>
+              <Icon name={d.icon} size={22} stroke={1.8} />
+              <p style={{ margin: 0, fontSize: 15, lineHeight: "20px", fontWeight: 700, color: NAVY, width: 76, flexShrink: 0 }}>{d.label}</p>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: "20px", color: SUB, minWidth: 0 }}>{d.value}</p>
             </div>
           ))}
         </div>
