@@ -41,7 +41,7 @@ function Label({ desktop }: { desktop: boolean }) {
 
 function Headline({ size, line, tracking }: { size: number; line: number; tracking: number }) {
   return (
-    <h2 style={{ margin: 0, textAlign: "center", fontSize: size, lineHeight: `${line}px`, fontWeight: 800, letterSpacing: `${tracking}px`, color: NAVY }}>
+    <h2 style={{ margin: 0, textAlign: "center", textWrap: "balance", fontSize: size, lineHeight: `${line}px`, fontWeight: 800, letterSpacing: `${tracking}px`, color: NAVY }}>
       {DASHBOARD_HEADLINE[0]}
       <span style={{ color: PURPLE }}>{DASHBOARD_HEADLINE[1]}</span>
       {DASHBOARD_HEADLINE[2]}
@@ -50,7 +50,7 @@ function Headline({ size, line, tracking }: { size: number; line: number; tracki
 }
 
 /** Classic pill switch: white thumb left = off, slides right + purple track = on. */
-function DarkModeSwitch({ on, onToggle, scale }: { on: boolean; onToggle: () => void; scale: number }) {
+function DarkModeSwitch({ on, onToggle, scale, labelSize }: { on: boolean; onToggle: () => void; scale: number; labelSize?: number }) {
   const trackW = 148 * scale;
   const trackH = 80 * scale;
   const inset = 8 * scale;
@@ -58,7 +58,7 @@ function DarkModeSwitch({ on, onToggle, scale }: { on: boolean; onToggle: () => 
   return (
     // the switch itself sits on the device's centre line; the label hangs to its left
     <div style={{ position: "relative", width: trackW, margin: "0 auto" }}>
-      <span onClick={onToggle} style={{ position: "absolute", right: `calc(100% + ${30 * scale}px)`, top: "50%", transform: "translateY(-50%)", whiteSpace: "nowrap", fontSize: 34 * scale, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${-0.4 * scale}px`, color: NAVY, cursor: "pointer", userSelect: "none" }}>
+      <span onClick={onToggle} style={{ position: "absolute", right: `calc(100% + ${30 * scale}px)`, top: "50%", transform: "translateY(-50%)", whiteSpace: "nowrap", fontSize: labelSize ?? 34 * scale, lineHeight: 1.2, fontWeight: 600, letterSpacing: `${-0.4 * scale}px`, color: NAVY, cursor: "pointer", userSelect: "none" }}>
         Dark mode
       </span>
       <button
@@ -115,8 +115,8 @@ function Device({ dark, width }: { dark: boolean; width: number }) {
 }
 
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
-export const DASHBOARD_DESKTOP_HEIGHT = 1400; // fixed so the desktop thank-you block offset stays exact
-const DEVICE_W = 1060;
+export const DASHBOARD_DESKTOP_HEIGHT = 1470; // fixed so the desktop thank-you block offset stays exact
+const DEVICE_W = 1330; // hero: largest element; toggle + full device still fit a 1080px-tall screen
 
 export function PulseDashboardDesktop() {
   const [dark, setDark] = useState(false);
@@ -131,13 +131,13 @@ export function PulseDashboardDesktop() {
       <div style={abs({ left: 153.68, top: 112 })}>
         <Label desktop />
       </div>
-      <div style={abs({ left: 0, right: 0, top: 196 })}>
-        <Headline size={92} line={100} tracking={-3.4326} />
+      <div style={abs({ left: 0, right: 0, top: 176 })}>
+        <Headline size={66} line={74} tracking={-2.4} />
       </div>
-      <div style={abs({ left: 0, right: 0, top: 360 })}>
-        <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={1} />
+      <div style={abs({ left: 0, right: 0, top: 286 })}>
+        <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.62} />
       </div>
-      <div style={abs({ left: (1920 - DEVICE_W) / 2, top: 492 })}>
+      <div style={abs({ left: (1920 - DEVICE_W) / 2, top: 364 })}>
         <Device dark={dark} width={DEVICE_W} />
       </div>
     </section>
@@ -152,18 +152,18 @@ export function PulseDashboardMobile() {
       <div aria-hidden style={{ position: "absolute", right: -120, top: -110, width: 240, height: 240, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", left: -110, bottom: -90, width: 220, height: 220, borderRadius: "50%", background: BLOB }} />
 
-      <div style={{ position: "relative", padding: "64px 16px 64px" }}>
-        <div style={{ padding: "0 8px" }}>
+      <div style={{ position: "relative", padding: "64px 8px 64px" }}>
+        <div style={{ padding: "0 16px" }}>
           <Label desktop={false} />
         </div>
-        <div style={{ marginTop: 22, padding: "0 8px" }}>
-          <Headline size={30} line={36} tracking={-0.8} />
+        <div style={{ marginTop: 18, padding: "0 16px" }}>
+          <Headline size={22} line={28} tracking={-0.6} />
         </div>
-        <div style={{ marginTop: 26 }}>
-          <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.46} />
+        <div style={{ marginTop: 18 }}>
+          <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.32} labelSize={13} />
         </div>
-        <div style={{ marginTop: 22, display: "flex", justifyContent: "center" }}>
-          <Device dark={dark} width={343} />
+        <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
+          <Device dark={dark} width={359} />
         </div>
       </div>
     </section>
