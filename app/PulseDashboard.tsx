@@ -2,6 +2,7 @@ import { useState } from "react";
 import lightDashboard from "@/imports/PulseDevices/dashboard-light.webp";
 import darkDashboard from "@/imports/PulseDevices/dashboard-dark.webp";
 import { TabletFrame, Screen } from "./DeviceFrame";
+import { Enlargeable } from "./Enlargeable";
 
 /**
  * Pulse case study — "Dashboard" section (desktop + mobile).
@@ -139,7 +140,10 @@ export function PulseDashboardDesktop() {
         <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.62} />
       </div>
       <div style={abs({ left: (1920 - DEVICE_W) / 2, top: 364 })}>
-        <Device dark={dark} width={DEVICE_W} />
+        {/* desktop: click to enlarge (shows the current light/dark mode) */}
+        <Enlargeable label="Pulse dashboard" render={(w) => <Device dark={dark} width={w} />}>
+          <Device dark={dark} width={DEVICE_W} />
+        </Enlargeable>
       </div>
     </section>
   );
