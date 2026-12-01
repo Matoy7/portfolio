@@ -9,6 +9,7 @@
  * Content is exactly the reference. Edit the constants below.
  */
 
+import gameAnalyticsLogo from "@/imports/PulseCompetitors/gameanalytics.svg";
 import unityLogo from "@/imports/PulseCompetitors/unity.svg";
 import amplitudeLogo from "@/imports/PulseCompetitors/amplitude.svg";
 import datadogLogo from "@/imports/PulseCompetitors/datadog.svg";
@@ -27,7 +28,7 @@ export const COMPETITORS: {
     name: "GameAnalytics",
     category: "Gaming Analytics",
     text: "A specialized gaming analytics platform with retention, funnels, engagement, revenue and technical health.",
-    logo: null, // GameAnalytics logo not available yet — add imports/PulseCompetitors/gameanalytics.svg
+    logo: gameAnalyticsLogo,
   },
   {
     name: "Unity Analytics",
