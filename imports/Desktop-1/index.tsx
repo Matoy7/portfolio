@@ -11,6 +11,7 @@ import imgFrame49 from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
 import imgImage30 from "./e36a1b9952b7bcd1e980428ed3348c0e08451764.png";
 import { PulseMyRoleDesktop } from "@/app/PulseMyRole";
 import { PulseDashboardDesktop } from "@/app/PulseDashboard";
+import { PulseKpiDrawer } from "@/app/PulseKpiDrawer";
 import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
 import { PulseKeyInsightsDesktop } from "@/app/PulseKeyInsights";
 
@@ -10875,13 +10876,11 @@ function Frame15() {
 }
 
 function Frame3() {
+  // 08 / Design Concepts — smaller screen that slides out like a drawer (see app/PulseKpiDrawer)
   return (
-    <div className="h-[1442px] overflow-clip relative shrink-0 w-[1925px]">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[90.79%] left-[44.11%] max-w-none top-[1.14%] w-full" src={imgFrame23} />
-      </div>
+    <PulseKpiDrawer>
       <Frame15 />
-    </div>
+    </PulseKpiDrawer>
   );
 }
 
@@ -11116,7 +11115,7 @@ function Frame20() {
 
 function Frame21() {
   return (
-    <div className="absolute h-[791px] left-0 top-[14567px] w-[1920px]">
+    <div className="absolute h-[791px] left-0 top-[14185px] w-[1920px]">
       <div className="absolute h-[791px] left-0 top-0 w-[1920px]" data-name="image 30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="" className="absolute h-[136.66%] left-[-0.02%] max-w-none top-[-20.23%] w-[100.04%]" src={imgImage30} />
