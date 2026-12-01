@@ -1,21 +1,22 @@
 import type { ReactNode } from "react";
-import panel from "@/imports/Desktop-1/kpi-panel.webp";
-import device from "@/imports/Desktop-1/kpi-device.webp";
-import { DrawerSection, openAt, type DrawerGeometry } from "./PulseDrawer";
+import figure from "@/imports/PulseDevices/kpi-figure.webp";
+import screen from "@/imports/PulseDevices/kpi-screen.webp";
+import { DrawerArt, DrawerSection, openAt, type DrawerGeometry } from "./PulseDrawer";
 
 /**
- * 08 / Design Concepts · Primary KPI at a Glance (desktop) — shared drawer.
- * Illustration: the original character + tablet, cut out of the original render,
- * with the Dashboard screen in the device (tablet narrowed 138px through plain
- * bezel so the screen keeps its own aspect ratio; her arm and knee keep their
- * original pixels where they cross the screen).
+ * 08 / Design Concepts · Primary KPI at a Glance — shared drawer.
+ * The tablet is the shared premium frame (app/DeviceFrame) with the original
+ * Dashboard screenshot inside; the character is her own cut-out layer
+ * (kpi-figure.webp, 1398 × 1024 canvas), holding the tablet's left edge.
  */
 
 export const KPI_DESKTOP_HEIGHT = 1060; // fixed so the desktop thank-you block offset stays exact
 
-// source 1398 × 1024; device bezel x 196–1352, y 57–1002; character's left-most pixel x 70
 const SRC = { w: 1398, h: 1024 };
-const DEVICE = { x: 196, y: 57, w: 1352 - 196, h: 1002 - 57 };
+// bezel outer rect on the character canvas; screen = inset 25 → 1102 × 886 (the screenshot's exact ratio)
+const DEVICE = { x: 197, y: 63, w: 1349 - 197, h: 999 - 63 };
+const BEZEL = 25;
+const CHAR_X = 70; // character's left-most pixel
 
 const S = 1100 / 1536; // closed: right edge at x 1847, vertically centred
 /** open: the screen alone, 980 tall, centred — same open size as 10 / Revenue */
@@ -26,14 +27,32 @@ export const KPI_GEOMETRY: DrawerGeometry = {
   height: KPI_DESKTOP_HEIGHT,
   src: SRC,
   device: DEVICE,
+  bezel: BEZEL,
   closed: { s: S, x: 1847 - (DEVICE.x + DEVICE.w) * S, y: (KPI_DESKTOP_HEIGHT - SRC.h * S) / 2 },
   open: openAt(DEVICE, S, DEVICE.h * S, { left: (1920 - OPEN_W) / 2, top: (KPI_DESKTOP_HEIGHT - OPEN_DEVICE_H) / 2, height: OPEN_DEVICE_H }),
 };
 
+const ALT = "Pulse dashboard with the highlighted retention-rate KPI";
+
 export function PulseKpiDrawer({ children }: { children: ReactNode }) {
   return (
-    <DrawerSection name="Primary KPI" image={panel} deviceImage={device} alt="Pulse dashboard with the highlighted retention-rate KPI" g={KPI_GEOMETRY}>
+    <DrawerSection name="Primary KPI" figure={figure} screen={screen} alt={ALT} g={KPI_GEOMETRY}>
       {children}
     </DrawerSection>
+  );
+}
+
+/** Static version (mobile): character + framed tablet, fitted to `width`. */
+export function PulseKpiArt({ width }: { width: number }) {
+  const right = DEVICE.x + DEVICE.w + 8; // + rim
+  const top = 40;
+  const bottom = DEVICE.y + DEVICE.h + 8;
+  const s = width / (right - CHAR_X);
+  return (
+    <div style={{ position: "relative", width, height: (bottom - top) * s }}>
+      <div style={{ position: "absolute", left: -CHAR_X * s, top: -top * s, width: SRC.w * s, height: SRC.h * s }}>
+        <DrawerArt g={KPI_GEOMETRY} s={s} figure={figure} screen={screen} alt={ALT} />
+      </div>
+    </div>
   );
 }

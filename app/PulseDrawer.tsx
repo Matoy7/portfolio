@@ -1,11 +1,13 @@
 import { useEffect, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { TabletFrame, Screen, tabletFrameMetrics } from "./DeviceFrame";
 
 /**
  * Shared "sliding drawer" section used by the Pulse case study
  * (08 / Design Concepts · Primary KPI and 10 / Revenue).
  *
- * Closed: the illustration (character + tablet, one cut-out image) sits at its
- * reduced size next to the section's text.
+ * Closed: the character with her tablet sits at its reduced size next to the
+ * section's text. The tablet is the shared premium frame (DeviceFrame) with the
+ * original screenshot inside; the character is her own cut-out layer on top.
  * Open (click the screen): the tablet slides left and grows like a heavy
  * drawer being pulled out, over the text, which fades as it is covered. The
  * character fades away as it goes, so the enlarged view is the screen alone.
@@ -22,10 +24,12 @@ export const DRAWER_DURATION = 950;
 export type DrawerGeometry = {
   /** section size in artboard units */
   height: number;
-  /** illustration source size (px) */
+  /** illustration source size (px) — the character layer's canvas */
   src: { w: number; h: number };
-  /** device (bezel) rectangle in source px; the screen-only image covers exactly this */
+  /** device bezel's outer rectangle in source px (the aluminium rim is drawn just outside it) */
   device: { x: number; y: number; w: number; h: number };
+  /** bezel thickness in source px (screen = device inset by this) */
+  bezel: number;
   /** closed: source → artboard scale and the image's top-left position */
   closed: { s: number; x: number; y: number };
   /** open: extra scale on top of the closed one, and the image's top-left position */
@@ -38,20 +42,43 @@ export function openAt(device: DrawerGeometry["device"], s: number, closedDevice
   return { k, x: target.left - device.x * s * k, y: target.top - device.y * s * k };
 }
 
+/** Character + framed tablet, drawn at `s` (source px → artboard px). Static; used inside the drawer and on its own. */
+export function DrawerArt({ g, s, figure, screen, alt, figureStyle }: { g: DrawerGeometry; s: number; figure: string; screen: string; alt: string; figureStyle?: CSSProperties }) {
+  const screenW = (g.device.w - 2 * g.bezel) * s;
+  const screenH = (g.device.h - 2 * g.bezel) * s;
+  const { rim } = tabletFrameMetrics(screenW, g.bezel * s);
+  return (
+    <>
+      <div style={{ position: "absolute", left: g.device.x * s - rim, top: g.device.y * s - rim }}>
+        <TabletFrame screenW={screenW} screenH={screenH} bezel={g.bezel * s}>
+          <Screen src={screen} alt={alt} />
+        </TabletFrame>
+      </div>
+      <img
+        src={figure}
+        alt=""
+        aria-hidden
+        draggable={false}
+        style={{ position: "absolute", left: 0, top: 0, width: g.src.w * s, height: g.src.h * s, maxWidth: "none", display: "block", userSelect: "none", pointerEvents: "none", ...figureStyle }}
+      />
+    </>
+  );
+}
+
 export function DrawerSection({
   name,
-  image,
-  deviceImage,
+  figure,
+  screen,
   alt,
   g,
   background = "#fff",
   children,
 }: {
   name: string;
-  /** character + tablet */
-  image: string;
-  /** the same tablet without the character, cropped to `g.device` */
-  deviceImage: string;
+  /** the character on her own (transparent), on the `g.src` canvas */
+  figure: string;
+  /** the original screenshot shown in the tablet */
+  screen: string;
   alt: string;
   g: DrawerGeometry;
   background?: string;
@@ -118,12 +145,7 @@ export function DrawerSection({
           height: H0,
           transformOrigin: "0 0",
           transform: open ? `translate(${g.open.x - g.closed.x}px, ${g.open.y - g.closed.y}px) scale(${g.open.k})` : "none",
-          transition: `transform ${DRAWER_DURATION}ms ${DRAWER_EASE}, filter ${DRAWER_DURATION}ms ${DRAWER_EASE}`,
-          filter: open
-            ? "drop-shadow(0 40px 60px rgba(40,16,110,0.22))"
-            : hover
-              ? "drop-shadow(0 30px 44px rgba(40,16,110,0.18))"
-              : "drop-shadow(0 22px 36px rgba(40,16,110,0.12))",
+          transition: `transform ${DRAWER_DURATION}ms ${DRAWER_EASE}`,
           willChange: "transform",
           zIndex: 1,
           pointerEvents: "none",
@@ -137,23 +159,14 @@ export function DrawerSection({
             transition: "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
-          {/* the screen on its own (revealed as the character fades) */}
-          <img src={deviceImage} alt="" aria-hidden draggable={false} style={{ position: "absolute", ...dev, display: "block", userSelect: "none" }} />
-          {/* character + screen; fades out while opening, back in as it lands */}
-          <img
-            src={image}
+          {/* framed tablet + character; the character fades out while opening and back in as it lands */}
+          <DrawerArt
+            g={g}
+            s={s}
+            figure={figure}
+            screen={screen}
             alt={alt}
-            draggable={false}
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              display: "block",
-              userSelect: "none",
-              opacity: open ? 0 : 1,
-              transition: open ? "opacity 380ms ease 40ms" : `opacity 420ms ease ${DRAWER_DURATION - 380}ms`,
-            }}
+            figureStyle={{ opacity: open ? 0 : 1, transition: open ? "opacity 380ms ease 40ms" : `opacity 420ms ease ${DRAWER_DURATION - 380}ms` }}
           />
 
           {/* the screen is the control: click to pull it out, click again to put it back */}
@@ -169,7 +182,7 @@ export function DrawerSection({
             onKeyDown={onKey}
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            style={{ position: "absolute", ...dev, borderRadius: 40 * s, cursor: open ? "zoom-out" : "zoom-in", pointerEvents: "auto", outline: "none", WebkitTapHighlightColor: "transparent" }}
+            style={{ position: "absolute", ...dev, borderRadius: tabletFrameMetrics((g.device.w - 2 * g.bezel) * s, g.bezel * s).bezelR, cursor: open ? "zoom-out" : "zoom-in", pointerEvents: "auto", outline: "none", WebkitTapHighlightColor: "transparent" }}
           />
         </div>
       </div>

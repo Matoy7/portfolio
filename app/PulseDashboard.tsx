@@ -1,14 +1,15 @@
 import { useState } from "react";
-import lightDashboard from "@/imports/Desktop-1/1aa2f24fef6f548ea9a27bf4d3e2503f891be76e.png";
-import darkDashboard from "@/imports/Desktop-1/39974e31f0985b1168b7e7b3a77effe18a16e200.png";
+import lightDashboard from "@/imports/PulseDevices/dashboard-light.webp";
+import darkDashboard from "@/imports/PulseDevices/dashboard-dark.webp";
+import { TabletFrame, Screen } from "./DeviceFrame";
 
 /**
  * Pulse case study — "Dashboard" section (desktop + mobile).
  *
  * One centred dashboard device on a soft lavender background, with a single
- * ON/OFF "Dark mode" switch centred above it. The switch crossfades between
- * the two existing dashboard renders (same device, same framing, 1448 × 1086),
- * so the device never moves or resizes. Built in artboard units
+ * ON/OFF "Dark mode" switch centred above it. The device is the shared premium
+ * tablet frame (app/DeviceFrame); the switch crossfades between the original
+ * light and dark screens inside it, so the device never moves or resizes. Built in artboard units
  * (desktop 1920, mobile 375); CaseStudyLayout scales them.
  */
 
@@ -25,7 +26,7 @@ const BLOB = "#efe8fc";
 const TRACK_OFF = "#ddd6f0";
 const FONT = "'Inter', sans-serif";
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const SRC_RATIO = 1086 / 1448;
+const SCREEN_RATIO = 960 / 1315; // the original light/dark screens (cut from the earlier mockups, unaltered)
 
 function Label({ desktop }: { desktop: boolean }) {
   return (
@@ -103,14 +104,14 @@ function DarkModeSwitch({ on, onToggle, scale, labelSize }: { on: boolean; onTog
 }
 
 /** The two renders stacked; dark fades in over light. Full device always visible, aspect ratio kept. */
+/** Premium tablet frame with both screens stacked; dark fades in over light. `width` = outer width of the device. */
 function Device({ dark, width }: { dark: boolean; width: number }) {
-  const h = width * SRC_RATIO;
-  const img: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", display: "block" };
+  const screenW = width / 1.0604; // frame adds bezel (2.6%) + rim (0.42%) on each side
   return (
-    <div style={{ position: "relative", width, height: h, filter: `drop-shadow(0 ${width * 0.035}px ${width * 0.05}px rgba(60,30,140,0.16))` }}>
-      <img src={lightDashboard} alt="Pulse dashboard, light mode" style={{ ...img, opacity: dark ? 0 : 1, transition: `opacity 520ms ${EASE}` }} />
-      <img src={darkDashboard} alt="Pulse dashboard, dark mode" style={{ ...img, opacity: dark ? 1 : 0, transition: `opacity 520ms ${EASE}` }} />
-    </div>
+    <TabletFrame screenW={screenW} screenH={screenW * SCREEN_RATIO}>
+      <Screen src={lightDashboard} alt="Pulse dashboard, light mode" style={{ opacity: dark ? 0 : 1, transition: `opacity 520ms ${EASE}` }} />
+      <Screen src={darkDashboard} alt="Pulse dashboard, dark mode" style={{ opacity: dark ? 1 : 0, transition: `opacity 520ms ${EASE}` }} />
+    </TabletFrame>
   );
 }
 

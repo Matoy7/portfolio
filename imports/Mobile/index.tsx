@@ -1,3 +1,5 @@
+import { PopularScreensDevice } from "@/app/PulsePopularScreens";
+import { PulseKpiArt } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawerMobile } from "@/app/PulseRevenueDrawer";
 import { PulseDashboardMobile } from "@/app/PulseDashboard";
 import svgPaths from "./svg-0vcmwq8lts";
@@ -7,7 +9,6 @@ import imgSection from "./46283dad642eb849156ac0852dab9650b70789b3.png";
 import imgContainer from "./6f16063751d3878517d5a4c36abfc1021e6a7b2f.png";
 import imgImageWireframeMockup from "./1aa2f24fef6f548ea9a27bf4d3e2503f891be76e.png";
 import imgImageDashboardDetail from "./1392e3b6bbf2b86154095ed29de9a429a1671ac0.png";
-import imgImagePrimaryKpiView from "@/imports/Desktop-1/kpi-panel.webp"; // same art as desktop 08 (Dashboard screen)
 import imgImageRetentionAnalyticsView from "./0cdf4e90a762e29c664d6f8eae9808ec45f8eca5.png";
 import imgImageRevenueAnalytics from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
 import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
@@ -5772,16 +5773,17 @@ function Container160() {
 }
 
 function ImagePrimaryKpiView() {
+  // same character + premium tablet frame as desktop 08 (app/PulseKpiDrawer)
   return (
-    <div className="h-[251.3px] relative shrink-0 w-full" data-name="Image (Primary KPI view)">
-      <img alt="Pulse dashboard with the highlighted retention-rate KPI" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full drop-shadow-[0_14px_22px_rgba(40,16,110,0.14)]" src={imgImagePrimaryKpiView} />
+    <div className="relative shrink-0 w-full" data-name="Image (Primary KPI view)">
+      <PulseKpiArt width={343} />
     </div>
   );
 }
 
 function Container163() {
   return (
-    <div className="h-[251.3px] relative shrink-0 w-full" data-name="Container">
+    <div className="relative shrink-0 w-full" data-name="Container">
       <div className="content-stretch flex flex-col items-start relative size-full">
         <ImagePrimaryKpiView />
       </div>
@@ -6042,10 +6044,9 @@ function Section12() {
       <div className="bg-clip-padding border-0 border-[transparent] border-solid overflow-clip relative rounded-[inherit] size-full">
         <Container170 />
         <Container171 />
-        <div className="absolute h-[297px] left-[12px] shadow-[-197.259px_-335.078px_72.843px_0px_rgba(136,36,143,0),-126.164px_-214.45px_72.843px_0px_rgba(136,36,143,0.01),-71.095px_-120.628px_72.843px_0px_rgba(136,36,143,0.05),-31.468px_-53.613px_62.062px_0px_rgba(136,36,143,0.09),-7.867px_-13.403px_34.091px_0px_rgba(136,36,143,0.1)] top-[208.55px] w-[351px]" data-name="image 28 1">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img alt="" className="absolute h-[113.59%] left-[-23.48%] max-w-none top-[-2.77%] w-[127.73%]" src={imgImage281} />
-          </div>
+        <div className="absolute left-[16px] top-[208.55px]">
+          {/* original screenshot in the shared premium tablet frame (app/PulsePopularScreens) */}
+          <PopularScreensDevice width={343} />
         </div>
       </div>
     </div>

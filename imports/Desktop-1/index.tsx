@@ -1,3 +1,4 @@
+import { PopularScreensDevice } from "@/app/PulsePopularScreens";
 import svgPaths from "./svg-c32dezqy18";
 import imgHero from "./cda0dcc5318739a22109aab6981c133a358108c2.png";
 import imgImage11 from "./46283dad642eb849156ac0852dab9650b70789b3.png";
@@ -11073,8 +11074,9 @@ function Frame5() {
           players play the most
         </span>
       </p>
-      <div className="absolute h-[965px] left-[335px] shadow-[-677px_-1150px_250px_0px_rgba(136,36,143,0),-433px_-736px_250px_0px_rgba(136,36,143,0.01),-244px_-414px_250px_0px_rgba(136,36,143,0.05),-108px_-184px_213px_0px_rgba(136,36,143,0.09),-27px_-46px_117px_0px_rgba(136,36,143,0.1)] top-[653px] w-[1287px]" data-name="image 28 1">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage281} />
+      <div className="absolute left-[431px] top-[653px]">
+        {/* original screenshot in the shared premium tablet frame (app/PulsePopularScreens) */}
+        <PopularScreensDevice width={1094} />
       </div>
       <p className="[word-break:break-word] absolute font-['Segoe_UI:Regular',sans-serif] leading-[0] left-[893px] not-italic text-[0px] text-white top-[291px] tracking-[1.6174px] whitespace-nowrap" dir="auto">
         <span className="leading-[30.325px] text-[#aa96fc] text-[27px]">11</span>
