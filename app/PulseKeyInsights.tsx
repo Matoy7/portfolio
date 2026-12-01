@@ -88,8 +88,9 @@ export function PulseKeyInsightsDesktop() {
               <div style={{ width: 122, height: 106, borderRadius: 22, background: TILE_BG, display: "grid", placeItems: "center", flexShrink: 0, color: PURPLE, fontSize: 52, fontWeight: 800, letterSpacing: "-1px" }}>
                 {num(i)}
               </div>
-              <p style={{ margin: "0 0 0 56px", width: 735, flexShrink: 0, fontSize: 124, lineHeight: "120px", fontWeight: 800, letterSpacing: "-4.5px", color: NAVY }}>{k.title}</p>
-              <p style={{ margin: 0, maxWidth: 720, fontSize: 36, lineHeight: "48px", color: NAVY }}>{k.text}</p>
+              {/* same type scale as the About section: title 92px, body 28px */}
+              <p style={{ margin: "0 0 0 56px", width: 560, flexShrink: 0, fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: NAVY }}>{k.title}</p>
+              <p style={{ margin: 0, maxWidth: 720, fontSize: 28, lineHeight: "48.444px", letterSpacing: "0.2768px", color: NAVY }}>{k.text}</p>
             </div>
           ))}
         </div>
@@ -109,9 +110,10 @@ export function PulseKeyInsightsMobile() {
             <div key={k.title} style={row(i)}>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{ width: 46, height: 40, borderRadius: 10, background: TILE_BG, display: "grid", placeItems: "center", flexShrink: 0, color: PURPLE, fontSize: 19, fontWeight: 800 }}>{num(i)}</div>
-                <p style={{ margin: 0, fontSize: 40, lineHeight: "44px", fontWeight: 800, letterSpacing: "-1.4px", color: NAVY }}>{k.title}</p>
+                {/* same type scale as the mobile About section: title 24px, body 16px */}
+                <p style={{ margin: 0, fontSize: 24, lineHeight: "29px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>{k.title}</p>
               </div>
-              <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: "24px", color: NAVY }}>{k.text}</p>
+              <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: "22px", color: NAVY }}>{k.text}</p>
             </div>
           ))}
         </div>
