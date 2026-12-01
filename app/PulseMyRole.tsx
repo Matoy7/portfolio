@@ -232,3 +232,13 @@ export function PulseMyRoleMobile() {
     </section>
   );
 }
+
+/** Dark (About, #0c0425) → white (My Role / Problem) transition band. Eased stops so it reads as a soft fade, using only the two existing section colors. */
+const FADE = "linear-gradient(180deg, #0c0425 0%, #2e2744 18%, #6d687c 38%, #b1afb9 58%, #e2e1e5 78%, #ffffff 100%)";
+export const ABOUT_FADE_DESKTOP_HEIGHT = 240;
+export function AboutToLightDesktop() {
+  return <div aria-hidden data-name="About fade" style={{ flexShrink: 0, width: "100%", height: ABOUT_FADE_DESKTOP_HEIGHT + 2, marginTop: -2, position: "relative", background: FADE }} />;
+}
+export function AboutToLightMobile() {
+  return <div aria-hidden data-name="About fade" style={{ flexShrink: 0, width: "100%", height: 104, marginTop: -32, position: "relative", background: FADE /* starts over the 31px gap the mobile About export leaves below itself */ }} />;
+}
