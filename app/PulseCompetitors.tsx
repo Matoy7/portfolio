@@ -9,7 +9,8 @@
  * Content is exactly the reference. Edit the constants below.
  *
  * Compact cards (one row of four on desktop, a list on mobile). Each shows
- * logo, name and category; on hover (desktop) or tap (mobile) the name and
+ * logo, name and category. On hover (desktop) the name moves up beside the
+ * logo and the description replaces the category; on tap (mobile) the name and
  * category give way to the description while the logo stays. Fixed card
  * sizes, so nothing moves.
  */
@@ -117,18 +118,43 @@ const showOnOpen = (active: boolean): CSSProperties => ({
   pointerEvents: "none",
 });
 
-const D = { h: 280, pad: 36, logo: 60 };
+const D = { h: 280, pad: 36, logo: 60, name: 44, gap: 12, pill: 36 };
+// rest: name + category stacked at the bottom-left.
+// hover: the name glides up beside the logo (slightly smaller), the category fades,
+// and the description fades in at the bottom.
+const NAME_REST_TOP = D.h - D.pad - (D.name + D.gap + D.pill);
+const NAME_OPEN_SCALE = 0.8;
+const NAME_OPEN_X = D.logo + 18;
+const NAME_OPEN_Y = D.pad + (D.logo - D.name * NAME_OPEN_SCALE) / 2 - NAME_REST_TOP;
 
 function DesktopCard({ c, active, onEnter, onLeave }: { c: (typeof COMPETITORS)[number]; active: boolean; onEnter: () => void; onLeave: () => void }) {
-  const bottom: CSSProperties = { position: "absolute", left: D.pad, right: D.pad, bottom: D.pad };
   return (
     <div onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={onEnter} style={{ ...cardShell(active, 24, 1.5), height: D.h }}>
       <div style={{ position: "absolute", left: D.pad, top: D.pad }}><Logo c={c} size={D.logo} /></div>
-      <div style={{ ...bottom, ...hideOnOpen(active) }}>
-        <p style={{ margin: 0, fontSize: 36, lineHeight: "44px", fontWeight: 700, letterSpacing: "-1.1px", color: NAVY, whiteSpace: "nowrap" }}>{c.name}</p>
-        <div style={{ marginTop: 12 }}><Pill d>{c.category}</Pill></div>
+      <p
+        style={{
+          position: "absolute",
+          left: D.pad,
+          top: NAME_REST_TOP,
+          margin: 0,
+          fontSize: 36,
+          lineHeight: `${D.name}px`,
+          fontWeight: 700,
+          letterSpacing: "-1.1px",
+          color: NAVY,
+          whiteSpace: "nowrap",
+          transformOrigin: "top left",
+          transform: active ? `translate(${NAME_OPEN_X}px, ${NAME_OPEN_Y}px) scale(${NAME_OPEN_SCALE})` : "none",
+          transition: `transform 480ms ${EASE}`,
+          pointerEvents: "none",
+        }}
+      >
+        {c.name}
+      </p>
+      <div style={{ position: "absolute", left: D.pad, top: NAME_REST_TOP + D.name + D.gap, ...hideOnOpen(active) }}>
+        <Pill d>{c.category}</Pill>
       </div>
-      <p style={{ ...bottom, margin: 0, bottom: D.pad - 4, fontSize: 21, lineHeight: 1.4, color: NAVY, ...showOnOpen(active) }}>{c.text}</p>
+      <p style={{ position: "absolute", left: D.pad, right: D.pad, bottom: D.pad - 4, margin: 0, fontSize: 21, lineHeight: 1.4, color: NAVY, ...showOnOpen(active) }}>{c.text}</p>
     </div>
   );
 }
