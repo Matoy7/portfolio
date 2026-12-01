@@ -5,6 +5,7 @@ import { CaseStudy } from "./CaseStudyLayout";
 export default function AlmaPage({ onNavigate }: { onNavigate: (page: string) => void }) {
   return (
     <CaseStudy
+      current="alma"
       onNavigate={onNavigate}
       desktop={{
         artboard: <CaseStudyDesktop />,

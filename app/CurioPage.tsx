@@ -5,6 +5,7 @@ import { CaseStudy } from "./CaseStudyLayout";
 export default function CurioPage({ onNavigate }: { onNavigate: (page: string) => void }) {
   return (
     <CaseStudy
+      current="curio"
       onNavigate={onNavigate}
       desktop={{
         artboard: <MainContent />,

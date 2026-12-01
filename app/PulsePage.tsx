@@ -5,6 +5,7 @@ import { CaseStudy } from "./CaseStudyLayout";
 export default function PulsePage({ onNavigate }: { onNavigate: (page: string) => void }) {
   return (
     <CaseStudy
+      current="pulse"
       onNavigate={onNavigate}
       desktop={{
         artboard: <Desktop1 />,

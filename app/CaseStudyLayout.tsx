@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { getViewportWidth } from "./useViewportWidth";
+import { BackToPortfolio, MoreCaseStudies } from "./CaseStudyNav";
+import type { CaseStudyId } from "./caseStudies";
 
 /**
  * Shared responsive layout for every case study page.
@@ -26,8 +28,6 @@ export const CASE_STUDY_BREAKPOINT = 1024;
 
 export const DESKTOP_DESIGN_WIDTH = 1920;
 export const MOBILE_DESIGN_WIDTH = 375;
-
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 const viewportWidth = getViewportWidth;
 
@@ -203,84 +203,37 @@ export function ScaledArtboard({ designWidth, reveal, onScale, children }: Artbo
   );
 }
 
-/**
- * "Back" pill. On desktop it scales with the artboard (as before) but is
- * clamped so it stays usable at 1024px and doesn't balloon on 4K screens.
- */
-export function BackButton({
-  onClick,
-  variant,
-  scale = 1,
-}: {
-  onClick: () => void;
-  variant: "desktop" | "mobile";
-  scale?: number;
-}) {
-  const desktop = variant === "desktop";
-  const s = desktop ? clamp(scale, 0.8, 1.5) : 1;
-  const pos = desktop
-    ? { top: 27 * clamp(scale, 0.6, 2), left: 45 * clamp(scale, 0.6, 2) }
-    : { top: 16, left: 16 };
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        position: "fixed",
-        ...pos,
-        zIndex: 50,
-        display: "flex",
-        alignItems: "center",
-        gap: desktop ? 8 * s : 6,
-        background: desktop ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.92)",
-        backdropFilter: "blur(8px)",
-        border: "1px solid #e8e4df",
-        borderRadius: 999,
-        padding: desktop ? `${10 * s}px ${18 * s}px` : "8px 14px",
-        cursor: "pointer",
-        boxShadow: desktop ? "0 2px 10px rgba(0,0,0,0.06)" : "0 2px 10px rgba(0,0,0,0.08)",
-        fontSize: desktop ? 14 * s : 13,
-        fontFamily: "Inter, sans-serif",
-        fontWeight: 500,
-        color: "#0e1d2b",
-        whiteSpace: "nowrap",
-      }}
-    >
-      <svg width={desktop ? 16 * s : 14} height={desktop ? 16 * s : 14} viewBox="0 0 16 16" fill="none">
-        <path d="M10 12.5L5.5 8L10 3.5" stroke="#0e1d2b" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {desktop ? "Back home" : "Back"}
-    </button>
-  );
-}
-
 interface CaseStudyProps {
+  /** which case study this is — excluded from its own "More case studies" strip */
+  current: CaseStudyId;
   onNavigate: (page: string) => void;
   desktop: { artboard: ReactNode; reveal?: RevealOptions };
   mobile: { artboard: ReactNode; reveal?: RevealOptions };
 }
 
 /** A complete case study: picks the mobile or desktop artboard and scales it. */
-export function CaseStudy({ onNavigate, desktop, mobile }: CaseStudyProps) {
+export function CaseStudy({ current, onNavigate, desktop, mobile }: CaseStudyProps) {
   const compact = useIsCompact();
-  const [scale, setScale] = useState(1);
   const goHome = () => onNavigate("home");
 
   if (compact) {
     return (
       <>
-        <BackButton variant="mobile" onClick={goHome} />
+        <BackToPortfolio compact onClick={goHome} />
         <ScaledArtboard key="mobile" designWidth={MOBILE_DESIGN_WIDTH} reveal={mobile.reveal}>
           {mobile.artboard}
         </ScaledArtboard>
+        <MoreCaseStudies compact current={current} onNavigate={onNavigate} />
       </>
     );
   }
   return (
     <>
-      <BackButton variant="desktop" scale={scale} onClick={goHome} />
-      <ScaledArtboard key="desktop" designWidth={DESKTOP_DESIGN_WIDTH} reveal={desktop.reveal} onScale={setScale}>
+      <BackToPortfolio compact={false} onClick={goHome} />
+      <ScaledArtboard key="desktop" designWidth={DESKTOP_DESIGN_WIDTH} reveal={desktop.reveal}>
         {desktop.artboard}
       </ScaledArtboard>
+      <MoreCaseStudies compact={false} current={current} onNavigate={onNavigate} />
     </>
   );
 }
