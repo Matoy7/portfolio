@@ -156,7 +156,7 @@ function Text4() {
   return (
     <div className="h-[41.642px] relative shrink-0 w-[32.145px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.621px] left-0 not-italic text-[#7b5cf6] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">02</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.621px] left-0 not-italic text-[#7b5cf6] text-[27.747px] top-[0.97px] tracking-[0.5549px] whitespace-nowrap">03</p>
       </div>
     </div>
   );
@@ -346,7 +346,7 @@ function Text7() {
   return (
     <div className="h-[41.821px] relative shrink-0 w-[36.024px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#7b5cf6] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">03</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[41.71px] left-0 not-italic text-[#7b5cf6] text-[27.807px] top-[0.97px] tracking-[0.5561px] whitespace-nowrap">04</p>
       </div>
     </div>
   );

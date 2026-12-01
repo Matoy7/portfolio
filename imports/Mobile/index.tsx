@@ -134,7 +134,7 @@ function Text3() {
   return (
     <div className="h-[20px] relative shrink-0 w-[19.078px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">02</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">03</p>
       </div>
     </div>
   );
@@ -4864,7 +4864,7 @@ function Text47() {
   return (
     <div className="h-[20px] relative shrink-0 w-[19.078px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">03</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">04</p>
       </div>
     </div>
   );
@@ -4922,7 +4922,7 @@ function Text50() {
   return (
     <div className="h-[20px] relative shrink-0 w-[19.219px]" data-name="Text">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">04</p>
+        <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#7b5cf6] text-[16px] top-0 tracking-[0.7px] whitespace-nowrap">05</p>
       </div>
     </div>
   );

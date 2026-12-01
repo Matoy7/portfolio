@@ -31,6 +31,8 @@ export const MY_ROLE_DETAILS: { icon: IconName; label: string; value: string }[]
   { icon: "calendar", label: "Duration", value: "8 weeks" },
   { icon: "layers", label: "Tools", value: "Figma, FigJam" },
 ];
+/** Section number — Pulse sections are numbered consecutively; update if the order changes. */
+export const MY_ROLE_NUMBER = "02";
 // ─────────────────────────────────────────────────────────────────────
 
 const NAVY = "#0c0425";
@@ -160,8 +162,13 @@ export function PulseMyRoleDesktop() {
       >
         {/* top: heading + intro | responsibilities panel */}
         <div style={{ display: "flex", alignItems: "flex-start", gap: 88 }}>
-          <div style={{ width: 540, flexShrink: 0, paddingTop: 70 }}>
-            <h2 style={{ margin: 0, fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: "#fff" }}>
+          <div style={{ width: 540, flexShrink: 0, paddingTop: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 11.073, lineHeight: "35.987px", letterSpacing: "0.4798px" }}>
+              <span style={{ color: LAVENDER, fontSize: 27.75, fontWeight: 500 }}>{MY_ROLE_NUMBER}</span>
+              <span style={{ color: "#3a3a5c", fontSize: 23.991 }}>/</span>
+              <span style={{ color: BODY, fontSize: 28 }}>My Role</span>
+            </div>
+            <h2 style={{ margin: "59px 0 0", fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: "#fff" }}>
               My Role
             </h2>
             <div style={{ width: 100, height: 6, borderRadius: 6, background: VIOLET, marginTop: 34 }} />
@@ -245,7 +252,12 @@ export function PulseMyRoleMobile() {
       <Atmosphere waveW={240} waveH={64} waveScale={0.5} />
 
       <div style={{ position: "relative", padding: "40px 24px 104px" }}>
-        <h2 style={{ margin: 0, fontSize: 32, lineHeight: "38px", fontWeight: 800, letterSpacing: "-1px", color: "#fff" }}>My Role</h2>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, lineHeight: "20px" }}>
+          <span style={{ color: LAVENDER, fontSize: 16, fontWeight: 500, letterSpacing: "0.7px" }}>{MY_ROLE_NUMBER}</span>
+          <span style={{ color: "#3a3a5c", fontSize: 14 }}>/</span>
+          <span style={{ color: BODY, fontSize: 16, letterSpacing: "1.4px", textTransform: "uppercase" }}>My Role</span>
+        </div>
+        <h2 style={{ margin: "24px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800, letterSpacing: "-1px", color: "#fff" }}>My Role</h2>
         <div style={{ width: 40, height: 4, borderRadius: 4, background: VIOLET, marginTop: 14 }} />
         <p style={{ margin: "18px 0 0", fontSize: 16, lineHeight: "24px", color: BODY, opacity: 0.86 }}>{MY_ROLE_INTRO}</p>
 
