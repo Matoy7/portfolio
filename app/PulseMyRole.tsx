@@ -37,7 +37,6 @@ export const MY_ROLE_NUMBER = "02";
 
 // colours sampled from the reference
 const NAVY = "#14123c";
-const DESC = "#4a4868";
 const PURPLE = "#5b0de6";
 const LABEL_PURPLE = "#7b5cf6"; // section-number purple used by every Pulse section label
 const RULE = "#c3a6f8";
@@ -105,18 +104,17 @@ export function PulseMyRoleDesktop() {
         ))}
       </div>
 
-      {/* six responsibility areas, 2 columns × 3 rows */}
+      {/* six areas — editorial index: hairline rule, small numeral, large title.
+          Rows span exactly from the heading's cap line (y≈212) to the info panel's
+          bottom edge (y=968), so both columns share one top and one bottom line. */}
       {MY_ROLE_AREAS.map((a, i) => {
-        const x = cols[i % 2];
-        const y = rows[Math.floor(i / 2)];
+        const x = [848, 1384][i % 2];
+        const y = [212, 532, 852][Math.floor(i / 2)];
         return (
-          <div key={a.title} style={abs({ left: x, top: y, width: 480 })}>
-            <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-              <span style={{ fontSize: 40, lineHeight: "32px", fontWeight: 800, color: PURPLE, letterSpacing: "-0.5px" }}>{num(i)}</span>
-              <span aria-hidden style={{ width: 322, height: 2, background: RULE, display: "block" }} />
-            </div>
-            <p style={{ margin: "19px 0 0", fontSize: 60, lineHeight: "64px", fontWeight: 800, letterSpacing: "-2px", color: NAVY }}>{a.title}</p>
-            <p style={{ margin: "6px 0 0", width: 470, fontSize: 31, lineHeight: "38px", letterSpacing: "-0.2px", color: DESC }}>{a.text}</p>
+          <div key={a.title} style={abs({ left: x, top: y, width: 440 })}>
+            <div aria-hidden style={{ height: 1.5, background: RULE }} />
+            <p style={{ margin: "22px 0 0", fontSize: 22, lineHeight: "22px", fontWeight: 600, letterSpacing: "2px", color: PURPLE, fontVariantNumeric: "tabular-nums" }}>{num(i)}</p>
+            <p style={{ margin: "22px 0 0", fontSize: 58, lineHeight: "58px", fontWeight: 800, letterSpacing: "-2px", color: NAVY }}>{a.title}</p>
           </div>
         );
       })}
@@ -154,15 +152,12 @@ export function PulseMyRoleMobile() {
           ))}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 26, marginTop: 34 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 20, rowGap: 28, marginTop: 40 }}>
           {MY_ROLE_AREAS.map((a, i) => (
-            <div key={a.title}>
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <span style={{ fontSize: 20, lineHeight: "20px", fontWeight: 800, color: PURPLE }}>{num(i)}</span>
-                <span aria-hidden style={{ flex: 1, height: 1.5, background: RULE, display: "block" }} />
-              </div>
-              <p style={{ margin: "12px 0 0", fontSize: 26, lineHeight: "30px", fontWeight: 800, letterSpacing: "-0.8px", color: NAVY }}>{a.title}</p>
-              <p style={{ margin: "6px 0 0", fontSize: 15, lineHeight: "21px", color: DESC }}>{a.text}</p>
+            <div key={a.title} style={{ minWidth: 0 }}>
+              <div aria-hidden style={{ height: 1, background: RULE }} />
+              <p style={{ margin: "12px 0 0", fontSize: 12, lineHeight: "12px", fontWeight: 600, letterSpacing: "1.4px", color: PURPLE, fontVariantNumeric: "tabular-nums" }}>{num(i)}</p>
+              <p style={{ margin: "10px 0 0", fontSize: 21, lineHeight: "24px", fontWeight: 800, letterSpacing: "-0.6px", color: NAVY }}>{a.title}</p>
             </div>
           ))}
         </div>
