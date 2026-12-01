@@ -46,7 +46,8 @@ export default function App() {
         {route === "curio" && <CurioPage onNavigate={navigate} />}
       </Suspense>
       {route === "home" && <HomePage onNavigate={navigate} />}
-      <PixelPerfectInvite />
+      {/* PIXEL PERFECT invite: main page only, not inside case studies */}
+      {route === "home" && <PixelPerfectInvite />}
     </>
   );
 }
