@@ -113,7 +113,6 @@ export function PulseMyRoleDesktop() {
                 w={w}
                 h={BENTO_DESKTOP.rowH}
                 active={active === i}
-                descWidth={i === 5 ? 226 : w > 600 ? 268 : w - 80}
                 handlers={{
                   onMouseEnter: () => setActive(i),
                   onMouseLeave: () => setActive((cur) => (cur === i ? null : cur)),
@@ -169,9 +168,8 @@ export function PulseMyRoleMobile() {
                   text={a.text}
                   w={642}
                   h={250}
-                  titleSize={54}
-                  descSize={28}
-                  descWidth={300}
+                  titleSize={68}
+                  descSize={34}
                   active={open === i}
                   handlers={{ onClick: () => setOpen((cur) => (cur === i ? null : i)) }}
                 />
