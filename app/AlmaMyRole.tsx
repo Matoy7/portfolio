@@ -208,10 +208,9 @@ export function AlmaMyRoleMobile() {
 /**
  * Process Flow — its own section right after My Role, with the same vertical
  * breathing room as "Main problem" (134px top and bottom on desktop, 52.886px
- * on mobile). Its peach is Main problem's first colour, so My Role → Process
- * Flow → Main problem join without seams.
+ * on mobile), on a white background (as the mockup sections below it).
  */
-const FLOW_BG = "rgb(251, 221, 212)";
+const FLOW_BG = "#ffffff";
 const FLOW_PAD_MOBILE = 52.886;
 /** Mobile artboard height of the Process Flow section (fixed, like My Role). */
 export const ALMA_FLOW_MOBILE_HEIGHT = 484;

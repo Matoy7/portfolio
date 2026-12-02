@@ -19,7 +19,7 @@ const TAG = "rgba(246, 150, 125, 0.36)"; // same soft coral as the My Role stack
 const CARD = "#fff8f5";
 const SURA = "'Sura', sans-serif";
 const POPPINS = "'Poppins', sans-serif";
-/** Starts on the Process Flow peach (no seam), lightens towards User Interviews. */
+/** Peach at the top, lightening towards User Interviews. */
 const BG = "linear-gradient(180deg, rgb(251, 221, 212) 0%, rgb(253, 236, 230) 100%)";
 
 /** Original logo files, keyed by app. Filled in from imports/AlmaCompetitors/ when supplied. */
