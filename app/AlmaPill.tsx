@@ -52,3 +52,13 @@ export function AlmaPill({ label, desktop, style }: { label: string; desktop: bo
     </span>
   );
 }
+
+/**
+ * Alma body text — Main problem's supporting paragraph, exactly as exported:
+ *   desktop  Poppins 700 22px / 30.236px      mobile  Poppins 400 16px / 18.18px
+ *   colour   #4f2115, normal letter spacing, no text transform
+ */
+export const ALMA_BODY = {
+  desktop: { fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 22, lineHeight: "30.236px", letterSpacing: "normal", color: CASE_STUDY_THEME.alma.ink },
+  mobile: { fontFamily: "'Poppins', sans-serif", fontWeight: 400, fontSize: 16, lineHeight: "18.18px", letterSpacing: "normal", color: CASE_STUDY_THEME.alma.ink },
+} satisfies Record<"desktop" | "mobile", CSSProperties>;

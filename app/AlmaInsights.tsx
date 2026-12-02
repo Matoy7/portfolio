@@ -1,5 +1,5 @@
 /**
- * Alma case study — Insights ("What I Learned").
+ * Alma case study — Insights (tag + three cards; no section headline).
  *
  * Sits after User Interviews and before Our Solution on both artboards.
  * Alma's language: the shared Alma section tag (AlmaPill, Main problem's), Sura 700 headings, Poppins body, dark brown ink,
@@ -14,7 +14,7 @@ import iconScan from "@/imports/AlmaInsights/scan.svg";
 import iconContext from "@/imports/AlmaInsights/context.svg";
 import iconPersonal from "@/imports/AlmaInsights/personal.svg";
 import { CASE_STUDY_THEME } from "./caseStudies";
-import { AlmaPill, ALMA_PILL } from "./AlmaPill";
+import { AlmaPill, ALMA_PILL, ALMA_BODY } from "./AlmaPill";
 
 const INK = CASE_STUDY_THEME.alma.ink; // #4f2115
 const TILE = "rgba(246, 150, 125, 0.22)"; // icon tile: the pill coral, softened
@@ -30,7 +30,7 @@ const INSIGHTS = [
 ];
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights include it). */
-export const ALMA_INSIGHTS_MOBILE_HEIGHT = 927;
+export const ALMA_INSIGHTS_MOBILE_HEIGHT = 842;
 
 
 function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
@@ -74,7 +74,7 @@ function Card({ item, desktop }: { item: (typeof INSIGHTS)[number]; desktop: boo
       />
       <Lines
         lines={item.body}
-        style={{ marginTop: desktop ? 28 : 12, fontFamily: POPPINS, fontWeight: 400, fontSize: desktop ? 26 : 15, lineHeight: desktop ? "39px" : "22px", color: INK }}
+        style={{ marginTop: desktop ? 28 : 12, ...(desktop ? ALMA_BODY.desktop : ALMA_BODY.mobile) }}
       />
     </div>
   );
@@ -86,9 +86,8 @@ export function AlmaInsightsDesktop() {
       <div style={{ padding: "134px 150px" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <AlmaPill label="Insights" desktop />
-          <h2 style={{ margin: `${ALMA_PILL.gapDesktop}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK, whiteSpace: "nowrap" }}>What I Learned</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32, margin: "84px -40px 0" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32, margin: `${ALMA_PILL.gapDesktop}px -40px 0` }}>
           {INSIGHTS.map((it) => (
             <Card key={it.title.join(" ")} item={it} desktop />
           ))}
@@ -107,8 +106,7 @@ export function AlmaInsightsMobile() {
     >
       <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>
         <AlmaPill label="Insights" desktop={false} />
-        <h2 style={{ margin: `${ALMA_PILL.gapMobile}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 30, lineHeight: "34px", color: INK }}>What I Learned</h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 28 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: ALMA_PILL.gapMobile }}>
           {INSIGHTS.map((it) => (
             <Card key={it.title.join(" ")} item={it} desktop={false} />
           ))}

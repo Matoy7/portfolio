@@ -12,7 +12,7 @@
  * No divider lines (case-study rule). Content is exactly what Yotam supplied.
  */
 import { CASE_STUDY_THEME } from "./caseStudies";
-import { AlmaPill, ALMA_PILL } from "./AlmaPill";
+import { AlmaPill, ALMA_PILL, ALMA_BODY } from "./AlmaPill";
 
 const INK = CASE_STUDY_THEME.alma.ink; // #4f2115
 const TAG = "rgba(246, 150, 125, 0.36)"; // same soft coral as the My Role stack tags
@@ -37,7 +37,7 @@ const APPS = [
 ];
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights include it). */
-export const ALMA_COMPETITORS_MOBILE_HEIGHT = 969;
+export const ALMA_COMPETITORS_MOBILE_HEIGHT = 950;
 
 
 function Logo({ app, size, radius }: { app: (typeof APPS)[number]; size: number; radius: number }) {
@@ -103,7 +103,7 @@ export function AlmaCompetitorsDesktop() {
               <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
             ))}
           </h2>
-          <p style={{ margin: "40px 0 0", maxWidth: 830, fontFamily: POPPINS, fontWeight: 400, fontSize: 28, lineHeight: "42px", color: INK }}>{SUPPORT}</p>
+          <p style={{ margin: "40px 0 0", maxWidth: 830, ...ALMA_BODY.desktop }}>{SUPPORT}</p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 28, margin: "84px -40px 0" }}>
           {APPS.map((a) => (
@@ -129,7 +129,7 @@ export function AlmaCompetitorsMobile() {
             <span key={l} style={{ display: "block" }}>{l}</span>
           ))}
         </h2>
-        <p style={{ margin: "16px 0 0", fontFamily: POPPINS, fontWeight: 400, fontSize: 15, lineHeight: "22px", color: INK }}>{SUPPORT}</p>
+        <p style={{ margin: "16px 0 0", ...ALMA_BODY.mobile }}>{SUPPORT}</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 28 }}>
           {APPS.map((a) => (
             <Card key={a.key} app={a} desktop={false} />
