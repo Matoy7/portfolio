@@ -16,7 +16,6 @@ import imgHeader from "./a35d63322450cec251823dc517ab7d04aff98688.png";
 import imgDesignStyle from "./282b9b6ca01163023295b5ab9a24b00a8e4687d9.png";
 import imgPlates1 from "./9f444fdd201a3aefa54d72abf14f787377b6235f.png";
 import imgFooter from "./17f2e29f311bc68517c05f380284ccbd77f5fdb4.png";
-import imgOnboardingDescription from "./c850bcd321cc252de87847ee0c566117e72ea73c.png";
 import imgOnboardingImage1 from "./f6317b1669fed75bf0fb630b9d303763a3959027.png";
 import imgMokker from "./53bfb6988d8b6a2b4c525045deec2202b0c73d37.png";
 import imgOnboardingImage2 from "./091eaa0561392e02ef0eeb9965b8927d4b76541f.png";
@@ -48,9 +47,7 @@ import imgMainImage1 from "./39d4789caec75f82502a16d35dd19efb793b6608.png";
 import imgEscalators from "./e9adecc2cec9c9504cc7329feec797726cfd50ee.png";
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
-import PhoneFrameVideo from "@/app/PhoneFrameVideo";
-import onboardingStep1 from "@/imports/AlmaOnboarding/step-1.mp4";
-import onboardingStep1Webm from "@/imports/AlmaOnboarding/step-1.webm";
+import { AlmaOnboardingIntroDesktop } from "@/app/AlmaOnboardingIntro";
 
 function HeroContent() {
   return (
@@ -797,32 +794,6 @@ function Container() {
   );
 }
 
-function OnboardingDetails() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[28px] items-start leading-[0] not-italic relative shrink-0 text-[#4f2115] w-[1617px] whitespace-pre-wrap" data-name="Onboarding details">
-      <p className="font-['Sura',sans-serif] font-bold min-w-full relative shrink-0 text-[92px] w-[min-content]">
-        <span className="leading-[85px]">
-          {`Reduce uncertainty from `}
-          <br aria-hidden />
-          {`the `}
-        </span>
-        <span className="leading-[85px] text-[#cb654a]">onboarding</span>
-        <span className="leading-[85px]">{` stage`}</span>
-      </p>
-      <p className="font-['Poppins',sans-serif] font-medium relative shrink-0 text-[22px] w-[1231px]" dir="auto">
-        <span className="font-['Poppins',sans-serif] font-bold leading-[30.236px]">{`The `}</span>
-        <span className="font-['Poppins',sans-serif] font-extrabold leading-[30.236px]">{`onboarding `}</span>
-        <span className="font-['Poppins',sans-serif] font-bold leading-[30.236px]">
-          {`experience was designed to reassure new users, explain the app's value `}
-          <br aria-hidden />
-          {`and `}
-        </span>
-        <span className="font-['Poppins',sans-serif] font-extrabold leading-[30.236px]">build trust</span>
-        <span className="font-['Poppins',sans-serif] font-bold leading-[30.236px]">{` before the first scan.`}</span>
-      </p>
-    </div>
-  );
-}
 
 function WireframesStepHeader2() {
   return (
@@ -890,14 +861,6 @@ function WireframesStep2() {
   );
 }
 
-function OnboardingImage() {
-  return (
-    <div className="col-1 h-[735.268px] relative row-1 shrink-0 w-[341.13px]" data-name="Onboarding image">
-      {/* Onboarding screen recording in a vector phone frame */}
-      <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
-    </div>
-  );
-}
 
 function OnboardingImage1() {
   return (
@@ -1129,33 +1092,8 @@ function OnboardingImage3() {
   );
 }
 
-function OnboardingStep() {
-  return (
-    <div className="gap-x-[200px] gap-y-[40px] grid-cols-[repeat(1,fit-content(100%))] grid-rows-[repeat(1,fit-content(100%))] inline-grid relative shrink-0" data-name="Onboarding step">
-      <OnboardingImage />
-    </div>
-  );
-}
 
-function OnboardingContent() {
-  return (
-    <div className="h-[807px] relative shrink-0 w-full" data-name="Onboarding content">
-      <div className="content-stretch flex flex-col items-center px-[426px] relative size-full">
-        <OnboardingStep />
-      </div>
-    </div>
-  );
-}
 
-function OnboardingDescription() {
-  return (
-    <div className="content-stretch flex flex-col gap-[55px] h-[1242px] items-center mb-[-1px] pt-[80px] relative shrink-0 w-full" data-name="Onboarding description">
-      <img alt="" className="absolute inset-0 max-w-none object-cover object-top pointer-events-none size-full" src={imgOnboardingDescription} />
-      <OnboardingDetails />
-      <OnboardingContent />
-    </div>
-  );
-}
 
 function MainFrameInFrameIPhone17ProCosmicOrangeOnboardingDescription() {
   return (
@@ -3970,7 +3908,7 @@ function MainContent() {
       <AlmaInterviewsDesktop />
       <AlmaInsightsDesktop />
       <OurSolution />
-      <OnboardingDescription />
+      <AlmaOnboardingIntroDesktop />
       <MainContainer />
       <MainFrame />
       <Frame />

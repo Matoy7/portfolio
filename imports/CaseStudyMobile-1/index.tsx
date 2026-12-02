@@ -31,14 +31,12 @@ import imgSection1 from "./a2a7785f8cf21d07045aa9e2e9ea5b28d580da61.png";
 import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe75bdbcca6.png";
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
-import PhoneFrameVideo from "@/app/PhoneFrameVideo";
+import { AlmaOnboardingIntroMobile, ALMA_ONBOARDING_MOBILE_HEIGHT, ALMA_ONBOARDING_OLD_MOBILE_HEIGHT } from "@/app/AlmaOnboardingIntro";
 import { AlmaPill } from "@/app/AlmaPill";
 import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT, AlmaFlowMobile, ALMA_FLOW_MOBILE_HEIGHT, ALMA_DARK } from "@/app/AlmaMyRole";
 import { AlmaInterviewsMobile, ALMA_INTERVIEWS_MOBILE_HEIGHT, ALMA_OLD_PERSONAS_MOBILE_HEIGHT } from "@/app/AlmaInterviews";
 import { AlmaCompetitorsMobile, ALMA_COMPETITORS_MOBILE_HEIGHT } from "@/app/AlmaCompetitors";
 import { AlmaInsightsMobile, ALMA_INSIGHTS_MOBILE_HEIGHT } from "@/app/AlmaInsights";
-import onboardingStep1 from "@/imports/AlmaOnboarding/step-1.mp4";
-import onboardingStep1Webm from "@/imports/AlmaOnboarding/step-1.webm";
 
 function Heading() {
   return (
@@ -742,26 +740,6 @@ function Section4() {
   );
 }
 
-function Frame18() {
-  return (
-    <div className="relative shrink-0">
-      <div className="[word-break:break-word] bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[16px] items-start leading-[0] not-italic relative size-full text-[#4f2115]">
-        <p className="font-['Sura',sans-serif] font-bold relative shrink-0 text-[30.293px] w-[330.701px]">
-          <span className="leading-[35.342px]">{`Reduce uncertainty from `}</span>
-          <span className="leading-[35.342px] text-[#cb654a]">onboarding</span>
-          <span className="leading-[35.342px]">{` `}</span>
-        </p>
-        <p className="font-['Poppins',sans-serif] font-medium relative shrink-0 text-[0px] w-[337.267px]">
-          <span className="font-['Poppins',sans-serif] font-normal leading-[18.88px] text-[16.616px]">{`The `}</span>
-          <span className="font-['Poppins',sans-serif] font-normal leading-[18.88px] text-[16.616px]">onboarding</span>
-          <span className="font-['Poppins',sans-serif] font-normal leading-[18.88px] text-[16.616px]">{` experience was designed to reassure new users, explain the app's value and `}</span>
-          <span className="font-['Poppins',sans-serif] font-normal leading-[18.88px] text-[16.616px]">build trust</span>
-          <span className="font-['Poppins',sans-serif] font-normal leading-[18.88px] text-[16.616px]">{` before the first scan.`}</span>
-        </p>
-      </div>
-    </div>
-  );
-}
 
 function WireframesStepHeader() {
   return (
@@ -818,14 +796,6 @@ function WireframesStep() {
   );
 }
 
-function OnboardingImage() {
-  return (
-    <div className="col-1 h-[337.168px] justify-self-start relative row-1 self-start shrink-0 w-[156.43px]" data-name="Onboarding image">
-      {/* Onboarding screen recording in a vector phone frame */}
-      <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
-    </div>
-  );
-}
 
 function OnboardingImage1() {
   return (
@@ -1024,26 +994,7 @@ function OnboardingImage3() {
   );
 }
 
-function OnboardingStep() {
-  return (
-    <div className="relative self-center shrink-0" data-name="Onboarding step">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid gap-x-[26.60942840576172px] gap-y-[13.291823387145996px] align-top grid-cols-[repeat(1,fit-content(100%))] grid-rows-[repeat(1,fit-content(100%))] inline-grid relative size-full">
-        <OnboardingImage />
-      </div>
-    </div>
-  );
-}
 
-function Section5() {
-  return (
-    <div className="relative shrink-0 w-[378px]" style={{ backgroundImage: "linear-gradient(rgb(253, 229, 222) 0%, rgb(253, 228, 220) 20%, rgb(253, 227, 217) 40%, rgb(254, 226, 215) 60%, rgb(254, 225, 212) 80%, rgb(254, 224, 210) 100%)" }} data-name="Section">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[16.83px] py-[53.855px] relative size-full">
-        <Frame18 />
-        <OnboardingStep />
-      </div>
-    </div>
-  );
-}
 
 function Heading5() {
   return (
@@ -2395,7 +2346,7 @@ function MobileCaseStudyAdaptation() {
       <AlmaInterviewsMobile />
       <AlmaInsightsMobile />
       <Section2 />
-      <Section5 />
+      <AlmaOnboardingIntroMobile />
       <Frame12 />
       <Frame14 />
       <Frame23 />
@@ -2412,7 +2363,7 @@ function MobileCaseStudyAdaptation() {
 
 function Frame20() {
   return (
-    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT }}>
+    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT }}>
       <MobileCaseStudyAdaptation />
     </div>
   );
@@ -2420,7 +2371,7 @@ function Frame20() {
 
 function Mobile() {
   return (
-    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT }} data-name="Mobile">
+    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT }} data-name="Mobile">
       <Frame20 />
     </div>
   );
