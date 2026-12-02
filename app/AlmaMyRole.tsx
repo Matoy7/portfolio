@@ -14,6 +14,7 @@
  *
  * Content is exactly what Yotam supplied; nothing added.
  */
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import arrow from "@/imports/AlmaMyRole/flow-arrow.svg";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
@@ -224,14 +225,100 @@ const FLOW_PAD_MOBILE = 52.886;
 /** Mobile artboard height of the Process Flow section (fixed, like My Role). */
 export const ALMA_FLOW_MOBILE_HEIGHT = 484;
 
+/**
+ * Scroll reveal for each Process Flow item (pill or arrow): it fades in and
+ * rises 18px the first time it enters the lower part of the viewport.
+ * Desktop: the row enters together, so items are staggered left to right.
+ * Mobile: items are stacked, so each one reveals as it is scrolled to.
+ * prefers-reduced-motion (or no IntersectionObserver): shown immediately.
+ * The wrapper is a flex box of exactly the item's size, so layout is unchanged.
+ */
+/**
+ * Mobile: items that enter the viewport together still appear one after
+ * another, top to bottom. Entries from the same frame are collected, sorted
+ * by on-screen position, then given increasing delays.
+ */
+let flowQueueFreeAt = 0;
+let flowBatch: { el: Element; start: (delay: number) => void }[] = [];
+function enqueueReveal(el: Element, start: (delay: number) => void) {
+  flowBatch.push({ el, start });
+  if (flowBatch.length > 1) return;
+  requestAnimationFrame(() => {
+    const batch = flowBatch.sort((a, b) => a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top);
+    flowBatch = [];
+    for (const item of batch) {
+      const now = performance.now();
+      const at = Math.max(now, flowQueueFreeAt);
+      flowQueueFreeAt = at + FLOW_STAGGER_MS;
+      item.start(Math.round(at - now));
+    }
+  });
+}
+
+function Reveal({ delay, children }: { delay: number | "queue"; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const [wait, setWait] = useState(typeof delay === "number" ? delay : 0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          io.disconnect();
+          if (delay === "queue") {
+            enqueueReveal(el, (d) => {
+              setWait(d);
+              setShown(true);
+            });
+          } else {
+            setShown(true);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      data-flow-reveal={shown ? "in" : "out"}
+      style={{
+        display: "flex",
+        flexShrink: 0,
+        opacity: shown ? 1 : 0,
+        transform: shown ? "none" : "translateY(18px)",
+        transition: "opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1)",
+        transitionDelay: shown ? `${wait}ms` : "0ms",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const FLOW_STAGGER_MS = 140;
+
 export function AlmaFlowDesktop() {
   return (
     <section data-name="Process Flow" aria-label="Process" className="relative shrink-0 w-full" style={{ background: FLOW_BG, marginBottom: -1 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "134px 150px" }}>
         {PROCESS.map((label, i) => (
           <div key={label} style={{ display: "contents" }}>
-            {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 62, height: "auto", flexShrink: 0 }} />}
-            <FlowPill label={label} desktop />
+            {i > 0 && (
+              <Reveal delay={(2 * i - 1) * FLOW_STAGGER_MS}>
+                <img src={arrow} alt="" aria-hidden="true" style={{ width: 62, height: "auto", flexShrink: 0 }} />
+              </Reveal>
+            )}
+            <Reveal delay={2 * i * FLOW_STAGGER_MS}>
+              <FlowPill label={label} desktop />
+            </Reveal>
           </div>
         ))}
       </div>
@@ -250,8 +337,14 @@ export function AlmaFlowMobile() {
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: `${FLOW_PAD_MOBILE}px 0` }}>
         {PROCESS.map((label, i) => (
           <div key={label} style={{ display: "contents" }}>
-            {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto", transform: "rotate(90deg)", margin: "14px 0" }} />}
-            <FlowPill label={label} desktop={false} />
+            {i > 0 && (
+              <Reveal delay="queue">
+                <img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto", transform: "rotate(90deg)", margin: "14px 0" }} />
+              </Reveal>
+            )}
+            <Reveal delay="queue">
+              <FlowPill label={label} desktop={false} />
+            </Reveal>
           </div>
         ))}
       </div>
