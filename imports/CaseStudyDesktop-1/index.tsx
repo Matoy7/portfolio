@@ -1,5 +1,6 @@
 import svgPaths from "./svg-31kef2eyfq";
 import imgHero from "./4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
+import AlmaHeroPulse from "@/app/AlmaHeroPulse";
 import imgPersona1 from "./c427900d4e4e0c1b60ff85f655b76b66b2ef3dd2.png";
 import img44571Fa2D03B4683B8Cd7Dc6F6Cddd301 from "./693e300a7560338cae205a58ad4ae7eba6e8418f.png";
 import imgWireframeImage from "./7ce81988f254e1a2d8d7c40375b3f2ab845d93d7.png";
@@ -88,6 +89,8 @@ function Hero() {
           src={imgHero}
         />
       </div>
+      {/* Desktop only: calm pulse around the photo's SCAN button */}
+      <AlmaHeroPulse />
       <HeroContent />
       <p
         className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold not-italic text-[#4f2115] text-[20px]"
