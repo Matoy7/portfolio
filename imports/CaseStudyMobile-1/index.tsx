@@ -1,7 +1,5 @@
 import svgPaths from "./svg-uq32gkhy5f";
 import imgHero from "./4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
-import imgPersona1 from "./c427900d4e4e0c1b60ff85f655b76b66b2ef3dd2.png";
-import img44571Fa2D03B4683B8Cd7Dc6F6Cddd301 from "./693e300a7560338cae205a58ad4ae7eba6e8418f.png";
 import imgWireframeImage from "./7ce81988f254e1a2d8d7c40375b3f2ab845d93d7.png";
 import imgWireframeImage1 from "./53fbd1a887da511daf5baf66ac8e084209f12eb0.png";
 import imgWireframeImage2 from "./273b8bb01d8cd35a8a0d503b63a440cdc12cb5a9.png";
@@ -36,6 +34,7 @@ import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import MockupScreenVideo from "@/app/MockupScreenVideo";
 import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT } from "@/app/AlmaMyRole";
+import { AlmaInterviewsMobile, ALMA_INTERVIEWS_MOBILE_HEIGHT, ALMA_OLD_PERSONAS_MOBILE_HEIGHT } from "@/app/AlmaInterviews";
 import onboardingStep1 from "@/imports/AlmaOnboarding/step-1.mp4";
 import onboardingStep1Webm from "@/imports/AlmaOnboarding/step-1.webm";
 
@@ -205,167 +204,17 @@ function Section1() {
   );
 }
 
-function Persona() {
-  return (
-    <div className="absolute h-[295.833px] left-0 top-0 w-[373.51px]" data-name="persona 1">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[119.9%] left-[0.11%] max-w-none top-[-0.13%] w-[259.16%]" src={imgPersona1} />
-      </div>
-    </div>
-  );
-}
 
-function Frame() {
-  return (
-    <div className="absolute content-stretch flex flex-col h-[256.995px] items-center justify-center left-[0.26px] px-[23.138px] top-[11.86px] w-[324.755px]">
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold h-[256.995px] leading-[0] left-[20.26px] not-italic text-[#4f2115] text-[0px] top-[calc(50%-90.64px)] tracking-[-0.4px] w-[278.48px] whitespace-pre-wrap" dir="auto">
-        <span className="leading-[22px] text-[20px]">
-          <br aria-hidden />
-          <br aria-hidden />
-          {`At some point `}
-          <br aria-hidden />
-          {`I `}
-        </span>
-        <span className="leading-[22px] text-[#cb654a] text-[20px]">stopped trusting</span>
-        <span className="leading-[22px] text-[#ff8a65] text-[20px]">{` `}</span>
-        <span className="leading-[22px] text-[20px]">
-          <br aria-hidden />
-          {`what I read online. `}
-          <br aria-hidden />
-          {`every source `}
-          <br aria-hidden />
-          said something different
-          <br aria-hidden />
-          {`so I just `}
-        </span>
-        <span className="leading-[22px] text-[#cb654a] text-[20px]">avoided</span>
-        <span className="leading-[22px] text-[20px]">
-          {` foods `}
-          <br aria-hidden />I wasn’t sure about.
-        </span>
-      </p>
-    </div>
-  );
-}
 
-function Frame11() {
-  return (
-    <div className="absolute content-stretch flex gap-[8.263px] h-[295px] items-center left-0 top-[295.83px] w-[373.51px]">
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[78.67px] left-[16.26px] not-italic text-[#fbcbbe] text-[124.217px] top-[42.96px] w-[62.125px]" dir="auto">
-        “
-      </p>
-      <Frame />
-    </div>
-  );
-}
 
-function Paragraph4() {
-  return (
-    <div className="absolute h-[22.311px] left-[26.44px] top-[9.92px] w-[104.585px]" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[22.311px] left-0 not-italic text-[#4f2115] text-[16px] top-0 whitespace-nowrap">Persona 01</p>
-    </div>
-  );
-}
 
-function Container3() {
-  return (
-    <div className="absolute bg-[#f6967d] h-[42.144px] left-[0.25px] rounded-[22182104px] top-[274.69px] w-[157.471px]" data-name="Container">
-      <Paragraph4 />
-    </div>
-  );
-}
 
-function Frame21() {
-  return (
-    <div className="h-[590.833px] relative shrink-0 w-[373.51px]">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <Persona />
-        <Frame11 />
-        <Container3 />
-      </div>
-    </div>
-  );
-}
 
-function Presona() {
-  return (
-    <div className="absolute bg-[#fef5f2] content-stretch flex h-[286.743px] items-center justify-between left-0 overflow-clip top-0 w-[373.51px]" data-name="presona 2">
-      <div className="h-[289.124px] relative shrink-0 w-[373.637px]" data-name="44571fa2-d03b-4683-b8cd-7dc6f6cddd30 1">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute h-[133.32%] left-[-1.24%] max-w-none top-[-11.9%] w-[112.48%]" src={img44571Fa2D03B4683B8Cd7Dc6F6Cddd301} />
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function Frame1() {
-  return (
-    <div className="[word-break:break-word] absolute content-stretch flex flex-col font-['Poppins',sans-serif] font-bold gap-[8.263px] h-[256.995px] items-center justify-center left-[0.25px] not-italic px-[23.138px] top-[12.12px] w-[324.755px]">
-      <p className="absolute leading-[78.67px] left-[15px] text-[#fbcbbe] text-[124.217px] top-[23px] w-[62.125px]" dir="auto">
-        “
-      </p>
-      <p className="absolute h-[256.995px] leading-[0] left-[23.25px] text-[#4f2115] text-[0px] top-[20.12px] tracking-[-0.4px] w-[278.48px] whitespace-pre-wrap" dir="auto">
-        <span className="leading-[25.348px] text-[20px]">
-          <br aria-hidden />
-          <br aria-hidden />
-          With my condition
-          <br aria-hidden />
-          {`every meal feels like `}
-          <br aria-hidden />
-          {`a decision that `}
-          <br aria-hidden />
-          {`I have to `}
-        </span>
-        <span className="leading-[25.348px] text-[#cb654a] text-[20px]">double check</span>
-        <span className="leading-[25.348px] text-[20px]">
-          {`. `}
-          <br aria-hidden />
-          {`This is about my wellbeing. `}
-          <br aria-hidden />
-        </span>
-        <span className="leading-[25.348px] text-[#cb654a] text-[20px]">I need to know</span>
-        <span className="leading-[25.348px] text-[20px]">{` if it’s safe.`}</span>
-      </p>
-    </div>
-  );
-}
 
-function Frame10() {
-  return (
-    <div className="absolute content-stretch flex h-[256.995px] items-center left-0 top-[286.74px] w-[373.51px]">
-      <Frame1 />
-    </div>
-  );
-}
 
-function Paragraph5() {
-  return (
-    <div className="absolute h-[22.311px] left-[26.44px] top-[9.92px] w-[104.585px]" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[22.311px] left-0 not-italic text-[#4f2115] text-[16px] top-0 whitespace-nowrap">Persona 02</p>
-    </div>
-  );
-}
 
-function Container4() {
-  return (
-    <div className="absolute bg-[#f6967d] h-[42.144px] left-[0.25px] rounded-[22182104px] top-[265.86px] w-[157.471px]" data-name="Container">
-      <Paragraph5 />
-    </div>
-  );
-}
 
-function Frame22() {
-  return (
-    <div className="h-[543.738px] relative shrink-0 w-[373.51px]">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <Presona />
-        <Frame10 />
-        <Container4 />
-      </div>
-    </div>
-  );
-}
 
 function Paragraph6() {
   return (
@@ -2566,8 +2415,7 @@ function MobileCaseStudyAdaptation() {
       <Section />
       <AlmaMyRoleMobile />
       <Section1 />
-      <Frame21 />
-      <Frame22 />
+      <AlmaInterviewsMobile />
       <Section2 />
       <Section5 />
       <Frame12 />
@@ -2586,7 +2434,7 @@ function MobileCaseStudyAdaptation() {
 
 function Frame20() {
   return (
-    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT }}>
+    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT }}>
       <MobileCaseStudyAdaptation />
     </div>
   );
@@ -2594,7 +2442,7 @@ function Frame20() {
 
 function Mobile() {
   return (
-    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT }} data-name="Mobile">
+    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT }} data-name="Mobile">
       <Frame20 />
     </div>
   );

@@ -2,8 +2,7 @@ import svgPaths from "./svg-31kef2eyfq";
 import imgHero from "./4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
 import AlmaHeroPulse from "@/app/AlmaHeroPulse";
 import { AlmaMyRoleDesktop } from "@/app/AlmaMyRole";
-import imgPersona1 from "./c427900d4e4e0c1b60ff85f655b76b66b2ef3dd2.png";
-import img44571Fa2D03B4683B8Cd7Dc6F6Cddd301 from "./693e300a7560338cae205a58ad4ae7eba6e8418f.png";
+import { AlmaInterviewsDesktop } from "@/app/AlmaInterviews";
 import imgWireframeImage from "./7ce81988f254e1a2d8d7c40375b3f2ab845d93d7.png";
 import imgWireframeImage1 from "./53fbd1a887da511daf5baf66ac8e084209f12eb0.png";
 import imgWireframeImage2 from "./273b8bb01d8cd35a8a0d503b63a440cdc12cb5a9.png";
@@ -136,123 +135,10 @@ function MainProblem() {
   );
 }
 
-function Persona() {
-  return (
-    <div className="content-stretch flex h-[900px] items-center mb-[-1px] overflow-clip relative shrink-0 w-full" data-name="persona 1">
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 overflow-hidden">
-          <img alt="" className="absolute h-full left-[0.01%] max-w-none top-[-0.02%] w-[130.61%]" src={imgPersona1} />
-        </div>
-        <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(270deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 47.81%, rgba(255, 255, 255, 0) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%)" }} />
-      </div>
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[203.265px] left-[1043px] not-italic text-[#fbcbbe] text-[320.944px] top-[83px] whitespace-nowrap" dir="auto">
-        “
-      </p>
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[0] left-[1043.23px] not-italic text-[#fde5de] text-[0px] top-[225.65px] tracking-[-0.9px] whitespace-pre" dir="auto">
-        <span className="leading-[50px] text-[45px]">
-          {`At some point `}
-          <br aria-hidden />
-          {`I `}
-        </span>
-        <span className="leading-[50px] text-[#cb654a] text-[45px]">stopped trusting</span>
-        <span className="leading-[50px] text-[#a24e38] text-[45px]">{` `}</span>
-        <span className="leading-[50px] text-[45px]">
-          <br aria-hidden />
-          {`what I read online. `}
-          <br aria-hidden />
-          {`every source `}
-          <br aria-hidden />
-          said something different
-          <br aria-hidden />
-          {`so I just `}
-        </span>
-        <span className="leading-[50px] text-[#cb654a] text-[45px]">avoided</span>
-        <span className="leading-[50px] text-[45px]">
-          {` foods `}
-          <br aria-hidden />I wasn’t sure about.
-        </span>
-      </p>
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-medium leading-[0] left-[1043.23px] not-italic text-[#fde5de] text-[0px] top-[600.8px] whitespace-nowrap">
-        <span className="font-['Poppins',sans-serif] font-bold leading-[19.293px] text-[16px]">AYALA SHAPIRA</span>
-        <span className="font-['Poppins',sans-serif] font-bold leading-[19.293px] text-[16px]">
-          <br aria-hidden />
-          34, Teacher, Givatayim
-        </span>
-      </p>
-    </div>
-  );
-}
 
-function TestimonialWrapper() {
-  return (
-    <div className="[word-break:break-word] absolute content-stretch flex flex-col font-['Poppins',sans-serif] font-bold gap-[31.592px] items-start left-0 not-italic text-[#4f2115] top-0 w-[846px]" data-name="Testimonial wrapper">
-      <p className="leading-[0] relative shrink-0 text-[0px] tracking-[-0.9px] whitespace-pre" dir="auto">
-        <span className="leading-[50px] text-[45px]">{`With my `}</span>
-        <span className="leading-[50px] text-[#cb654a] text-[45px]">condition</span>
-        <span className="leading-[50px] text-[45px]">
-          <br aria-hidden />
-          {`every meal feels like `}
-          <br aria-hidden />
-          {`a decision that `}
-          <br aria-hidden />
-          {`I have to `}
-        </span>
-        <span className="leading-[50px] text-[#cb654a] text-[45px]">double check</span>
-        <span className="leading-[50px] text-[45px]">.</span>
-        <span className="leading-[50px] text-[#cb654a] text-[45px]">{` `}</span>
-        <span className="leading-[50px] text-[45px]">
-          <br aria-hidden />
-          {`This is about my wellbeing. `}
-          <br aria-hidden />
-          {`I `}
-        </span>
-        <span className="leading-[50px] text-[#cb654a] text-[45px]">need</span>
-        <span className="leading-[50px] text-[45px]">{` to know if it’s safe.`}</span>
-      </p>
-      <p className="leading-[25.817px] relative shrink-0 text-[16px] whitespace-nowrap">
-        SHIR ATIAS
-        <br aria-hidden />
-        29, Marketing Manager, Carmiel
-      </p>
-    </div>
-  );
-}
 
-function TestimonialContent() {
-  return (
-    <div className="h-[434px] relative shrink-0 w-full" data-name="Testimonial content">
-      <TestimonialWrapper />
-    </div>
-  );
-}
 
-function TestimonialContainer() {
-  return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[640px]" data-name="Testimonial container">
-      <p className="[word-break:break-word] font-['Poppins',sans-serif] font-bold leading-[272px] mb-[-106px] not-italic relative shrink-0 text-[#fbcbbe] text-[429.474px] w-full" dir="auto">
-        “
-      </p>
-      <TestimonialContent />
-    </div>
-  );
-}
 
-function Presona() {
-  return (
-    <div className="bg-[#fef5f2] mb-[-1px] relative shrink-0 w-full" data-name="presona 2">
-      <div className="flex flex-row items-center overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex items-center justify-between pl-[248px] py-[110px] relative size-full">
-          <TestimonialContainer />
-          <div className="h-[628px] relative shrink-0 w-[943px]" data-name="44571fa2-d03b-4683-b8cd-7dc6f6cddd30 1">
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <img alt="" className="absolute h-[133.44%] left-[3.18%] max-w-none top-[-11.96%] w-[96.83%]" src={img44571Fa2D03B4683B8Cd7Dc6F6Cddd301} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function OurSolutionHeader() {
   return (
@@ -4088,8 +3974,7 @@ function MainContent() {
       <Hero />
       <AlmaMyRoleDesktop />
       <MainProblem />
-      <Persona />
-      <Presona />
+      <AlmaInterviewsDesktop />
       <OurSolution />
       <OnboardingDescription />
       <MainContainer />
