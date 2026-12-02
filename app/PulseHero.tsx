@@ -155,6 +155,23 @@ export function PulseHeroShowcase() {
     return () => clearTimeout(t);
   }, [running, index]);
 
+  // the very first change also happens as soon as the visitor scrolls (whichever comes first);
+  // after that the usual rhythm continues from that moment (the timer above restarts on every change)
+  const started = useRef(false);
+  if (index !== 0) started.current = true;
+  useEffect(() => {
+    if (!running || started.current) return;
+    const y0 = window.scrollY;
+    const onScroll = () => {
+      if (started.current || Math.abs(window.scrollY - y0) < 4) return; // a real scroll, not a programmatic nudge
+      started.current = true;
+      setPrev(0);
+      setIndex(1);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [running]);
+
   // once the crossfade is done the outgoing screen can drop out
   useEffect(() => {
     if (prev === null) return;
