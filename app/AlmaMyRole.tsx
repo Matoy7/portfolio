@@ -3,8 +3,9 @@
  *
  * Sits between "Main problem" and the Process Flow on both artboards. Built in Alma's
  * own language: the salmon section pill used by "Main problem" / "Our
- * Solution", Sura 700 for the headline, Poppins for everything else, dark
- * brown ink and coral accents on Alma's peach.
+ * Solution", Sura 700 for the headline, Poppins for everything else. My Role
+ * is a dark section (Role / Timeline / Stack as cream cards); the Process
+ * Flow stays on Alma's peach.
  *
  * Process flow: four identical dark-brown Sura pills joined by thick coral
  * arrows (a VectorCraft export, imports/AlmaMyRole/flow-arrow.svg).
@@ -21,20 +22,27 @@ import { CASE_STUDY_THEME } from "./caseStudies";
 const T = CASE_STUDY_THEME.alma;
 const INK = T.ink; // #4f2115
 const PILL = "#f6967d"; // Alma's section pill (Main problem / Our Solution)
-const CORAL = "244, 124, 92"; // #f47c5c, Alma's headline emphasis coral
-const TAG = "rgba(246, 150, 125, 0.36)"; // stack tags: the pill colour, softened
 const SURA = "'Sura', sans-serif";
 const POPPINS = "'Poppins', sans-serif";
 /**
- * My Role follows Main problem: its gradient starts on Main problem's last
- * colour (desktop rgb(254, 246, 243), mobile white) and ends on the Process
- * Flow peach, rgb(251, 221, 212), so the three sections join without seams.
+ * My Role is a dark section (colours sampled from Yotam's reference):
+ * warm near-black ground, cream headline, cream cards with dark text,
+ * Alma's coral pill, soft coral stack tags. Spacing separates the cards
+ * (no divider lines).
  */
-const BG_DESKTOP = "linear-gradient(180deg, rgb(254, 246, 243) 0%, rgb(251, 221, 212) 100%)";
-const BG_MOBILE = "linear-gradient(180deg, rgb(255, 255, 255) 0%, rgb(251, 221, 212) 100%)";
+const DARK_BG = "#36110c";
+const DARK_HEAD = "#fffaf2";
+const CARD_BG = "#fcf0e8";
+const CARD_LABEL = "#260605";
+const CARD_TEXT = "#360c06";
+const TAG_BG = "#fbd4c9";
+const TAG_TEXT = "#280a07";
+const PILL_TEXT = "#350802";
 
 /** Headline, set as two lines on desktop and mobile. */
 const HEADLINE = ["Leading the", "end-to-end design"];
+/** Reference size: "Leading the" spans 504px on the 1920 artboard. */
+const HEADLINE_SIZE_DESKTOP = 94.5;
 const ROLE = ["Product Designer", "(UX/UI)"];
 const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
 const STACK = [["Claude", "ChatGPT", "Gemini"], ["Figma", "Figma Make"]];
@@ -47,7 +55,7 @@ const FLOW_RING = "#fffaf7"; // soft light outline around each pill, as in the r
  * frame heights grow by exactly this. The section paints 1px more and overlaps
  * the next one by 1px (no hairline at fractional scales); net flow = this value.
  */
-export const ALMA_MY_ROLE_MOBILE_HEIGHT = 463;
+export const ALMA_MY_ROLE_MOBILE_HEIGHT = 656;
 
 function Pill({ desktop }: { desktop: boolean }) {
   return (
@@ -64,7 +72,7 @@ function Pill({ desktop }: { desktop: boolean }) {
         alignSelf: "flex-start",
       }}
     >
-      <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: desktop ? 30 : 16, lineHeight: 1, color: INK, whiteSpace: "nowrap" }}>My Role</span>
+      <span style={{ fontFamily: POPPINS, fontWeight: 500, fontSize: desktop ? 31 : 16, lineHeight: 1, color: PILL_TEXT, whiteSpace: "nowrap" }}>My Role</span>
     </div>
   );
 }
@@ -81,23 +89,23 @@ function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }
 
 function Tags({ desktop }: { desktop: boolean }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: desktop ? 18 : 8 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: desktop ? 21 : 8 }}>
       {STACK.map((row, r) => (
-        <div key={r} style={{ display: "flex", gap: desktop ? 18 : 8 }}>
+        <div key={r} style={{ display: "flex", gap: desktop ? 21 : 8 }}>
           {row.map((t) => (
             <span
               key={t}
               style={{
-                background: TAG,
-                color: INK,
+                background: TAG_BG,
+                color: TAG_TEXT,
                 borderRadius: 999,
                 fontFamily: POPPINS,
                 fontWeight: 600,
-                fontSize: desktop ? 26 : 14,
+                fontSize: desktop ? 28 : 14,
                 lineHeight: 1,
-                height: desktop ? 62 : 34,
-                minWidth: desktop ? 184 : 0,
-                padding: desktop ? "0 36px" : "0 16px",
+                height: desktop ? 69 : 34,
+                minWidth: desktop ? 207 : 0,
+                padding: desktop ? "0 38px" : "0 16px",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -113,8 +121,13 @@ function Tags({ desktop }: { desktop: boolean }) {
   );
 }
 
-/** Column gap (was a coral separator; now spacing only, same width so the layout is unchanged). */
-const colGap = (h: number | string) => ({ width: 2, alignSelf: "stretch" as const, minHeight: h, flexShrink: 0 });
+function InfoCard({ desktop, children, style }: { desktop: boolean; children: React.ReactNode; style?: React.CSSProperties }) {
+  return (
+    <div style={{ background: CARD_BG, borderRadius: desktop ? 37 : 20, padding: desktop ? "32px 51px 38px" : "16px 18px 18px", minWidth: 0, ...style }}>
+      {children}
+    </div>
+  );
+}
 
 function FlowPill({ label, desktop }: { label: string; desktop: boolean }) {
   return (
@@ -143,35 +156,33 @@ function FlowPill({ label, desktop }: { label: string; desktop: boolean }) {
 }
 
 export function AlmaMyRoleDesktop() {
-  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 38, lineHeight: "46px", color: INK };
-  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 31, lineHeight: "45px", color: INK, marginTop: 18 };
+  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 41, lineHeight: "50px", color: CARD_LABEL };
+  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 37, lineHeight: "53px", color: CARD_TEXT, marginTop: 22 };
   return (
-    <section data-name="My Role" className="relative shrink-0 w-full" style={{ backgroundImage: BG_DESKTOP, marginBottom: -1 }}>
-      <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 120px" }}>
+    <section data-name="My Role" className="relative shrink-0 w-full" style={{ background: DARK_BG, marginBottom: -1 }}>
+      <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 134px" }}>
         <Pill desktop />
-        <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK }}>
+        <h2 style={{ margin: "78px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: HEADLINE_SIZE_DESKTOP, lineHeight: "92px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
           ))}
         </h2>
 
-        <div style={{ display: "flex", alignItems: "stretch", marginTop: 96 }}>
-          <div style={{ width: 300, flexShrink: 0 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "459fr 447fr 775fr", gap: 30, margin: "72px -40px 0" }}>
+          <InfoCard desktop>
             <p style={label}>Role</p>
             <Lines lines={ROLE} style={value} />
-          </div>
-          <div style={{ ...colGap(160), margin: "0 64px" }} />
-          <div style={{ width: 300, flexShrink: 0 }}>
+          </InfoCard>
+          <InfoCard desktop>
             <p style={label}>Timeline</p>
             <Lines lines={TIMELINE} style={value} />
-          </div>
-          <div style={{ ...colGap(160), margin: "0 72px 0 64px" }} />
-          <div>
+          </InfoCard>
+          <InfoCard desktop>
             <p style={label}>Stack</p>
-            <div style={{ marginTop: 22 }}>
+            <div style={{ marginTop: 18 }}>
               <Tags desktop />
             </div>
-          </div>
+          </InfoCard>
         </div>
       </div>
     </section>
@@ -179,35 +190,33 @@ export function AlmaMyRoleDesktop() {
 }
 
 export function AlmaMyRoleMobile() {
-  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: INK };
-  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 16, lineHeight: "22px", color: INK, marginTop: 8 };
+  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: CARD_LABEL };
+  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 16, lineHeight: "22px", color: CARD_TEXT, marginTop: 8 };
   return (
-    <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: BG_MOBILE, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
-      <div style={{ width: 324.755, margin: "0 auto", padding: "32px 0 0", display: "flex", flexDirection: "column" }}>
+    <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ background: DARK_BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
+      <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>
         <Pill desktop={false} />
-        <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: INK }}>
+        <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
           ))}
         </h2>
 
-        <div style={{ display: "flex", alignItems: "stretch", marginTop: 28 }}>
-          <div style={{ flex: 1 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, marginTop: 26 }}>
+          <InfoCard desktop={false}>
             <p style={label}>Role</p>
             <Lines lines={ROLE} style={value} />
-          </div>
-          <div style={{ ...colGap(70), margin: "0 20px" }} />
-          <div style={{ flex: 1 }}>
+          </InfoCard>
+          <InfoCard desktop={false}>
             <p style={label}>Timeline</p>
             <Lines lines={TIMELINE} style={value} />
-          </div>
-        </div>
-
-        <div style={{ marginTop: 24 }}>
-          <p style={label}>Stack</p>
-          <div style={{ marginTop: 12 }}>
-            <Tags desktop={false} />
-          </div>
+          </InfoCard>
+          <InfoCard desktop={false}>
+            <p style={label}>Stack</p>
+            <div style={{ marginTop: 12 }}>
+              <Tags desktop={false} />
+            </div>
+          </InfoCard>
         </div>
       </div>
     </section>
