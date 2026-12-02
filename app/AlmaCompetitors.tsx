@@ -5,9 +5,9 @@
  * Alma's language: the coral uppercase pill (as in User Interviews), Sura 700
  * headline, Poppins text, dark brown ink, cream cards on the peach.
  *
- * Logos: only the apps' original logo files are used (imports/AlmaCompetitors/).
- * Until a logo file exists, its slot stays an empty tile — nothing is drawn or
- * invented in its place.
+ * Logos: the apps' original store icons (imports/AlmaCompetitors/): Oli and
+ * Kaora from Google Play (512 px), MomEats and Muka from the App Store
+ * (1024 px). All are square, shown at one size with one corner radius.
  *
  * No divider lines (case-study rule). Content is exactly what Yotam supplied.
  */
@@ -24,7 +24,7 @@ const BG = "linear-gradient(180deg, rgb(251, 221, 212) 0%, rgb(253, 236, 230) 10
 
 /** Original logo files, keyed by app. Filled in from imports/AlmaCompetitors/ when supplied. */
 const LOGOS = import.meta.glob("@/imports/AlmaCompetitors/*.{png,svg,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
-const logo = (key: string) => Object.entries(LOGOS).find(([p]) => p.split("/").pop()!.split(".")[0].toLowerCase() === key)?.[1];
+const logo = (key: string) => Object.entries(LOGOS).find(([p]) => p.split("/").pop()!.split(".")[0].toLowerCase() === `alma-competitor-${key}`)?.[1];
 
 const HEADLINE = ["A Crowded Space", "With a Clear Gap"];
 const SUPPORT =
@@ -68,7 +68,7 @@ function SectionPill({ desktop }: { desktop: boolean }) {
 function Logo({ app, size, radius }: { app: (typeof APPS)[number]; size: number; radius: number }) {
   const src = logo(app.key);
   return src ? (
-    <img src={src} alt={`${app.name} logo`} style={{ width: size, height: size, borderRadius: radius, objectFit: "cover", flexShrink: 0, display: "block" }} />
+    <img src={src} alt={`${app.name} app icon`} loading="lazy" decoding="async" style={{ width: size, height: size, borderRadius: radius, objectFit: "cover", flexShrink: 0, display: "block" }} />
   ) : (
     <span aria-hidden="true" data-logo-missing={app.key} style={{ width: size, height: size, borderRadius: radius, background: "rgba(246, 150, 125, 0.18)", flexShrink: 0, display: "block" }} />
   );
