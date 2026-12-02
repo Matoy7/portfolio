@@ -1,7 +1,7 @@
 import svgPaths from "./svg-31kef2eyfq";
 import imgHero from "./4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
 import AlmaHeroPulse from "@/app/AlmaHeroPulse";
-import { AlmaMyRoleDesktop } from "@/app/AlmaMyRole";
+import { AlmaMyRoleDesktop, AlmaFlowDesktop } from "@/app/AlmaMyRole";
 import { AlmaInterviewsDesktop } from "@/app/AlmaInterviews";
 import imgWireframeImage from "./7ce81988f254e1a2d8d7c40375b3f2ab845d93d7.png";
 import imgWireframeImage1 from "./53fbd1a887da511daf5baf66ac8e084209f12eb0.png";
@@ -3975,6 +3975,7 @@ function MainContent() {
     <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-name="Main content">
       <Hero />
       <AlmaMyRoleDesktop />
+      <AlmaFlowDesktop />
       <MainProblem />
       <AlmaInterviewsDesktop />
       <OurSolution />

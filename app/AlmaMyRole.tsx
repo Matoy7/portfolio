@@ -41,7 +41,7 @@ const FLOW_RING = "#fffaf7"; // soft light outline around each pill, as in the r
  * frame heights grow by exactly this. The section paints 1px more and overlaps
  * the next one by 1px (no hairline at fractional scales); net flow = this value.
  */
-export const ALMA_MY_ROLE_MOBILE_HEIGHT = 868;
+export const ALMA_MY_ROLE_MOBILE_HEIGHT = 463;
 
 function Pill({ desktop }: { desktop: boolean }) {
   return (
@@ -165,15 +165,6 @@ export function AlmaMyRoleDesktop() {
             </div>
           </div>
         </div>
-
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 130 }}>
-          {PROCESS.map((label, i) => (
-            <div key={label} style={{ display: "contents" }}>
-              {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 62, height: "auto", flexShrink: 0 }} />}
-              <FlowPill label={label} desktop />
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -208,15 +199,52 @@ export function AlmaMyRoleMobile() {
             <Tags desktop={false} />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 44 }}>
-          {PROCESS.map((label, i) => (
-            <div key={label} style={{ display: "contents" }}>
-              {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto", transform: "rotate(90deg)", margin: "14px 0" }} />}
-              <FlowPill label={label} desktop={false} />
-            </div>
-          ))}
-        </div>
+/**
+ * Process Flow — its own section right after My Role, with the same vertical
+ * breathing room as "Main problem" (134px top and bottom on desktop, 52.886px
+ * on mobile). Its peach is Main problem's first colour, so My Role → Process
+ * Flow → Main problem join without seams.
+ */
+const FLOW_BG = "rgb(251, 221, 212)";
+const FLOW_PAD_MOBILE = 52.886;
+/** Mobile artboard height of the Process Flow section (fixed, like My Role). */
+export const ALMA_FLOW_MOBILE_HEIGHT = 484;
+
+export function AlmaFlowDesktop() {
+  return (
+    <section data-name="Process Flow" aria-label="Process" className="relative shrink-0 w-full" style={{ background: FLOW_BG, marginBottom: -1 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "134px 150px" }}>
+        {PROCESS.map((label, i) => (
+          <div key={label} style={{ display: "contents" }}>
+            {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 62, height: "auto", flexShrink: 0 }} />}
+            <FlowPill label={label} desktop />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function AlmaFlowMobile() {
+  return (
+    <section
+      data-name="Process Flow"
+      aria-label="Process"
+      className="relative shrink-0 w-full overflow-hidden"
+      style={{ background: FLOW_BG, height: ALMA_FLOW_MOBILE_HEIGHT + 1, marginBottom: -1 }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: `${FLOW_PAD_MOBILE}px 0` }}>
+        {PROCESS.map((label, i) => (
+          <div key={label} style={{ display: "contents" }}>
+            {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto", transform: "rotate(90deg)", margin: "14px 0" }} />}
+            <FlowPill label={label} desktop={false} />
+          </div>
+        ))}
       </div>
     </section>
   );
