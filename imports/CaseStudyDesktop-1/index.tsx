@@ -4,6 +4,7 @@ import AlmaHeroPulse from "@/app/AlmaHeroPulse";
 import { AlmaMyRoleDesktop, AlmaFlowDesktop } from "@/app/AlmaMyRole";
 import { AlmaInterviewsDesktop } from "@/app/AlmaInterviews";
 import { AlmaCompetitorsDesktop } from "@/app/AlmaCompetitors";
+import { AlmaInsightsDesktop } from "@/app/AlmaInsights";
 import imgWireframeImage from "./7ce81988f254e1a2d8d7c40375b3f2ab845d93d7.png";
 import imgWireframeImage1 from "./53fbd1a887da511daf5baf66ac8e084209f12eb0.png";
 import imgWireframeImage2 from "./273b8bb01d8cd35a8a0d503b63a440cdc12cb5a9.png";
@@ -3980,6 +3981,7 @@ function MainContent() {
       <AlmaFlowDesktop />
       <AlmaCompetitorsDesktop />
       <AlmaInterviewsDesktop />
+      <AlmaInsightsDesktop />
       <OurSolution />
       <OnboardingDescription />
       <MainContainer />
