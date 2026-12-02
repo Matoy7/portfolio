@@ -48,9 +48,9 @@ export function BackToPortfolio({ onClick, compact, current }: { onClick: () => 
         alignItems: "center",
         borderRadius: size / 2,
         border: "none",
-        background: t.ink,
+        background: t.button,
         boxShadow: `inset 0 0 0 1px ${t.ring}`,
-        color: "#fff",
+        color: t.buttonFg,
         cursor: "pointer",
         overflow: "hidden",
         fontFamily: FONT,
@@ -59,7 +59,7 @@ export function BackToPortfolio({ onClick, compact, current }: { onClick: () => 
       }}
     >
       <span style={{ width: size, height: size, display: "grid", placeItems: "center", flexShrink: 0 }}>
-        <Arrow size={compact ? 15 : 16} />
+        <Arrow size={compact ? 15 : 16} color={t.buttonFg} />
       </span>
       {!compact && (
         <span
@@ -146,9 +146,9 @@ function Thumb({ c, t, width, compact, onClick }: { c: (typeof CASE_STUDIES)[num
           <p style={{ margin: 0, fontSize: compact ? 16 : 17, lineHeight: "22px", fontWeight: 700, letterSpacing: "-0.3px", color: h ? t.accentText : t.ink, transition: "color 240ms ease" }}>{c.title}</p>
           <p style={{ margin: "2px 0 0", fontSize: 12.5, lineHeight: "18px", color: t.muted }}>{c.tags.join(" · ")}</p>
         </div>
-        <span aria-hidden style={{ display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: 15, background: h ? t.ink : t.surface, transition: `background-color 240ms ease`, flexShrink: 0 }}>
+        <span aria-hidden style={{ display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: 15, background: h ? t.button : t.surface, transition: `background-color 240ms ease`, flexShrink: 0 }}>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style={{ transform: h ? "translateX(1px)" : "none", transition: `transform 300ms ${EASE}` }}>
-            <path d="M3 8h9.5M8.5 3.5L13 8l-4.5 4.5" stroke={h ? "#fff" : t.ink} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M3 8h9.5M8.5 3.5L13 8l-4.5 4.5" stroke={h ? t.buttonFg : t.ink} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
       </div>
