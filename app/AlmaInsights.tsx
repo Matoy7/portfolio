@@ -30,7 +30,7 @@ const INSIGHTS = [
 ];
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights include it). */
-export const ALMA_INSIGHTS_MOBILE_HEIGHT = 842;
+export const ALMA_INSIGHTS_MOBILE_HEIGHT = 651;
 
 
 function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
@@ -50,31 +50,35 @@ function Card({ item, desktop }: { item: (typeof INSIGHTS)[number]; desktop: boo
         background: CARD,
         borderRadius: desktop ? 40 : 22,
         boxShadow: "0 10px 34px rgba(79, 33, 21, 0.05)",
-        padding: desktop ? "52px 48px 60px" : "20px 20px 24px",
+        padding: desktop ? "48px 40px 52px" : "20px 20px 24px",
         minWidth: 0,
       }}
     >
-      <span
-        aria-hidden="true"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          width: desktop ? 120 : 56,
-          height: desktop ? 112 : 52,
-          borderRadius: desktop ? 30 : 15,
-          background: TILE,
-        }}
-      >
-        <img src={item.icon} alt="" style={{ height: desktop ? 62 : 29, width: "auto", display: "block" }} />
-      </span>
-      <Lines
-        lines={item.title}
-        style={{ marginTop: desktop ? 22 : 14, fontFamily: SURA, fontWeight: 700, fontSize: desktop ? 50 : 24, lineHeight: desktop ? "56px" : "28px", color: INK }}
-      />
+      {/* icon tile to the left of the two-line title, centred on it */}
+      <div style={{ display: "flex", alignItems: "center", gap: desktop ? 18 : 14 }}>
+        <span
+          aria-hidden="true"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+            width: desktop ? 84 : 56,
+            height: desktop ? 78 : 52,
+            borderRadius: desktop ? 22 : 15,
+            background: TILE,
+          }}
+        >
+          <img src={item.icon} alt="" style={{ height: desktop ? 44 : 29, width: "auto", display: "block" }} />
+        </span>
+        <Lines
+          lines={item.title}
+          style={{ fontFamily: SURA, fontWeight: 700, fontSize: desktop ? 50 : 24, lineHeight: desktop ? "56px" : "28px", color: INK }}
+        />
+      </div>
       <Lines
         lines={item.body}
-        style={{ marginTop: desktop ? 28 : 12, ...(desktop ? ALMA_BODY.desktop : ALMA_BODY.mobile) }}
+        style={{ marginTop: desktop ? 28 : 14, ...(desktop ? ALMA_BODY.desktop : ALMA_BODY.mobile) }}
       />
     </div>
   );
