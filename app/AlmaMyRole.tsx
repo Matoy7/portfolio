@@ -32,6 +32,8 @@ const POPPINS = "'Poppins', sans-serif";
 const BG_DESKTOP = "linear-gradient(180deg, rgb(254, 246, 243) 0%, rgb(251, 221, 212) 100%)";
 const BG_MOBILE = "linear-gradient(180deg, rgb(255, 255, 255) 0%, rgb(251, 221, 212) 100%)";
 
+/** Headline, set as two lines on desktop and mobile. */
+const HEADLINE = ["Leading the", "end-to-end design"];
 const ROLE = ["Product Designer", "(UX/UI)"];
 const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
 const STACK = [["Claude", "ChatGPT", "Gemini"], ["Figma", "Figma Make"]];
@@ -146,8 +148,10 @@ export function AlmaMyRoleDesktop() {
     <section data-name="My Role" className="relative shrink-0 w-full" style={{ backgroundImage: BG_DESKTOP, marginBottom: -1 }}>
       <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 120px" }}>
         <Pill desktop />
-        <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK, whiteSpace: "nowrap" }}>
-          Leading the end-to-end design
+        <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK }}>
+          {HEADLINE.map((l) => (
+            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
+          ))}
         </h2>
 
         <div style={{ display: "flex", alignItems: "stretch", marginTop: 96 }}>
@@ -181,7 +185,9 @@ export function AlmaMyRoleMobile() {
       <div style={{ width: 324.755, margin: "0 auto", padding: "32px 0 0", display: "flex", flexDirection: "column" }}>
         <Pill desktop={false} />
         <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: INK }}>
-          Leading the end-to-end design
+          {HEADLINE.map((l) => (
+            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
+          ))}
         </h2>
 
         <div style={{ display: "flex", alignItems: "stretch", marginTop: 28 }}>
