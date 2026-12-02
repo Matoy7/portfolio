@@ -1,7 +1,7 @@
 import svgPaths from "./svg-31kef2eyfq";
 import imgHero from "./4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
 import AlmaHeroPulse from "@/app/AlmaHeroPulse";
-import { AlmaMyRoleDesktop, AlmaFlowDesktop } from "@/app/AlmaMyRole";
+import { AlmaMyRoleDesktop, AlmaFlowDesktop, ALMA_DARK } from "@/app/AlmaMyRole";
 import { AlmaInterviewsDesktop } from "@/app/AlmaInterviews";
 import { AlmaCompetitorsDesktop } from "@/app/AlmaCompetitors";
 import { AlmaInsightsDesktop } from "@/app/AlmaInsights";
@@ -155,8 +155,8 @@ function OurSolutionHeader() {
 
 function OurSolutionContent() {
   return (
-    <div className="[word-break:break-word] h-[318px] not-italic relative shrink-0 text-[#4f2115] w-full" data-name="Our solution content">
-      <p className="absolute font-['Sura',sans-serif] font-bold leading-[85px] left-0 text-[92px] top-0 w-[1617px] whitespace-nowrap">Alma gives pregnant women clear<br />instant answers they can actually trust</p>
+    <div className="[word-break:break-word] h-[318px] not-italic relative shrink-0 w-full" style={{ color: ALMA_DARK.body }} data-name="Our solution content">
+      <p className="absolute font-['Sura',sans-serif] font-bold leading-[85px] left-0 text-[92px] top-0 w-[1617px] whitespace-nowrap" style={{ color: ALMA_DARK.head }}>Alma gives pregnant women clear<br />instant answers they can actually trust</p>
       <p className="absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-0 text-[22px] top-[198px] w-[1231px]" dir="auto">
         Instead of searching across multiple sources, users can use Alma, which is connected to official Ministry of Health guidelines, to check any food in seconds and get a simple, reliable answer: Safe, Caution or Unsafe, along with the context they need to feel confident in their decision.
       </p>
@@ -166,7 +166,7 @@ function OurSolutionContent() {
 
 function OurSolution() {
   return (
-    <div className="mb-[-1px] relative shrink-0 w-full" style={{ backgroundImage: "linear-gradient(179.526deg, rgb(251, 221, 212) 1.0593%, rgb(255, 255, 255) 99.306%)" }} data-name="Our Solution">
+    <div className="mb-[-1px] relative shrink-0 w-full" style={{ background: ALMA_DARK.bg }} data-name="Our Solution">
       <div className="overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[59px] items-start px-[150px] py-[134px] relative size-full">
           <OurSolutionHeader />

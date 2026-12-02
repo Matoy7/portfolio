@@ -33,7 +33,7 @@ import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe7
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import MockupScreenVideo from "@/app/MockupScreenVideo";
-import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT, AlmaFlowMobile, ALMA_FLOW_MOBILE_HEIGHT } from "@/app/AlmaMyRole";
+import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT, AlmaFlowMobile, ALMA_FLOW_MOBILE_HEIGHT, ALMA_DARK } from "@/app/AlmaMyRole";
 import { AlmaInterviewsMobile, ALMA_INTERVIEWS_MOBILE_HEIGHT, ALMA_OLD_PERSONAS_MOBILE_HEIGHT } from "@/app/AlmaInterviews";
 import { AlmaCompetitorsMobile, ALMA_COMPETITORS_MOBILE_HEIGHT } from "@/app/AlmaCompetitors";
 import { AlmaInsightsMobile, ALMA_INSIGHTS_MOBILE_HEIGHT } from "@/app/AlmaInsights";
@@ -248,7 +248,7 @@ function Heading2() {
   return (
     <div className="relative shrink-0 w-full" data-name="Heading 2">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Sura',sans-serif] font-bold leading-[34.707px] not-italic relative shrink-0 text-[#4f2115] text-[30px] w-[324.755px]">Clear instant answers that you can trust on</p>
+        <p className="[word-break:break-word] font-['Sura',sans-serif] font-bold leading-[34.707px] not-italic relative shrink-0 text-[30px] w-[324.755px]" style={{ color: ALMA_DARK.head }}>Clear instant answers that you can trust on</p>
       </div>
     </div>
   );
@@ -258,7 +258,7 @@ function Paragraph7() {
   return (
     <div className="relative shrink-0 w-full" data-name="Paragraph">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[19.832px] relative size-full">
-        <p className="[word-break:break-word] font-['Poppins',sans-serif] font-medium leading-[18.18px] not-italic relative shrink-0 text-[#4f2115] text-[16px] w-[324.755px]">Alma instantly checks any food against official guidelines and provides a clear answer: Safe, Caution, or Unsafe, so users can decide with confidence.</p>
+        <p className="[word-break:break-word] font-['Poppins',sans-serif] font-medium leading-[18.18px] not-italic relative shrink-0 text-[16px] w-[324.755px]" style={{ color: ALMA_DARK.body }}>Alma instantly checks any food against official guidelines and provides a clear answer: Safe, Caution, or Unsafe, so users can decide with confidence.</p>
       </div>
     </div>
   );
@@ -286,7 +286,7 @@ function ContainerMargin2() {
 
 function Section2() {
   return (
-    <div className="relative shrink-0 w-full" style={{ backgroundImage: "linear-gradient(rgb(251, 221, 212) 0%, rgb(251, 223, 215) 7.1429%, rgb(252, 226, 218) 14.286%, rgb(252, 228, 221) 21.429%, rgb(252, 231, 224) 28.571%, rgb(253, 233, 227) 35.714%, rgb(253, 236, 230) 42.857%, rgb(253, 238, 233) 50%, rgb(254, 240, 236) 57.143%, rgb(254, 243, 240) 64.286%, rgb(254, 245, 243) 71.429%, rgb(254, 248, 246) 78.571%, rgb(255, 250, 249) 85.714%, rgb(255, 253, 252) 92.857%, rgb(255, 255, 255) 100%)" }} data-name="Section">
+    <div className="relative shrink-0 w-full" style={{ background: ALMA_DARK.bg }} data-name="Section">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pb-[52.886px] pt-[32px] px-[16.527px] relative size-full">
         <ContainerMargin2 />
       </div>

@@ -32,6 +32,8 @@ const POPPINS = "'Poppins', sans-serif";
  */
 const DARK_BG = "#36110c";
 const DARK_HEAD = "#fffaf2";
+/** Alma's dark-section palette, shared with the other dark sections (Our Solution). */
+export const ALMA_DARK = { bg: DARK_BG, head: DARK_HEAD, body: "#fbf3ee" } as const;
 const CARD_BG = "#fcf0e8";
 const CARD_LABEL = "#260605";
 const CARD_TEXT = "#360c06";

@@ -7,8 +7,8 @@
  * cream cards like the competitor cards. The three line icons are VectorCraft
  * exports (imports/AlmaInsights/) in Alma's accent coral.
  *
- * The background ends on Our Solution's first colour, rgb(251, 221, 212), so
- * the two sections join without a seam. No divider lines (case-study rule).
+ * The light background meets the dark Our Solution section below with a
+ * clean edge. No divider lines (case-study rule).
  * Content is exactly what Yotam supplied.
  */
 import iconScan from "@/imports/AlmaInsights/scan.svg";
