@@ -219,7 +219,7 @@ export function CaseStudy({ current, onNavigate, desktop, mobile }: CaseStudyPro
   if (compact) {
     return (
       <>
-        <BackToPortfolio compact onClick={goHome} />
+        <BackToPortfolio compact current={current} onClick={goHome} />
         <ScaledArtboard key="mobile" designWidth={MOBILE_DESIGN_WIDTH} reveal={mobile.reveal}>
           {mobile.artboard}
         </ScaledArtboard>
@@ -229,7 +229,7 @@ export function CaseStudy({ current, onNavigate, desktop, mobile }: CaseStudyPro
   }
   return (
     <>
-      <BackToPortfolio compact={false} onClick={goHome} />
+      <BackToPortfolio compact={false} current={current} onClick={goHome} />
       <ScaledArtboard key="desktop" designWidth={DESKTOP_DESIGN_WIDTH} reveal={desktop.reveal}>
         {desktop.artboard}
       </ScaledArtboard>
