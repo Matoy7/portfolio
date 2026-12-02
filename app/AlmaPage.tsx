@@ -9,7 +9,7 @@ export default function AlmaPage({ onNavigate }: { onNavigate: (page: string) =>
       onNavigate={onNavigate}
       desktop={{
         artboard: <CaseStudyDesktop />,
-        reveal: { rootSelectors: ['[data-name="Main content"]'], skip: [0, 3], offset: 40 },
+        reveal: { rootSelectors: ['[data-name="Main content"]'], skip: [0, 1], offset: 40 },
       }}
       mobile={{ artboard: <MobileAlmaPage /> }}
     />

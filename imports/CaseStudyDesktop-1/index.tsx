@@ -3974,9 +3974,9 @@ function MainContent() {
   return (
     <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-name="Main content">
       <Hero />
+      <MainProblem />
       <AlmaMyRoleDesktop />
       <AlmaFlowDesktop />
-      <MainProblem />
       <AlmaInterviewsDesktop />
       <OurSolution />
       <OnboardingDescription />

@@ -2413,9 +2413,9 @@ function MobileCaseStudyAdaptation() {
   return (
     <div className="absolute bg-white content-stretch flex flex-col items-start left-0 overflow-clip top-0 w-[373.51px]" data-name="Mobile Case Study Adaptation">
       <Section />
+      <Section1 />
       <AlmaMyRoleMobile />
       <AlmaFlowMobile />
-      <Section1 />
       <AlmaInterviewsMobile />
       <Section2 />
       <Section5 />

@@ -1,12 +1,10 @@
 /**
  * Alma case study — My Role.
  *
- * Sits between the Hero and "Main problem" on both artboards. Built in Alma's
+ * Sits between "Main problem" and the Process Flow on both artboards. Built in Alma's
  * own language: the salmon section pill used by "Main problem" / "Our
  * Solution", Sura 700 for the headline, Poppins for everything else, dark
- * brown ink and coral accents on the same peach as the next section (its
- * gradient ends exactly on Main problem's first colour, so the two join
- * without a seam).
+ * brown ink and coral accents on Alma's peach.
  *
  * Process flow: four identical dark-brown Sura pills joined by thick coral
  * arrows (a VectorCraft export, imports/AlmaMyRole/flow-arrow.svg).
@@ -26,8 +24,13 @@ const CORAL = "244, 124, 92"; // #f47c5c, Alma's headline emphasis coral
 const TAG = "rgba(246, 150, 125, 0.36)"; // stack tags: the pill colour, softened
 const SURA = "'Sura', sans-serif";
 const POPPINS = "'Poppins', sans-serif";
-/** Top → bottom; ends on Main problem's first colour, rgb(251, 221, 212). */
-const BG = "linear-gradient(180deg, rgb(253, 233, 226) 0%, rgb(251, 221, 212) 100%)";
+/**
+ * My Role follows Main problem: its gradient starts on Main problem's last
+ * colour (desktop rgb(254, 246, 243), mobile white) and ends on the Process
+ * Flow peach, rgb(251, 221, 212), so the three sections join without seams.
+ */
+const BG_DESKTOP = "linear-gradient(180deg, rgb(254, 246, 243) 0%, rgb(251, 221, 212) 100%)";
+const BG_MOBILE = "linear-gradient(180deg, rgb(255, 255, 255) 0%, rgb(251, 221, 212) 100%)";
 
 const ROLE = ["Product Designer", "(UX/UI)"];
 const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
@@ -140,7 +143,7 @@ export function AlmaMyRoleDesktop() {
   const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 38, lineHeight: "46px", color: INK };
   const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 31, lineHeight: "45px", color: INK, marginTop: 18 };
   return (
-    <section data-name="My Role" className="relative shrink-0 w-full" style={{ backgroundImage: BG, marginBottom: -1 }}>
+    <section data-name="My Role" className="relative shrink-0 w-full" style={{ backgroundImage: BG_DESKTOP, marginBottom: -1 }}>
       <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 120px" }}>
         <Pill desktop />
         <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK, whiteSpace: "nowrap" }}>
@@ -174,7 +177,7 @@ export function AlmaMyRoleMobile() {
   const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: INK };
   const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 16, lineHeight: "22px", color: INK, marginTop: 8 };
   return (
-    <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
+    <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: BG_MOBILE, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
       <div style={{ width: 324.755, margin: "0 auto", padding: "32px 0 0", display: "flex", flexDirection: "column" }}>
         <Pill desktop={false} />
         <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: INK }}>
