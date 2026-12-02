@@ -38,10 +38,9 @@ function Quote({ desktop }: { desktop: boolean }) {
   const d = desktop;
   return (
     <figure style={{ margin: 0, display: "flex", alignItems: "flex-start" }}>
-      <span aria-hidden style={{ width: d ? 115 : 46, flexShrink: 0, fontFamily: "Georgia, serif", fontWeight: 700, fontSize: d ? 232 : 92, lineHeight: d ? "150px" : "60px", height: d ? 96 : 40, overflow: "visible", color: QUOTE_MARK, letterSpacing: d ? "-10px" : "-4px" }}>
+      <span aria-hidden style={{ width: d ? 115 : 46, marginRight: d ? 36 : 18, flexShrink: 0, fontFamily: "Georgia, serif", fontWeight: 700, fontSize: d ? 232 : 92, lineHeight: d ? "150px" : "60px", height: d ? 96 : 40, overflow: "visible", color: QUOTE_MARK, letterSpacing: d ? "-10px" : "-4px" }}>
         “
       </span>
-      <div style={{ width: 1.5, alignSelf: "stretch", maxHeight: d ? 118 : 74, background: "rgba(255,255,255,0.55)", margin: d ? "2px 32px 0" : "2px 16px 0", flexShrink: 0 }} />
       <div>
         <blockquote style={{ margin: 0, fontSize: d ? 30 : 18, lineHeight: d ? "40px" : "24px", fontWeight: 700, letterSpacing: d ? "-0.3px" : "-0.2px", color: C.onDark }}>
           {PERSONA_QUOTE[0]}
@@ -51,8 +50,7 @@ function Quote({ desktop }: { desktop: boolean }) {
           {PERSONA_QUOTE[2]}
         </blockquote>
         <figcaption>
-          <div aria-hidden style={{ width: d ? 54 : 32, height: d ? 3 : 2, background: "rgba(255,255,255,0.8)", marginTop: d ? 30 : 18 }} />
-          <p style={{ margin: d ? "22px 0 0" : "14px 0 0", fontSize: d ? 26 : 16, lineHeight: 1.3, fontWeight: 700, color: C.onDark }}>{PERSONA_NAME}</p>
+          <p style={{ margin: d ? "36px 0 0" : "20px 0 0", fontSize: d ? 26 : 16, lineHeight: 1.3, fontWeight: 700, color: C.onDark }}>{PERSONA_NAME}</p>
           <p style={{ margin: d ? "8px 0 0" : "4px 0 0", fontSize: d ? 19 : 13, lineHeight: 1.4, color: MUTED_WHITE }}>{PERSONA_ROLE}</p>
         </figcaption>
       </div>
@@ -75,8 +73,7 @@ export function PulseInterviewsDesktop() {
           <Headline size={110} line={102} />
         </div>
         <p style={{ margin: "30px 0 0", maxWidth: 760, fontSize: 31, lineHeight: "44px", fontWeight: 400, letterSpacing: "0.1px", color: MUTED_WHITE }}>{INTERVIEWS_TEXT}</p>
-        <div aria-hidden style={{ width: 92, height: 4, borderRadius: 4, background: C.accentOnDark, marginTop: 42 }} />
-        <div style={{ marginTop: 48 }}>
+        <div style={{ marginTop: 76 }}>
           <Quote desktop />
         </div>
       </div>
@@ -98,11 +95,10 @@ export function PulseInterviewsMobile() {
           <Headline size={42} line={44} />
         </div>
         <p style={{ margin: "16px 0 0", fontSize: 16, lineHeight: "24px", color: MUTED_WHITE }}>{INTERVIEWS_TEXT}</p>
-        <div aria-hidden style={{ width: 40, height: 3, borderRadius: 3, background: C.accentOnDark, marginTop: 24 }} />
       </div>
 
       {/* portrait as its own block (no text over it), fading into the section */}
-      <div style={{ position: "relative", height: 300, marginTop: 28 }}>
+      <div style={{ position: "relative", height: 300, marginTop: 40 }}>
         <img src={portrait} alt="Daniel Cohen, Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "76% 30%", pointerEvents: "none", WebkitMaskImage: PORTRAIT_FADE, maskImage: PORTRAIT_FADE }} />
       </div>
 
