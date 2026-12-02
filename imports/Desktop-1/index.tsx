@@ -18,6 +18,7 @@ import { PulseKpiDrawer } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawer } from "@/app/PulseRevenueDrawer";
 import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
 import { PulseKeyInsightsDesktop } from "@/app/PulseKeyInsights";
+import { PulseInterviewsDesktop } from "@/app/PulseInterviews";
 
 function Hero() {
   return (
@@ -11142,7 +11143,7 @@ export default function Desktop() {
       <PulseMyRoleDesktop />
       <Container1 />
       <PulseCompetitorsDesktop />
-      <Frame />
+      <PulseInterviewsDesktop />
       <PulseKeyInsightsDesktop />
       <Container8 />
       <PulseDashboardDesktop />

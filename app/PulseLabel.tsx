@@ -16,7 +16,7 @@ export function PulseLabel({ number, text, desktop, dark = false }: { number: st
   );
 }
 
-/** Section numbers — consecutive, identical on desktop and mobile (05 is the Persona). */
+/** Section numbers — consecutive, identical on desktop and mobile (05 is User Interviews). */
 export const PULSE_SECTION = {
   about: "01",
   myRole: "02",

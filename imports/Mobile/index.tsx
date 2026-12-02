@@ -19,6 +19,7 @@ import { imgSvg, imgImage3Vectorized, imgSvg1, imgIcon, imgIcon1, imgIcon2, imgI
 import { PulseMyRoleMobile } from "@/app/PulseMyRole";
 import { PulseCompetitorsMobile } from "@/app/PulseCompetitors";
 import { PulseKeyInsightsMobile } from "@/app/PulseKeyInsights";
+import { PulseInterviewsMobile } from "@/app/PulseInterviews";
 
 function Frame6() {
   return (
@@ -6093,7 +6094,7 @@ export default function Mobile() {
       <PulseMyRoleMobile />
       <Frame14 />
       <PulseCompetitorsMobile />
-      <Section4 />
+      <PulseInterviewsMobile />
       <PulseKeyInsightsMobile />
       <Section5 />
       <PulseDashboardMobile />
