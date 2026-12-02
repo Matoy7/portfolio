@@ -139,7 +139,7 @@ function FlowPill({ label, desktop }: { label: string; desktop: boolean }) {
 
 export function AlmaMyRoleDesktop() {
   const label: React.CSSProperties = { margin: 0, fontFamily: SURA, fontWeight: 700, fontSize: 41, lineHeight: "50px", color: CARD_LABEL };
-  const value: React.CSSProperties = { fontFamily: ALMA_PILL.font, fontWeight: ALMA_PILL.weight, fontSize: ALMA_PILL.sizeDesktop, lineHeight: "39px", color: CARD_TEXT, marginTop: 22 };
+  const value: React.CSSProperties = { fontFamily: ALMA_PILL.font, fontWeight: 400, fontSize: ALMA_PILL.sizeDesktop, lineHeight: "39px", color: CARD_TEXT, marginTop: 22 };
   return (
     <section data-name="My Role" className="relative shrink-0 w-full" style={{ background: DARK_BG, marginBottom: -1 }}>
       <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 134px" }}>
@@ -173,7 +173,7 @@ export function AlmaMyRoleDesktop() {
 
 export function AlmaMyRoleMobile() {
   const label: React.CSSProperties = { margin: 0, fontFamily: SURA, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: CARD_LABEL };
-  const value: React.CSSProperties = { fontFamily: ALMA_PILL.font, fontWeight: ALMA_PILL.weight, fontSize: ALMA_PILL.sizeMobile, lineHeight: "21px", color: CARD_TEXT, marginTop: 8 };
+  const value: React.CSSProperties = { fontFamily: ALMA_PILL.font, fontWeight: 400, fontSize: ALMA_PILL.sizeMobile, lineHeight: "21px", color: CARD_TEXT, marginTop: 8 };
   return (
     <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ background: DARK_BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
       <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>

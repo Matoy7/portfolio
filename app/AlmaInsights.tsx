@@ -54,8 +54,12 @@ function Card({ item, desktop }: { item: (typeof INSIGHTS)[number]; desktop: boo
         minWidth: 0,
       }}
     >
-      {/* icon tile to the left of the two-line title, centred on it */}
-      <div style={{ display: "flex", alignItems: "center", gap: desktop ? 18 : 14 }}>
+      {/* two-line title on the left, its icon tile on the right, centred on it */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: desktop ? 18 : 14 }}>
+        <Lines
+          lines={item.title}
+          style={{ fontFamily: SURA, fontWeight: 700, fontSize: desktop ? 50 : 24, lineHeight: desktop ? "56px" : "28px", color: INK }}
+        />
         <span
           aria-hidden="true"
           style={{
@@ -71,14 +75,10 @@ function Card({ item, desktop }: { item: (typeof INSIGHTS)[number]; desktop: boo
         >
           <img src={item.icon} alt="" style={{ height: desktop ? 44 : 29, width: "auto", display: "block" }} />
         </span>
-        <Lines
-          lines={item.title}
-          style={{ fontFamily: SURA, fontWeight: 700, fontSize: desktop ? 50 : 24, lineHeight: desktop ? "56px" : "28px", color: INK }}
-        />
       </div>
       <Lines
         lines={item.body}
-        style={{ marginTop: desktop ? 28 : 14, ...(desktop ? ALMA_BODY.desktop : ALMA_BODY.mobile) }}
+        style={{ marginTop: desktop ? 28 : 14, ...(desktop ? ALMA_BODY.desktop : ALMA_BODY.mobile), fontWeight: 400 }}
       />
     </div>
   );
