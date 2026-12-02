@@ -8,10 +8,11 @@
  *
  * Content is exactly the reference. Edit the constants below.
  *
- * Desktop: compact cards in one row of four; each shows logo, name and
- * category, and on hover the name moves up beside the logo and the
- * description replaces the category. Mobile: a swipeable carousel, one card at
- * a time with everything visible. Fixed card
+ * Desktop: compact cards in one row of four; each shows logo, name, category
+ * and a small "VIEW DETAILS" cue. On hover the name moves up beside the logo,
+ * the description replaces the category and the card tints slightly.
+ * Mobile: a swipeable carousel; tap a card to reveal its description, tap
+ * again to hide it. Fixed card
  * sizes, so nothing moves.
  */
 
@@ -87,16 +88,42 @@ function Pill({ children, d }: { children: string; d: boolean }) {
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
 export const COMPETITORS_DESKTOP_HEIGHT = 800; // fixed so the desktop thank-you block offset stays exact
 
+const CARD_BG_ACTIVE = "#ebe4fb"; // a touch deeper than lav100 while a card is open
 const cardShell = (active: boolean, radius: number, ring: number): CSSProperties => ({
   position: "relative",
   borderRadius: radius,
-  background: CARD_BG,
+  background: active ? CARD_BG_ACTIVE : CARD_BG,
   overflow: "hidden",
   boxShadow: active ? `inset 0 0 0 ${ring}px rgba(98,32,199,0.35)` : `inset 0 0 0 ${ring}px rgba(98,32,199,0)`,
-  transition: `box-shadow 360ms ${EASE}`,
+  transition: `box-shadow 360ms ${EASE}, background-color 360ms ${EASE}`,
   cursor: "pointer",
   WebkitTapHighlightColor: "transparent",
 });
+/** "VIEW DETAILS" — tells the card holds more; bottom-right, small, accent purple, no icon */
+function ViewDetails({ active, size, style }: { active: boolean; size: number; style: CSSProperties }) {
+  return (
+    <span
+      aria-hidden
+      style={{
+        position: "absolute",
+        margin: 0,
+        fontSize: size,
+        lineHeight: 1.4,
+        fontWeight: 600,
+        letterSpacing: `${size * 0.09}px`,
+        color: PURPLE,
+        whiteSpace: "nowrap",
+        opacity: active ? 0 : 0.85,
+        transition: `opacity 240ms ${EASE}`,
+        pointerEvents: "none",
+        ...style,
+      }}
+    >
+      VIEW DETAILS
+    </span>
+  );
+}
+
 /** name + category: visible at rest, steps aside on hover */
 const hideOnOpen = (active: boolean): CSSProperties => ({
   opacity: active ? 0 : 1,
@@ -149,6 +176,8 @@ function DesktopCard({ c, active, onEnter, onLeave }: { c: (typeof COMPETITORS)[
         <Pill d>{c.category}</Pill>
       </div>
       <p style={{ position: "absolute", left: D.pad, right: D.pad, bottom: D.pad - 4, margin: 0, fontSize: 21, lineHeight: 1.4, color: NAVY, ...showOnOpen(active) }}>{c.text}</p>
+      {/* bottom-right corner, below the category line so even the longest pill never meets it */}
+      <ViewDetails active={active} size={15} style={{ right: 28, bottom: 13 }} />
     </div>
   );
 }
@@ -176,8 +205,23 @@ export function PulseCompetitorsDesktop() {
 const M = { w: 300, h: 170, pad: 18, logo: 40 };
 
 function MobileCard({ c }: { c: (typeof COMPETITORS)[number] }) {
+  // tap to reveal the description, tap again to hide it (same card size either way)
+  const [open, setOpen] = useState(false);
   return (
-    <div style={{ position: "relative", width: M.w, height: M.h, boxSizing: "border-box", padding: M.pad, borderRadius: PULSE.radius.cardMobile, background: CARD_BG }}>
+    <div
+      role="button"
+      tabIndex={0}
+      aria-expanded={open}
+      aria-label={`${c.name}: ${open ? "hide" : "view"} details`}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setOpen((o) => !o);
+        }
+      }}
+      style={{ ...cardShell(open, PULSE.radius.cardMobile, 1.5), width: M.w, height: M.h, boxSizing: "border-box", padding: M.pad, outline: "none" }}
+    >
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <Logo c={c} size={M.logo} />
         <div style={{ minWidth: 0 }}>
@@ -185,7 +229,8 @@ function MobileCard({ c }: { c: (typeof COMPETITORS)[number] }) {
           <div style={{ marginTop: 6 }}><Pill d={false}>{c.category}</Pill></div>
         </div>
       </div>
-      <p style={{ margin: "14px 0 0", fontSize: 13, lineHeight: "19px", color: NAVY }}>{c.text}</p>
+      <p style={{ margin: "14px 0 0", fontSize: 13, lineHeight: "19px", color: NAVY, ...showOnOpen(open) }}>{c.text}</p>
+      <ViewDetails active={open} size={10.5} style={{ right: M.pad, bottom: M.pad - 2 }} />
     </div>
   );
 }
