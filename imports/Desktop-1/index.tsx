@@ -2,7 +2,6 @@ import { PulseLabel, PULSE_SECTION } from "@/app/PulseLabel";
 import { EnlargeableImage } from "@/app/Enlargeable";
 import { PopularScreensDevice } from "@/app/PulsePopularScreens";
 import svgPaths from "./svg-c32dezqy18";
-import imgHero from "./cda0dcc5318739a22109aab6981c133a358108c2.png";
 import imgImage11 from "./46283dad642eb849156ac0852dab9650b70789b3.png";
 import imgFrame37 from "./1aa2f24fef6f548ea9a27bf4d3e2503f891be76e.png";
 import imgImage29 from "./1392e3b6bbf2b86154095ed29de9a429a1671ac0.png";
@@ -19,14 +18,13 @@ import { PulseRevenueDrawer } from "@/app/PulseRevenueDrawer";
 import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
 import { PulseKeyInsightsDesktop } from "@/app/PulseKeyInsights";
 import { PulseInterviewsDesktop } from "@/app/PulseInterviews";
+import { PulseHeroShowcase } from "@/app/PulseHero";
 
 function Hero() {
   return (
     <div className="content-stretch flex flex-col h-[1099px] items-start pb-[97px] pl-[452px] pr-[1173px] pt-[118px] relative shrink-0 w-[1920px]" data-name="hero">
-      {/* tap / click to enlarge (original 3840 × 2198 file) */}
-      <EnlargeableImage src={imgHero} aspect={3840 / 2198} label="Pulse dashboard on a tablet" style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-        <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgHero} />
-      </EnlargeableImage>
+      {/* fixed Hero photo; only the tablet screen rotates (click / tap to enlarge) */}
+      <PulseHeroShowcase />
       <p className="[word-break:break-word] absolute font-['Inter',sans-serif] font-semibold leading-[25.803px] left-[1212px] not-italic text-[#2f2661] text-[22px] top-[1032px] tracking-[-0.172px] whitespace-nowrap" dir="auto">
         UX/UI Case Study • Dashboard App • Yotam Eliraz
       </p>

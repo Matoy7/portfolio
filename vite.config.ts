@@ -17,6 +17,8 @@ export default defineConfig({
       jpeg: { quality: 80 },
       jpg: { quality: 80 },
       webp: { lossless: false, quality: 80 },
+      // Pulse Hero screen layer: the supplied dashboard screenshots + screen mask ship as-is (lossless)
+      exclude: /screen-(retentions|revenue|features|mask)/,
     }),
   ],
   resolve: {

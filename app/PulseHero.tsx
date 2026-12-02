@@ -1,0 +1,172 @@
+import { useEffect, useRef, useState } from "react";
+import imgHero from "@/imports/Desktop-1/cda0dcc5318739a22109aab6981c133a358108c2.png";
+import retentions from "@/imports/PulseHero/screen-retentions.webp";
+import revenue from "@/imports/PulseHero/screen-revenue.webp";
+import features from "@/imports/PulseHero/screen-features.webp";
+import screenMask from "@/imports/PulseHero/screen-mask.png";
+import { Enlargeable } from "./Enlargeable";
+import { PULSE } from "./pulseTokens";
+
+/**
+ * Pulse case study — desktop Hero "product showcase".
+ *
+ * The original Hero photo (hands, tablet, PULSE logo, light) is the fixed base
+ * and never moves. Only what's on the tablet screen changes: the supplied
+ * dashboard screenshots crossfade in a layer that sits exactly on the screen.
+ *
+ *  - Base: the original 3840×2198 Hero, drawn at half size (1920×1099 artboard px).
+ *    Its screen already shows the Dashboard, so the sequence starts on the
+ *    untouched original and returns to it.
+ *  - SCREEN_MATRIX: the tablet's real perspective, measured by matching the
+ *    Dashboard screenshot to the screen in the photo (sub-pixel fit, RMS 0.37px
+ *    at 3840 px). Each screenshot is drawn at its natural size through it, so
+ *    proportions are kept and nothing is stretched.
+ *  - screen-mask.png: the visible screen area of the photo (inside the bezel,
+ *    minus the left thumb), so the screen layer never paints over the frame or hands.
+ *
+ * Desktop only (mobile renders its own static Hero).
+ */
+
+const W = 1920;
+const H = 1099;
+
+/** homography: screenshot px → Hero artboard px (CSS matrix3d, column-major) */
+const SCREEN_MATRIX =
+  "matrix3d(0.5059935444,-0.08178985413,0,-8.910184282e-09,0.1336136117,0.47617955,0,3.491181459e-09,0,0,1,0,461.468978,303.9245331,0,1)";
+
+/** Dashboard is the Hero itself (index 0); then Retention, Revenue, Features. */
+const SCREENS = [
+  { src: retentions, w: 1949, h: 1567, label: "Retentions" },
+  { src: revenue, w: 1948, h: 1567, label: "Revenue" },
+  { src: features, w: 1948, h: 1567, label: "Features" },
+];
+const COUNT = SCREENS.length + 1;
+
+const HOLD_MS = 4500; // time each screen stays up
+const FADE_MS = 900; // crossfade
+const FADE = `opacity ${FADE_MS}ms ${PULSE.ease}`;
+
+/** One drawing of the composition at any width (the page and the lightbox share it). */
+function Showcase({ index, prev, width, baseSrc }: { index: number; prev: number | null; width: number; baseSrc: string }) {
+  return (
+    <div style={{ position: "relative", width, height: (width * H) / W, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: width === W ? undefined : `scale(${width / W})`, transformOrigin: "0 0" }}>
+        <img src={baseSrc} alt="Pulse dashboard on a tablet" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
+        {/* screen layer, clipped to the visible screen */}
+        <div
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            WebkitMaskImage: `url(${screenMask})`,
+            maskImage: `url(${screenMask})`,
+            WebkitMaskSize: "100% 100%",
+            maskSize: "100% 100%",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+          }}
+        >
+          {SCREENS.map((s, k) => {
+            const n = k + 1;
+            const active = n === index;
+            // the incoming screen fades in on top of the outgoing one (no dip to the base);
+            // going back to the Dashboard, the outgoing screen fades out to reveal the original
+            const under = n === prev && index !== 0;
+            const fadingOut = n === prev && index === 0;
+            return (
+              <img
+                key={s.label}
+                src={s.src}
+                alt=""
+                draggable={false}
+                decoding="async"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: s.w,
+                  height: s.h,
+                  maxWidth: "none",
+                  transformOrigin: "0 0",
+                  transform: SCREEN_MATRIX,
+                  zIndex: active ? 2 : 1,
+                  opacity: active || under ? 1 : 0,
+                  transition: active || fadingOut ? FADE : "none",
+                }}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PulseHeroShowcase() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [reduced, setReduced] = useState(false);
+
+  // preload + decode every screen before the first change, so no fade ever waits on the network
+  useEffect(() => {
+    let live = true;
+    Promise.all(
+      SCREENS.map((s) => {
+        const im = new Image();
+        im.src = s.src;
+        return im.decode().catch(() => undefined);
+      })
+    ).then(() => live && setReady(true));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  // pause while scrolled away, while the tab is hidden, and for reduced-motion users
+  useEffect(() => {
+    const el = ref.current;
+    const io = el ? new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.15 }) : null;
+    if (el && io) io.observe(el);
+    const onVis = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMq = () => setReduced(mq.matches);
+    onMq();
+    mq.addEventListener("change", onMq);
+    return () => {
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      mq.removeEventListener("change", onMq);
+    };
+  }, []);
+
+  const running = ready && inView && pageVisible && !reduced;
+  useEffect(() => {
+    if (!running) return;
+    const t = setTimeout(() => {
+      setPrev(index);
+      setIndex((index + 1) % COUNT);
+    }, HOLD_MS);
+    return () => clearTimeout(t);
+  }, [running, index]);
+
+  // once the crossfade is done the outgoing screen can drop out
+  useEffect(() => {
+    if (prev === null) return;
+    const t = setTimeout(() => setPrev(null), FADE_MS + 60);
+    return () => clearTimeout(t);
+  }, [prev, index]);
+
+  return (
+    <div ref={ref} style={{ position: "absolute", inset: 0 }}>
+      <Enlargeable label="Pulse dashboard on a tablet" aspect={W / H} style={{ position: "absolute", inset: 0, overflow: "hidden" }} render={(w) => <Showcase index={index} prev={prev} width={w} baseSrc={imgHero} />}>
+        <Showcase index={index} prev={prev} width={W} baseSrc={imgHero} />
+      </Enlargeable>
+    </div>
+  );
+}
