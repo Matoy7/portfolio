@@ -17,7 +17,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import arrow from "@/imports/AlmaMyRole/flow-arrow.svg";
-import { AlmaPill } from "./AlmaPill";
+import { AlmaPill, ALMA_PILL } from "./AlmaPill";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
 const T = CASE_STUDY_THEME.alma;
@@ -56,7 +56,7 @@ const FLOW_RING = "#fffaf7"; // soft light outline around each pill, as in the r
  * frame heights grow by exactly this. The section paints 1px more and overlaps
  * the next one by 1px (no hairline at fractional scales); net flow = this value.
  */
-export const ALMA_MY_ROLE_MOBILE_HEIGHT = 656;
+export const ALMA_MY_ROLE_MOBILE_HEIGHT = 652;
 
 
 function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
@@ -138,8 +138,8 @@ function FlowPill({ label, desktop }: { label: string; desktop: boolean }) {
 }
 
 export function AlmaMyRoleDesktop() {
-  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 41, lineHeight: "50px", color: CARD_LABEL };
-  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 37, lineHeight: "53px", color: CARD_TEXT, marginTop: 22 };
+  const label: React.CSSProperties = { margin: 0, fontFamily: SURA, fontWeight: 700, fontSize: 41, lineHeight: "50px", color: CARD_LABEL };
+  const value: React.CSSProperties = { fontFamily: ALMA_PILL.font, fontWeight: ALMA_PILL.weight, fontSize: ALMA_PILL.sizeDesktop, lineHeight: "39px", color: CARD_TEXT, marginTop: 22 };
   return (
     <section data-name="My Role" className="relative shrink-0 w-full" style={{ background: DARK_BG, marginBottom: -1 }}>
       <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 134px" }}>
@@ -172,8 +172,8 @@ export function AlmaMyRoleDesktop() {
 }
 
 export function AlmaMyRoleMobile() {
-  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: CARD_LABEL };
-  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 16, lineHeight: "22px", color: CARD_TEXT, marginTop: 8 };
+  const label: React.CSSProperties = { margin: 0, fontFamily: SURA, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: CARD_LABEL };
+  const value: React.CSSProperties = { fontFamily: ALMA_PILL.font, fontWeight: ALMA_PILL.weight, fontSize: ALMA_PILL.sizeMobile, lineHeight: "21px", color: CARD_TEXT, marginTop: 8 };
   return (
     <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ background: DARK_BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
       <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>
