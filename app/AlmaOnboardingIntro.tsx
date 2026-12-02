@@ -18,6 +18,7 @@ import bg from "@/imports/AlmaOnboarding/onboarding-bg.png";
 import onboardingStep1 from "@/imports/AlmaOnboarding/step-1.mp4";
 import onboardingStep1Webm from "@/imports/AlmaOnboarding/step-1.webm";
 import PhoneFrameVideo from "./PhoneFrameVideo";
+import { ALMA_PHONE, ALMA_PHONE_PAD_RIGHT } from "./almaPhone";
 import { ALMA_BODY } from "./AlmaPill";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
@@ -28,7 +29,7 @@ const BG_W = 1602;
 const BG_H = 982;
 export const ALMA_ONBOARDING_DESKTOP_HEIGHT = Math.round((1920 * BG_H) / BG_W); // 1177
 /** Fixed mobile height (the mobile artboard sums its sections' heights). */
-export const ALMA_ONBOARDING_MOBILE_HEIGHT = 712;
+export const ALMA_ONBOARDING_MOBILE_HEIGHT = 690;
 /** Height of the section this replaces on the mobile artboard. */
 export const ALMA_ONBOARDING_OLD_MOBILE_HEIGHT = 607.031;
 
@@ -56,7 +57,7 @@ export function AlmaOnboardingIntroDesktop() {
       data-name="Onboarding description"
     >
       <Background position="center" />
-      <div className="relative size-full flex items-center" style={{ paddingLeft: 210, paddingRight: 194 }}>
+      <div className="relative size-full flex items-center" style={{ paddingLeft: 210, paddingRight: ALMA_PHONE_PAD_RIGHT }}>
         <div className="flex flex-col items-start" style={{ width: 860, gap: 48, color: INK }}>
           <h2
             className="m-0"
@@ -77,8 +78,8 @@ export function AlmaOnboardingIntroDesktop() {
             the first scan.
           </p>
         </div>
-        <div className="relative ml-auto shrink-0" style={{ width: 466, height: 1051, filter: SHADOW }}>
-          <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
+        <div className="relative ml-auto shrink-0" style={{ ...ALMA_PHONE.desktop, filter: SHADOW }}>
+          <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} fill={1} />
         </div>
       </div>
     </section>
@@ -108,8 +109,8 @@ export function AlmaOnboardingIntroMobile() {
           The onboarding experience was designed to reassure new users, explain the app's value and build trust before the
           first scan.
         </p>
-        <div className="relative self-center" style={{ marginTop: 28, width: 200, height: 415, filter: SHADOW }}>
-          <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
+        <div className="relative self-center" style={{ marginTop: 28, ...ALMA_PHONE.mobile, filter: SHADOW }}>
+          <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} fill={1} />
         </div>
       </div>
     </section>

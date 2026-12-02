@@ -13,6 +13,7 @@ import type { CSSProperties, ReactNode } from "react";
 import mp4 from "@/imports/AlmaSearchFix/search-fix.mp4";
 import webm from "@/imports/AlmaSearchFix/search-fix.webm";
 import PhoneFrameVideo from "./PhoneFrameVideo";
+import { ALMA_PHONE, ALMA_PHONE_PAD_RIGHT } from "./almaPhone";
 import { ALMA_BODY } from "./AlmaPill";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
@@ -20,7 +21,7 @@ const INK = CASE_STUDY_THEME.alma.ink; // #4f2115
 const CORAL = "#cb654a";
 
 export const ALMA_SEARCH_FIX_DESKTOP_HEIGHT = 1100;
-export const ALMA_SEARCH_FIX_MOBILE_HEIGHT = 700;
+export const ALMA_SEARCH_FIX_MOBILE_HEIGHT = 678;
 /** Height of the section this replaces on the mobile artboard. */
 export const ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT = 863;
 
@@ -57,7 +58,7 @@ export function AlmaSearchFixDesktop() {
       style={{ height: ALMA_SEARCH_FIX_DESKTOP_HEIGHT + 1 }}
       data-name="Search and fix"
     >
-      <div className="relative size-full flex items-center" style={{ paddingLeft: 210, paddingRight: 270 }}>
+      <div className="relative size-full flex items-center" style={{ paddingLeft: 210, paddingRight: ALMA_PHONE_PAD_RIGHT }}>
         <div className="flex flex-col items-start" style={{ width: 860, gap: 48, color: INK }}>
           <h2 className="m-0" style={{ fontFamily: "'Sura', serif", fontWeight: 700, fontSize: 92, lineHeight: "95px" }}>
             <span style={{ color: CORAL }}>Search &amp; fix</span>
@@ -66,8 +67,8 @@ export function AlmaSearchFixDesktop() {
           </h2>
           <Bullets desktop />
         </div>
-        <div className="relative ml-auto shrink-0" style={{ width: 453, height: 1022, filter: SHADOW }}>
-          <PhoneFrameVideo mp4={mp4} webm={webm} />
+        <div className="relative ml-auto shrink-0" style={{ ...ALMA_PHONE.desktop, filter: SHADOW }}>
+          <PhoneFrameVideo mp4={mp4} webm={webm} fill={1} />
         </div>
       </div>
     </section>
@@ -88,8 +89,8 @@ export function AlmaSearchFixMobile() {
         <div style={{ marginTop: 16, width: 330 }}>
           <Bullets desktop={false} />
         </div>
-        <div className="relative self-center" style={{ marginTop: 28, width: 200, height: 415, filter: SHADOW }}>
-          <PhoneFrameVideo mp4={mp4} webm={webm} />
+        <div className="relative self-center" style={{ marginTop: 28, ...ALMA_PHONE.mobile, filter: SHADOW }}>
+          <PhoneFrameVideo mp4={mp4} webm={webm} fill={1} />
         </div>
       </div>
     </section>

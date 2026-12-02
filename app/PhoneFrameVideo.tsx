@@ -10,14 +10,14 @@ import phoneFrame from "@/imports/AlmaOnboarding/phone-frame.svg";
  * recordings carry a 3px sliver of their source bezel at the edges, so the
  * video sits 3px outside the opening on every side and is clipped by it.
  */
-const FRAME = { w: 370, h: 768 };
+export const FRAME = { w: 370, h: 768 };
 const SCREEN = { x: 15, y: 12, w: 340, h: 744, r: 42 };
 const VIDEO = { w: 346, h: 750, inset: 3 };
 const FILL = 0.92;
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-export default function PhoneFrameVideo({ mp4, webm }: { mp4: string; webm?: string }) {
+export default function PhoneFrameVideo({ mp4, webm, fill = FILL }: { mp4: string; webm?: string; fill?: number }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function PhoneFrameVideo({ mp4, webm }: { mp4: string; webm?: str
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
       <div
         className="relative"
-        style={{ height: `${FILL * 100}%`, aspectRatio: `${FRAME.w} / ${FRAME.h}` }}
+        style={{ height: `${fill * 100}%`, aspectRatio: `${FRAME.w} / ${FRAME.h}` }}
       >
         <img alt="" src={phoneFrame} className="absolute inset-0 size-full max-w-none" draggable={false} />
         <div
