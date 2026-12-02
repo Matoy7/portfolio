@@ -17,7 +17,6 @@ import imgDesignStyle from "./282b9b6ca01163023295b5ab9a24b00a8e4687d9.png";
 import imgPlates1 from "./9f444fdd201a3aefa54d72abf14f787377b6235f.png";
 import imgFooter from "./17f2e29f311bc68517c05f380284ccbd77f5fdb4.png";
 import imgOnboardingDescription from "./c850bcd321cc252de87847ee0c566117e72ea73c.png";
-import imgOnboardingImage from "./0b83c6dbe648865d61ada065b6ba644fc158af5c.png";
 import imgOnboardingImage1 from "./f6317b1669fed75bf0fb630b9d303763a3959027.png";
 import imgMokker from "./53bfb6988d8b6a2b4c525045deec2202b0c73d37.png";
 import imgOnboardingImage2 from "./091eaa0561392e02ef0eeb9965b8927d4b76541f.png";
@@ -49,7 +48,7 @@ import imgMainImage1 from "./39d4789caec75f82502a16d35dd19efb793b6608.png";
 import imgEscalators from "./e9adecc2cec9c9504cc7329feec797726cfd50ee.png";
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
-import MockupScreenVideo from "@/app/MockupScreenVideo";
+import PhoneFrameVideo from "@/app/PhoneFrameVideo";
 import onboardingStep1 from "@/imports/AlmaOnboarding/step-1.mp4";
 import onboardingStep1Webm from "@/imports/AlmaOnboarding/step-1.webm";
 
@@ -894,13 +893,8 @@ function WireframesStep2() {
 function OnboardingImage() {
   return (
     <div className="col-1 h-[735.268px] relative row-1 shrink-0 w-[341.13px]" data-name="Onboarding image">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[174.41%] left-[-116.29%] max-w-none top-[-36.65%] w-[334.5%]" src={imgOnboardingImage} />
-        {/* Onboarding screen recording, playing inside this mockup's phone screen */}
-        <div className="absolute h-[174.41%] left-[-116.29%] top-[-36.65%] w-[334.5%]">
-          <MockupScreenVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
-        </div>
-      </div>
+      {/* Onboarding screen recording in a vector phone frame */}
+      <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
     </div>
   );
 }

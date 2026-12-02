@@ -8,7 +8,6 @@ import imgPlates1 from "./0d13f43e492cc0cc6c8e47dcc7a30060c99e918e.png";
 import imgPlates2 from "./afa304fee45371a676be5fbf3fbff9d214fe1eb9.png";
 import imgPlates3 from "./3d2637fc0e0b61d5c8b809363980a65186f1b609.png";
 import imgPlates4 from "./e944518ce31cd49a41eb48ce8c6f6ca20112aca5.png";
-import imgOnboardingImage from "./0b83c6dbe648865d61ada065b6ba644fc158af5c.png";
 import imgOnboardingImage1 from "./f6317b1669fed75bf0fb630b9d303763a3959027.png";
 import imgMokker from "./53bfb6988d8b6a2b4c525045deec2202b0c73d37.png";
 import imgOnboardingImage2 from "./091eaa0561392e02ef0eeb9965b8927d4b76541f.png";
@@ -32,7 +31,7 @@ import imgSection1 from "./a2a7785f8cf21d07045aa9e2e9ea5b28d580da61.png";
 import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe75bdbcca6.png";
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
-import MockupScreenVideo from "@/app/MockupScreenVideo";
+import PhoneFrameVideo from "@/app/PhoneFrameVideo";
 import { AlmaPill } from "@/app/AlmaPill";
 import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT, AlmaFlowMobile, ALMA_FLOW_MOBILE_HEIGHT, ALMA_DARK } from "@/app/AlmaMyRole";
 import { AlmaInterviewsMobile, ALMA_INTERVIEWS_MOBILE_HEIGHT, ALMA_OLD_PERSONAS_MOBILE_HEIGHT } from "@/app/AlmaInterviews";
@@ -822,13 +821,8 @@ function WireframesStep() {
 function OnboardingImage() {
   return (
     <div className="col-1 h-[337.168px] justify-self-start relative row-1 self-start shrink-0 w-[156.43px]" data-name="Onboarding image">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[174.41%] left-[-116.29%] max-w-none top-[-36.65%] w-[334.5%]" src={imgOnboardingImage} />
-        {/* Onboarding screen recording, playing inside this mockup's phone screen */}
-        <div className="absolute h-[174.41%] left-[-116.29%] top-[-36.65%] w-[334.5%]">
-          <MockupScreenVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
-        </div>
-      </div>
+      {/* Onboarding screen recording in a vector phone frame */}
+      <PhoneFrameVideo mp4={onboardingStep1} webm={onboardingStep1Webm} />
     </div>
   );
 }
