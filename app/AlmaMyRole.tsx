@@ -27,7 +27,9 @@ const POPPINS = "'Poppins', sans-serif";
 /**
  * My Role is a dark section (colours sampled from Yotam's reference):
  * warm near-black ground, cream headline, cream cards with dark text,
- * Alma's coral pill, soft coral stack tags. Spacing separates the cards
+ * Alma's coral pill, soft coral stack tags. Pill and headline use exactly the
+ * Main problem styles (pill: Poppins 700 30px ink; headline: Sura 700 92/95,
+ * 60px below the pill; mobile: 16px pill, 29.75/34.7 headline, 26.4px gap). Spacing separates the cards
  * (no divider lines).
  */
 const DARK_BG = "#36110c";
@@ -39,12 +41,9 @@ const CARD_LABEL = "#260605";
 const CARD_TEXT = "#360c06";
 const TAG_BG = "#fbd4c9";
 const TAG_TEXT = "#280a07";
-const PILL_TEXT = "#350802";
 
 /** Headline, set as two lines on desktop and mobile. */
 const HEADLINE = ["Leading the", "end-to-end design"];
-/** Reference size: "Leading the" spans 504px on the 1920 artboard. */
-const HEADLINE_SIZE_DESKTOP = 94.5;
 const ROLE = ["Product Designer", "(UX/UI)"];
 const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
 const STACK = [["Claude", "ChatGPT", "Gemini"], ["Figma", "Figma Make"]];
@@ -74,7 +73,7 @@ function Pill({ desktop }: { desktop: boolean }) {
         alignSelf: "flex-start",
       }}
     >
-      <span style={{ fontFamily: POPPINS, fontWeight: 500, fontSize: desktop ? 31 : 16, lineHeight: 1, color: PILL_TEXT, whiteSpace: "nowrap" }}>My Role</span>
+      <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: desktop ? 30 : 16, lineHeight: 1, color: INK, whiteSpace: "nowrap" }}>My Role</span>
     </div>
   );
 }
@@ -164,7 +163,7 @@ export function AlmaMyRoleDesktop() {
     <section data-name="My Role" className="relative shrink-0 w-full" style={{ background: DARK_BG, marginBottom: -1 }}>
       <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 134px" }}>
         <Pill desktop />
-        <h2 style={{ margin: "78px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: HEADLINE_SIZE_DESKTOP, lineHeight: "92px", color: DARK_HEAD }}>
+        <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
           ))}
