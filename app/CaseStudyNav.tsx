@@ -89,7 +89,7 @@ export function MoreCaseStudies({ current, onNavigate, compact }: { current: Cas
   const others = CASE_STUDIES.filter((c) => c.id !== current);
   const thumbW = compact ? 200 : 260;
   return (
-    <nav aria-label="More case studies" style={{ background: "#fff", fontFamily: FONT, padding: compact ? "44px 0 56px" : "72px 0 88px", borderTop: `1px solid ${t.line}` }}>
+    <nav aria-label="More case studies" style={{ background: "#fff", fontFamily: FONT, padding: compact ? "45px 0 56px" : "73px 0 88px" }}>
       <style>{`.more-cs::-webkit-scrollbar{display:none}`}</style>
       <div style={{ maxWidth: 1120, margin: "0 auto", padding: compact ? "0 24px" : "0 40px" }}>
         <p style={{ margin: 0, textAlign: compact ? "left" : "center", fontSize: compact ? 13 : 14, letterSpacing: "1.4px", textTransform: "uppercase", color: t.muted, fontWeight: 500 }}>More case studies</p>

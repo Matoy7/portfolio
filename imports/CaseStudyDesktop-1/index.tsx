@@ -83,9 +83,12 @@ function Hero() {
     <div className="relative h-[1099px] mb-[-1px] shrink-0 w-full overflow-hidden" data-name="hero">
       {/* Full-bleed hi-res background */}
       <div className="absolute inset-0 pointer-events-none">
+        {/* object-top: the photo's last 55 rows are transparent; its opaque part
+            (3840 × 2198) is exactly this box at 0.5×, so anchoring to the top
+            shows all of it and none of the transparent strip (no white band). */}
         <img
           alt=""
-          className="absolute w-full h-full object-cover object-center"
+          className="absolute w-full h-full object-cover object-top"
           src={imgHero}
         />
       </div>
@@ -3970,7 +3973,6 @@ function DeviceImage() {
 function MainContent() {
   return (
     <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-name="Main content">
-      <div aria-hidden className="absolute border border-[#f44336] border-solid inset-0 pointer-events-none" />
       <Hero />
       <AlmaMyRoleDesktop />
       <MainProblem />

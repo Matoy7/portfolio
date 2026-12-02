@@ -8,11 +8,15 @@
  * gradient ends exactly on Main problem's first colour, so the two join
  * without a seam).
  *
- * The process arrow is a VectorCraft export (imports/AlmaMyRole/process-arrow.svg).
+ * Process flow: four identical dark-brown Sura pills joined by thick coral
+ * arrows (a VectorCraft export, imports/AlmaMyRole/flow-arrow.svg).
+ *
+ * No divider lines (case-study rule): columns and blocks are separated by
+ * spacing only.
  *
  * Content is exactly what Yotam supplied; nothing added.
  */
-import arrow from "@/imports/AlmaMyRole/process-arrow.svg";
+import arrow from "@/imports/AlmaMyRole/flow-arrow.svg";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
 const T = CASE_STUDY_THEME.alma;
@@ -28,14 +32,16 @@ const BG = "linear-gradient(180deg, rgb(253, 233, 226) 0%, rgb(251, 221, 212) 10
 const ROLE = ["Product Designer", "(UX/UI)"];
 const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
 const STACK = [["Claude", "ChatGPT", "Gemini"], ["Figma", "Figma Make"]];
-const PROCESS = [["Research &", "Discovery"], ["UX Flow"], ["UI Design"], ["Handoff &", "Support"]];
+const PROCESS = ["Research", "UX Flow", "UI Design", "Handoff"];
+const FLOW_TEXT = "#fdf0e8"; // warm cream (Alma surface)
+const FLOW_RING = "#fffaf7"; // soft light outline around each pill, as in the reference
 
 /**
  * Mobile artboard height of this section. Fixed, so the mobile artboard's fixed
  * frame heights grow by exactly this. The section paints 1px more and overlaps
  * the next one by 1px (no hairline at fractional scales); net flow = this value.
  */
-export const ALMA_MY_ROLE_MOBILE_HEIGHT = 760;
+export const ALMA_MY_ROLE_MOBILE_HEIGHT = 868;
 
 function Pill({ desktop }: { desktop: boolean }) {
   return (
@@ -101,7 +107,34 @@ function Tags({ desktop }: { desktop: boolean }) {
   );
 }
 
-const vSep = (h: number | string) => ({ width: 2, alignSelf: "stretch" as const, minHeight: h, background: `rgba(${CORAL}, 0.6)`, borderRadius: 1, flexShrink: 0 });
+/** Column gap (was a coral separator; now spacing only, same width so the layout is unchanged). */
+const colGap = (h: number | string) => ({ width: 2, alignSelf: "stretch" as const, minHeight: h, flexShrink: 0 });
+
+function FlowPill({ label, desktop }: { label: string; desktop: boolean }) {
+  return (
+    <span
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+        width: desktop ? 330 : 236,
+        height: desktop ? 118 : 58,
+        borderRadius: 999,
+        background: INK,
+        boxShadow: `0 0 0 ${desktop ? 4 : 2.5}px ${FLOW_RING}`,
+        color: FLOW_TEXT,
+        fontFamily: SURA,
+        fontWeight: 700,
+        fontSize: desktop ? 50 : 24,
+        lineHeight: 1,
+        whiteSpace: "nowrap",
+      }}
+    >
+      {label}
+    </span>
+  );
+}
 
 export function AlmaMyRoleDesktop() {
   const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 38, lineHeight: "46px", color: INK };
@@ -119,12 +152,12 @@ export function AlmaMyRoleDesktop() {
             <p style={label}>Role</p>
             <Lines lines={ROLE} style={value} />
           </div>
-          <div style={{ ...vSep(160), margin: "0 64px" }} />
+          <div style={{ ...colGap(160), margin: "0 64px" }} />
           <div style={{ width: 300, flexShrink: 0 }}>
             <p style={label}>Timeline</p>
             <Lines lines={TIMELINE} style={value} />
           </div>
-          <div style={{ ...vSep(160), margin: "0 72px 0 64px" }} />
+          <div style={{ ...colGap(160), margin: "0 72px 0 64px" }} />
           <div>
             <p style={label}>Stack</p>
             <div style={{ marginTop: 22 }}>
@@ -133,13 +166,11 @@ export function AlmaMyRoleDesktop() {
           </div>
         </div>
 
-        <div style={{ height: 2, background: `rgba(${CORAL}, 0.2)`, marginTop: 88 }} />
-
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 64 }}>
-          {PROCESS.map((stage, i) => (
-            <div key={stage.join(" ")} style={{ display: "contents" }}>
-              {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 52, height: "auto", flexShrink: 0 }} />}
-              <Lines lines={stage} style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: 50, lineHeight: "54px", letterSpacing: "-0.5px", color: INK, whiteSpace: "nowrap" }} />
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 130 }}>
+          {PROCESS.map((label, i) => (
+            <div key={label} style={{ display: "contents" }}>
+              {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 62, height: "auto", flexShrink: 0 }} />}
+              <FlowPill label={label} desktop />
             </div>
           ))}
         </div>
@@ -151,7 +182,6 @@ export function AlmaMyRoleDesktop() {
 export function AlmaMyRoleMobile() {
   const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: INK };
   const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 16, lineHeight: "22px", color: INK, marginTop: 8 };
-  const stage: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 700, fontSize: 22, lineHeight: "28px", color: INK, whiteSpace: "nowrap" };
   return (
     <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
       <div style={{ width: 324.755, margin: "0 auto", padding: "32px 0 0", display: "flex", flexDirection: "column" }}>
@@ -165,7 +195,7 @@ export function AlmaMyRoleMobile() {
             <p style={label}>Role</p>
             <Lines lines={ROLE} style={value} />
           </div>
-          <div style={{ ...vSep(70), margin: "0 20px" }} />
+          <div style={{ ...colGap(70), margin: "0 20px" }} />
           <div style={{ flex: 1 }}>
             <p style={label}>Timeline</p>
             <Lines lines={TIMELINE} style={value} />
@@ -179,15 +209,11 @@ export function AlmaMyRoleMobile() {
           </div>
         </div>
 
-        <div style={{ height: 1.5, background: `rgba(${CORAL}, 0.22)`, marginTop: 28 }} />
-
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10, marginTop: 24 }}>
-          {PROCESS.map((s, i) => (
-            <div key={s.join(" ")} style={{ display: "contents" }}>
-              {i > 0 && (
-                <img src={arrow} alt="" aria-hidden="true" style={{ width: 28, height: "auto", transform: "rotate(90deg)", margin: "8px 0 8px -4px" }} />
-              )}
-              <p style={{ margin: 0, ...stage }}>{s.join(" ")}</p>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 44 }}>
+          {PROCESS.map((label, i) => (
+            <div key={label} style={{ display: "contents" }}>
+              {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto", transform: "rotate(90deg)", margin: "14px 0" }} />}
+              <FlowPill label={label} desktop={false} />
             </div>
           ))}
         </div>

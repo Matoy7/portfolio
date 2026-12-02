@@ -13,7 +13,7 @@
  *
  * Geometry was measured on the photo (3840×2253): the coral disc is an
  * ellipse centred at (2674.7, 1072.4), 122.9 × 125.6 px. The Hero shows the
- * photo with object-fit: cover, centred, in a 1920 × 1099 box.
+ * photo with object-fit: cover, anchored to the top, in a 1920 × 1099 box.
  */
 import imgHero from "@/imports/CaseStudyDesktop-1/4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
 
@@ -23,9 +23,8 @@ const BOX_W = 1920;
 const BOX_H = 1099;
 const SCALE = Math.max(BOX_W / PHOTO_W, BOX_H / PHOTO_H); // object-fit: cover
 const DRAWN_W = PHOTO_W * SCALE;
-const DRAWN_H = PHOTO_H * SCALE;
 const OFF_X = (BOX_W - DRAWN_W) / 2; // object-position: center
-const OFF_Y = (BOX_H - DRAWN_H) / 2;
+const OFF_Y = 0; // object-position: top (the Hero anchors the photo to the top)
 
 const CX = OFF_X + 2674.7 * SCALE;
 const CY = OFF_Y + 1072.4 * SCALE;
@@ -97,7 +96,7 @@ export default function AlmaHeroPulse() {
         <img
           alt=""
           src={imgHero}
-          style={{ position: "absolute", left: -BL, top: -BT, width: BOX_W, height: BOX_H, maxWidth: "none", objectFit: "cover", objectPosition: "center" }}
+          style={{ position: "absolute", left: -BL, top: -BT, width: BOX_W, height: BOX_H, maxWidth: "none", objectFit: "cover", objectPosition: "top" }}
         />
       </span>
     </div>

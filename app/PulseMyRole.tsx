@@ -47,7 +47,6 @@ export const MY_ROLE_NUMBER = PULSE_SECTION.myRole;
 const NAVY = PULSE.color.ink;
 const PURPLE = PULSE.color.accent;
 const META_BG = PULSE.color.lav100;
-const META_SEP = PULSE.color.lav300;
 const BLOB = PULSE.color.lav100;
 const FONT = PULSE.font;
 
@@ -90,9 +89,6 @@ export function PulseMyRoleDesktop() {
               ))}
             </p>
           </div>
-        ))}
-        {[236, 426].map((x) => (
-          <div key={x} aria-hidden style={abs({ left: x, top: 29, width: 2, height: 87, background: META_SEP })} />
         ))}
       </div>
 
@@ -140,7 +136,7 @@ export function PulseMyRoleMobile() {
 
         <div style={{ marginTop: 24, padding: "15px 14px", borderRadius: PULSE.radius.cardMobile, background: META_BG, display: "grid", gridTemplateColumns: "1.15fr 0.8fr 1.1fr" }}>
           {MY_ROLE_DETAILS.map((d, i) => (
-            <div key={d.label} style={{ minWidth: 0, padding: i === 0 ? "0 8px 0 0" : "0 0 0 10px", borderLeft: i === 0 ? "none" : `1.5px solid ${META_SEP}` }}>
+            <div key={d.label} style={{ minWidth: 0, padding: i === 0 ? "0 8px 0 0" : "0 0 0 11.5px" }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: "18px", fontWeight: 800, color: PURPLE }}>{d.label}</p>
               <p style={{ margin: "4px 0 0", fontSize: 12, lineHeight: "17px", fontWeight: 400, color: NAVY }}>
                 {d.value.map((v, j) => (
