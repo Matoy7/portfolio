@@ -45,6 +45,8 @@ import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import { AlmaOnboardingIntroDesktop } from "@/app/AlmaOnboardingIntro";
 import { AlmaSearchFixDesktop } from "@/app/AlmaSearchFix";
+import { useRef } from "react";
+import { HomeAnnotationsProvider, useAnnotationStyle, useHomeAnnotationSteps } from "@/app/AlmaHomeAnnotations";
 
 function HeroContent() {
   return (
@@ -1093,8 +1095,9 @@ function OnboardingImage3() {
 
 
 function MainFrameInFrameIPhone17ProCosmicOrangeOnboardingDescription() {
+  const reveal = useAnnotationStyle(2, "arrow", "left");
   return (
-    <div className="absolute flex h-[32px] items-center justify-center left-[1134px] top-[395px] w-[82px]">
+    <div className="absolute flex h-[32px] items-center justify-center left-[1134px] top-[395px] w-[82px]" style={reveal}>
       <div className="-scale-y-100 flex-none">
         <div className="h-[32px] relative w-[82px]" data-name="Main Frame - InFrame iPhone 17 Pro Cosmic Orange <-> Onboarding description">
           <div className="absolute inset-[0_0_-3.13%_0]">
@@ -1111,8 +1114,9 @@ function MainFrameInFrameIPhone17ProCosmicOrangeOnboardingDescription() {
 }
 
 function Frame118OnboardingDescription() {
+  const reveal = useAnnotationStyle(4, "arrow", "left");
   return (
-    <div className="absolute h-[13.499px] left-[1143px] top-[963px] w-[75.496px]" data-name="Frame 118 <-> Onboarding description">
+    <div className="absolute h-[13.499px] left-[1143px] top-[963px] w-[75.496px]" data-name="Frame 118 <-> Onboarding description" style={reveal}>
       <div className="absolute inset-[-35.39%_0_-6.65%_-0.59%]">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 75.9379 19.1733">
           <g id="Frame 118 <-> Onboarding description">
@@ -1125,8 +1129,9 @@ function Frame118OnboardingDescription() {
 }
 
 function Frame118OnboardingDescription1() {
+  const reveal = useAnnotationStyle(1, "arrow", "right");
   return (
-    <div className="absolute flex h-[19.668px] items-center justify-center left-[702px] top-[385px] w-[88px]">
+    <div className="absolute flex h-[19.668px] items-center justify-center left-[702px] top-[385px] w-[88px]" style={reveal}>
       <div className="flex-none rotate-180">
         <div className="h-[19.668px] relative w-[88px]" data-name="Frame 118 <-> Onboarding description">
           <div className="absolute inset-[-0.58%_0_-5.08%_-0.11%]">
@@ -1143,8 +1148,9 @@ function Frame118OnboardingDescription1() {
 }
 
 function Frame118OnboardingDescription2() {
+  const reveal = useAnnotationStyle(3, "arrow", "right");
   return (
-    <div className="absolute flex h-[29px] items-center justify-center left-[706px] top-[737px] w-[86.5px]">
+    <div className="absolute flex h-[29px] items-center justify-center left-[706px] top-[737px] w-[86.5px]" style={reveal}>
       <div className="-scale-y-100 flex-none rotate-180">
         <div className="h-[29px] relative w-[86.5px]" data-name="Frame 118 <-> Onboarding description">
           <div className="absolute inset-[0_-1.18%_-3.45%_0]">
@@ -1175,8 +1181,9 @@ function TitleContainer() {
 }
 
 function DescriptionContainer() {
+  const reveal = useAnnotationStyle(3, "text");
   return (
-    <div className="absolute content-stretch flex flex-col items-start left-[-446.5px] top-[369px] w-[505.704px]" data-name="Description Container">
+    <div className="absolute content-stretch flex flex-col items-start left-[-446.5px] top-[369px] w-[505.704px]" data-name="Description Container" style={reveal}>
       <p className="[word-break:break-word] font-['Poppins',sans-serif] font-bold leading-[24.156px] not-italic relative shrink-0 text-[#4f2115] text-[22px] w-[458.569px]" dir="auto">
         Just one button within thumb reach for fast and easy access.
       </p>
@@ -1205,23 +1212,36 @@ function SecondaryContainer() {
 }
 
 function MainContainer() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { step, reduced } = useHomeAnnotationSteps(ref);
   return (
-    <div className="bg-white content-stretch flex flex-col gap-[32px] items-center justify-center mb-[-1px] py-[94px] relative shrink-0 w-full" data-name="Main Container">
+    <HomeAnnotationsProvider step={step} reduced={reduced}>
+    <div ref={ref} className="bg-white content-stretch flex flex-col gap-[32px] items-center justify-center mb-[-1px] py-[94px] relative shrink-0 w-full" data-name="Main Container">
       <MainFrameInFrameIPhone17ProCosmicOrangeOnboardingDescription />
       <Frame118OnboardingDescription />
       <Frame118OnboardingDescription1 />
       <Frame118OnboardingDescription2 />
       <SecondaryContainer />
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-[1261px] not-italic text-[#4f2115] text-[22px] top-[902px] w-[574px]" dir="auto">
+      <HomeAnnotationText index={4} className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-[1261px] not-italic text-[#4f2115] text-[22px] top-[902px] w-[574px]">
         Navigation bar with Search and Home placed in the far corners for easier access.
-      </p>
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-[362px] not-italic text-[#4f2115] text-[22px] top-[411px] whitespace-nowrap" dir="auto">
+      </HomeAnnotationText>
+      <HomeAnnotationText index={1} className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-[362px] not-italic text-[#4f2115] text-[22px] top-[411px] whitespace-nowrap">
         Profile info for personalization
-      </p>
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-[1261px] not-italic text-[#4f2115] text-[22px] top-[442px] w-[461px]" dir="auto">
+      </HomeAnnotationText>
+      <HomeAnnotationText index={2} className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-[1261px] not-italic text-[#4f2115] text-[22px] top-[442px] w-[461px]">
         Important notifications are presented
-      </p>
+      </HomeAnnotationText>
     </div>
+    </HomeAnnotationsProvider>
+  );
+}
+
+function HomeAnnotationText({ index, className, children }: { index: number; className: string; children: React.ReactNode }) {
+  const reveal = useAnnotationStyle(index, "text");
+  return (
+    <p className={className} dir="auto" style={reveal}>
+      {children}
+    </p>
   );
 }
 
