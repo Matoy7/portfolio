@@ -22,10 +22,6 @@ import imgOnboardingImage2 from "./091eaa0561392e02ef0eeb9965b8927d4b76541f.png"
 import imgMainFrameInFrameIPhone17ProCosmicOrange from "./ded36ba5a50cdcd31224b1619eee883ac9e773cb.png";
 import imgTopImage from "./0c6c10a77325abac7cef3ed25d4f09e234006e3f.png";
 import imgMainFrameInFrameIPhone17ProCosmicOrange1 from "./50bd351b290d508ca52f88a5d1b47076c4016b62.png";
-import imgFrame103InFrameIPhone17Black from "./f59d7d862294444d40aedf5923c1733c326ede2d.png";
-import imgMainContainerInFrameIPhone17Black from "./5b936bfdf3c721a4059a712f7bb04c0c322dc877.png";
-import imgAppFrameInFrameIPhone17Black from "./94f7371003dc8f088702cd2ca88407a1df61a30c.png";
-import imgContainerInFrameIPhone17Black from "./59b4d3cadead0a4e52abe423910b93b2f43e7773.png";
 import imgHeaderImage from "./ece6a5dc120c64802ca42ce8bc0b473e197924fc.png";
 import imgBarcode from "./d73ce3126b71830639c4fc1efe3ce38cbf8c5270.png";
 import imgAppFrame from "./6001f1e47c58b59b00fbe9e0f29e29a215221cf8.png";
@@ -48,6 +44,7 @@ import imgEscalators from "./e9adecc2cec9c9504cc7329feec797726cfd50ee.png";
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import { AlmaOnboardingIntroDesktop } from "@/app/AlmaOnboardingIntro";
+import { AlmaSearchFixDesktop } from "@/app/AlmaSearchFix";
 
 function HeroContent() {
   return (
@@ -1266,179 +1263,22 @@ function TopImage() {
   );
 }
 
-function OnboardingDetails1() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[28px] h-[308px] items-start leading-[0] not-italic relative shrink-0 text-[#4f2115] w-[633px]" data-name="Onboarding details">
-      <p className="font-['Sura',sans-serif] font-bold min-w-full relative shrink-0 text-[92px] w-[min-content]" dir="auto">
-        <span className="leading-[85px] text-[#cb654a]">Search</span>
-        <span className="leading-[85px]">{` `}</span>
-        <span className="leading-[85px] text-[#cb654a]">{`&`}</span>
-        <span className="leading-[85px]">{` `}</span>
-        <span className="leading-[85px] text-[#cb654a]">fix</span>
-        <span className="leading-[85px]">{` your food`}</span>
-      </p>
-      <ul className="block font-['Poppins',sans-serif] font-medium list-disc relative shrink-0 text-[22px] w-[574px]">
-        <li className="leading-[30.236px] mb-0 ms-[33px]">
-          <span className="font-['Poppins',sans-serif] font-bold">Simply</span>
-          <span className="font-['Poppins',sans-serif] font-extrabold">{` search`}</span>
-          <span className="font-['Poppins',sans-serif] font-bold">{` any dish.`}</span>
-        </li>
-        <li className="mb-0 ms-[33px]">
-          <span className="[word-break:break-word] font-['Poppins',sans-serif] font-bold leading-[30.236px] not-italic">{`Answer a few guided questions. `}</span>
-        </li>
-        <li className="leading-[30.236px] mb-0 ms-[33px]">
-          <span className="font-['Poppins',sans-serif] font-bold">{`Apply some `}</span>
-          <span className="font-['Poppins',sans-serif] font-extrabold">modifications</span>
-          <span className="font-['Poppins',sans-serif] font-bold">{` (If needed).`}</span>
-        </li>
-        <li className="leading-[30.236px] ms-[33px]">
-          <span className="font-['Poppins',sans-serif] font-bold">{`Get clear, personalized `}</span>
-          <span className="font-['Poppins',sans-serif] font-extrabold">safety guidance</span>
-          <span className="font-['Poppins',sans-serif] font-bold">.</span>
-        </li>
-      </ul>
-    </div>
-  );
-}
 
-function StepContainer() {
-  return (
-    <div className="content-stretch flex flex-col items-center justify-center relative shrink-0" data-name="Step Container">
-      <div className="h-[570.107px] relative shrink-0 w-[278.857px]" data-name="Frame 103 - InFrame iPhone 17 Black">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgFrame103InFrameIPhone17Black} />
-      </div>
-      <ol className="[word-break:break-word] block font-['Poppins',sans-serif] font-bold leading-[0] list-decimal not-italic relative shrink-0 text-[#4f2115] text-[22px] text-center whitespace-nowrap" start="1">
-        <li className="ms-[33px]">
-          <span className="leading-[30.236px]">Search</span>
-        </li>
-      </ol>
-    </div>
-  );
-}
 
-function StepContainer1() {
-  return (
-    <div className="content-stretch flex flex-col items-center justify-center relative shrink-0" data-name="Step Container">
-      <div className="h-[570.107px] relative shrink-0 w-[278.857px]" data-name="Main Container - InFrame iPhone 17 Black">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgMainContainerInFrameIPhone17Black} />
-      </div>
-      <ol className="[word-break:break-word] block font-['Poppins',sans-serif] font-bold leading-[0] list-decimal not-italic relative shrink-0 text-[#4f2115] text-[22px] text-center whitespace-nowrap" start="2">
-        <li className="ms-[33px]">
-          <span className="leading-[30.236px]">Clarify</span>
-        </li>
-      </ol>
-    </div>
-  );
-}
 
-function StepContainer2() {
-  return (
-    <div className="content-stretch flex flex-col items-center justify-center relative shrink-0" data-name="Step Container">
-      <div className="h-[570.107px] relative shrink-0 w-[278.857px]" data-name="App Frame - InFrame iPhone 17 Black">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgAppFrameInFrameIPhone17Black} />
-      </div>
-      <ol className="[word-break:break-word] block font-['Poppins',sans-serif] font-bold leading-[0] list-decimal not-italic relative shrink-0 text-[#4f2115] text-[22px] text-center whitespace-nowrap" start="3">
-        <li className="ms-[33px]">
-          <span className="leading-[30.236px]">Fix</span>
-        </li>
-      </ol>
-    </div>
-  );
-}
 
-function StepContainer3() {
-  return (
-    <div className="content-stretch flex flex-col items-center justify-center relative shrink-0" data-name="Step Container">
-      <div className="h-[570.248px] relative shrink-0 w-[278.788px]" data-name="Container - InFrame iPhone 17 Black">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgContainerInFrameIPhone17Black} />
-      </div>
-      <ol className="[word-break:break-word] block font-['Poppins',sans-serif] font-bold leading-[0] list-decimal not-italic relative shrink-0 text-[#4f2115] text-[22px] text-center whitespace-nowrap" start="4">
-        <li className="ms-[33px]">
-          <span className="leading-[30.236px]">Review</span>
-        </li>
-      </ol>
-    </div>
-  );
-}
 
-function FrameInFrameIPhone17BlackMainFrameInFrameIPhone17Black() {
-  return (
-    <div className="absolute h-0 left-[872.1px] top-[300.54px] w-[27px]" data-name="Frame - InFrame iPhone 17 Black <-> Main Frame - InFrame iPhone 17 Black">
-      <div className="absolute inset-[-2.89px_0]">
-        <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 27 5.7735">
-          <g id="Frame - InFrame iPhone 17 Black <-> Main Frame - InFrame iPhone 17 Black">
-            <path d={svgPaths.p2bc0db00} fill="var(--stroke-0, #F44336)" id="Vector" />
-          </g>
-        </svg>
-      </div>
-    </div>
-  );
-}
 
-function FrameInFrameIPhone17BlackMainFrameInFrameIPhone17Black1() {
-  return (
-    <div className="absolute h-0 left-[576.1px] top-[300.54px] w-[27px]" data-name="Frame - InFrame iPhone 17 Black <-> Main Frame - InFrame iPhone 17 Black">
-      <div className="absolute inset-[-2.89px_0]">
-        <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 27 5.7735">
-          <g id="Frame - InFrame iPhone 17 Black <-> Main Frame - InFrame iPhone 17 Black">
-            <path d={svgPaths.p2bc0db00} fill="var(--stroke-0, #F44336)" id="Vector" />
-          </g>
-        </svg>
-      </div>
-    </div>
-  );
-}
 
-function FrameInFrameIPhone17BlackMainFrameInFrameIPhone17Black2() {
-  return (
-    <div className="absolute h-0 left-[281.1px] top-[300.54px] w-[27px]" data-name="Frame - InFrame iPhone 17 Black <-> Main Frame - InFrame iPhone 17 Black">
-      <div className="absolute inset-[-2.89px_0]">
-        <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 27 5.7735">
-          <g id="Frame - InFrame iPhone 17 Black <-> Main Frame - InFrame iPhone 17 Black">
-            <path d={svgPaths.p2bc0db00} fill="var(--stroke-0, #F44336)" id="Vector" />
-          </g>
-        </svg>
-      </div>
-    </div>
-  );
-}
 
-function ImageDescriptionContainer() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start p-[7.92px] relative shrink-0" data-name="Image & Description Container">
-      <StepContainer />
-      <StepContainer1 />
-      <StepContainer2 />
-      <StepContainer3 />
-      <FrameInFrameIPhone17BlackMainFrameInFrameIPhone17Black />
-      <FrameInFrameIPhone17BlackMainFrameInFrameIPhone17Black1 />
-      <FrameInFrameIPhone17BlackMainFrameInFrameIPhone17Black2 />
-    </div>
-  );
-}
 
-function BottomContentContainer() {
-  return (
-    <div className="content-stretch flex items-center relative shrink-0" data-name="Bottom Content Container">
-      <OnboardingDetails1 />
-      <ImageDescriptionContainer />
-    </div>
-  );
-}
 
-function BottomContainer() {
-  return (
-    <div className="bg-white content-stretch flex flex-col h-[900px] items-center justify-center relative shrink-0 w-full" data-name="Bottom Container">
-      <BottomContentContainer />
-    </div>
-  );
-}
 
 function MainFrame() {
   return (
     <div className="content-stretch flex flex-col items-start mb-[-1px] relative shrink-0 w-full" data-name="Main Frame">
       <TopImage />
-      <BottomContainer />
+      <AlmaSearchFixDesktop />
     </div>
   );
 }

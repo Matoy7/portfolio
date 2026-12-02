@@ -14,11 +14,6 @@ import imgOnboardingImage2 from "./091eaa0561392e02ef0eeb9965b8927d4b76541f.png"
 import imgMainFrameInFrameIPhone17ProCosmicOrange from "./ded36ba5a50cdcd31224b1619eee883ac9e773cb.png";
 import imgTopImage from "./0c6c10a77325abac7cef3ed25d4f09e234006e3f.png";
 import imgMainFrameInFrameIPhone17ProCosmicOrange1 from "./50bd351b290d508ca52f88a5d1b47076c4016b62.png";
-import imgSection from "./eca0e4e8dead385b363582ff400bf01f9029d38f.png";
-import imgMainContainerInFrameIPhone17Black from "./5b936bfdf3c721a4059a712f7bb04c0c322dc877.png";
-import imgAppFrameInFrameIPhone17Black from "./606a662598165c64dfc15318a23d0e455a49ddbc.png";
-import imgContainerInFrameIPhone17Black from "./59b4d3cadead0a4e52abe423910b93b2f43e7773.png";
-import imgMainContainerInFrameIPhone17Black1 from "./3644a6e16e8abc963414b83c6eb0028414e8b81f.png";
 import imgHeaderImage from "./ece6a5dc120c64802ca42ce8bc0b473e197924fc.png";
 import imgBarcode from "./d73ce3126b71830639c4fc1efe3ce38cbf8c5270.png";
 import imgAppFrame from "./6001f1e47c58b59b00fbe9e0f29e29a215221cf8.png";
@@ -31,6 +26,7 @@ import imgSection1 from "./a2a7785f8cf21d07045aa9e2e9ea5b28d580da61.png";
 import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe75bdbcca6.png";
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
+import { AlmaSearchFixMobile, ALMA_SEARCH_FIX_MOBILE_HEIGHT, ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT } from "@/app/AlmaSearchFix";
 import { AlmaOnboardingIntroMobile, ALMA_ONBOARDING_MOBILE_HEIGHT, ALMA_ONBOARDING_OLD_MOBILE_HEIGHT } from "@/app/AlmaOnboardingIntro";
 import { AlmaPill } from "@/app/AlmaPill";
 import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT, AlmaFlowMobile, ALMA_FLOW_MOBILE_HEIGHT, ALMA_DARK } from "@/app/AlmaMyRole";
@@ -1143,142 +1139,15 @@ function Frame23() {
   );
 }
 
-function Heading6() {
-  return (
-    <div className="relative shrink-0 w-full" data-name="Heading 2">
-      <div className="content-stretch flex flex-col items-start px-[8px] relative size-full">
-        <p className="[word-break:break-word] font-['Sura',sans-serif] font-bold leading-[0] not-italic relative shrink-0 text-[#cb654a] text-[29.749px] whitespace-nowrap">
-          <span className="leading-[34.707px] text-[#f6967d]">{`Search & fix`}</span>
-          <span className="leading-[34.707px] text-[#4b180b]">{` `}</span>
-          <span className="leading-[34.707px] text-[#fef0e8]">your food</span>
-        </p>
-      </div>
-    </div>
-  );
-}
 
-function ListItem() {
-  return (
-    <div className="relative shrink-0 w-full" data-name="List Item">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <ol className="[word-break:break-word] block font-['Poppins',sans-serif] font-medium leading-[0] list-decimal not-italic relative shrink-0 text-[0px] text-white whitespace-nowrap" start="1">
-          <li className="font-['Poppins',sans-serif] font-normal leading-[22px] mb-0 ms-[calc(var(--list-marker-font-size,0)*1.5*1)] text-[16px]">
-            {`Simply `}search{` any dish.`}
-          </li>
-          <li className="font-['Poppins',sans-serif] font-normal leading-[22px] mb-0 ms-[calc(var(--list-marker-font-size,0)*1.5*1)] text-[16px]">Answer{` a few guided questions.`}</li>
-          <li className="font-['Poppins',sans-serif] font-normal leading-[22px] mb-0 ms-[calc(var(--list-marker-font-size,0)*1.5*1)] text-[16px]">
-            {`Apply some `}modifications{` (If needed).`}
-          </li>
-          <li className="font-['Poppins',sans-serif] font-normal leading-[22px] ms-[calc(var(--list-marker-font-size,0)*1.5*1)] text-[16px]">{`Get clear, personalized `}safety guidance.</li>
-        </ol>
-      </div>
-    </div>
-  );
-}
 
-function List() {
-  return (
-    <div className="content-stretch flex flex-col items-start px-[8px] relative shrink-0 w-[373px]" data-name="List">
-      <ListItem />
-    </div>
-  );
-}
 
-function StepContainer() {
-  return (
-    <div className="flex items-center justify-center justify-self-start relative self-start shrink-0">
-      <div className="-scale-y-100 flex-none rotate-180">
-        <div className="content-stretch flex flex-col items-center justify-center relative" data-name="Step Container">
-          <div className="h-[325.068px] relative shrink-0 w-[159.001px]" data-name="Main Container - InFrame iPhone 17 Black">
-            <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgMainContainerInFrameIPhone17Black} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function StepContainer1() {
-  return (
-    <div className="flex items-center justify-center justify-self-start relative self-start shrink-0">
-      <div className="-scale-y-100 flex-none rotate-180">
-        <div className="content-stretch flex flex-col items-center justify-center relative" data-name="Step Container">
-          <div className="h-[325.068px] relative shrink-0 w-[159.001px]" data-name="App Frame - InFrame iPhone 17 Black">
-            <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgAppFrameInFrameIPhone17Black} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function StepContainer2() {
-  return (
-    <div className="flex items-center justify-center justify-self-start relative self-start shrink-0">
-      <div className="-scale-y-100 flex-none rotate-180">
-        <div className="content-stretch flex flex-col items-center justify-center relative" data-name="Step Container">
-          <div className="h-[325.229px] relative shrink-0 w-[159.001px]" data-name="Container - InFrame iPhone 17 Black">
-            <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgContainerInFrameIPhone17Black} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function StepContainer3() {
-  return (
-    <div className="content-stretch flex flex-col items-center justify-center justify-self-start relative self-start shrink-0" data-name="Step Container">
-      <div className="flex items-center justify-center relative shrink-0">
-        <div className="-scale-y-100 flex-none rotate-180">
-          <div className="h-[325.068px] relative w-[159.001px]" data-name="Main Container - InFrame iPhone 17 Black">
-            <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgMainContainerInFrameIPhone17Black1} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function ImageDescriptionContainer() {
-  return (
-    <div className="flex items-center justify-center relative shrink-0">
-      <div className="-scale-y-100 flex-none rotate-180">
-        <div className="gap-x-[14.856987953186035px] gap-y-[14.856987953186035px] grid grid-cols-[repeat(2,minmax(0,1fr))] grid-rows-[repeat(2,fit-content(100%))] p-[2.887px] relative w-[349.399px]" data-name="Image & Description Container">
-          <StepContainer />
-          <StepContainer1 />
-          <StepContainer2 />
-          <StepContainer3 />
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function ContainerMargin4() {
-  return (
-    <div className="relative shrink-0 w-full" data-name="Container (margin)">
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[19.832px] items-center justify-center py-[26.443px] relative size-full">
-        <Heading6 />
-        <List />
-        <ImageDescriptionContainer />
-      </div>
-    </div>
-  );
-}
 
-function Section7() {
-  return (
-    <div className="h-[863px] relative shrink-0 w-full" data-name="Section">
-      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[103.36%] left-[-17.29%] max-w-none top-[-3.31%] w-[134.59%]" src={imgSection} />
-      </div>
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start py-[13.222px] relative size-full">
-        <ContainerMargin4 />
-      </div>
-    </div>
-  );
-}
 
 function HeaderImage() {
   return (
@@ -2350,7 +2219,7 @@ function MobileCaseStudyAdaptation() {
       <Frame12 />
       <Frame14 />
       <Frame23 />
-      <Section7 />
+      <AlmaSearchFixMobile />
       <TopTextImageContainer2 />
       <TopTextImageContainer3 />
       <Section8 />
@@ -2363,7 +2232,7 @@ function MobileCaseStudyAdaptation() {
 
 function Frame20() {
   return (
-    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT }}>
+    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT + ALMA_SEARCH_FIX_MOBILE_HEIGHT - ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT }}>
       <MobileCaseStudyAdaptation />
     </div>
   );
@@ -2371,7 +2240,7 @@ function Frame20() {
 
 function Mobile() {
   return (
-    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT }} data-name="Mobile">
+    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT + ALMA_SEARCH_FIX_MOBILE_HEIGHT - ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT }} data-name="Mobile">
       <Frame20 />
     </div>
   );
