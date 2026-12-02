@@ -1,6 +1,7 @@
 import svgPaths from "./svg-31kef2eyfq";
 import imgHero from "./4498e8e61a9bc6eb25f4bd1b2d89c35abe668ad3.png";
 import AlmaHeroPulse from "@/app/AlmaHeroPulse";
+import { AlmaPill } from "@/app/AlmaPill";
 import { AlmaMyRoleDesktop, AlmaFlowDesktop, ALMA_DARK } from "@/app/AlmaMyRole";
 import { AlmaInterviewsDesktop } from "@/app/AlmaInterviews";
 import { AlmaCompetitorsDesktop } from "@/app/AlmaCompetitors";
@@ -109,11 +110,7 @@ function Hero() {
 }
 
 function MainProblemHeader() {
-  return (
-    <div className="bg-[#f6967d] content-stretch flex h-[88px] items-center justify-center overflow-clip relative rounded-[100px] shrink-0 w-[442px]" data-name="Main problem header">
-      <p className="[word-break:break-word] font-['Poppins',sans-serif] font-bold leading-[85px] not-italic relative shrink-0 text-[#4f2115] text-[30px] whitespace-nowrap">Main problem</p>
-    </div>
-  );
+  return <AlmaPill label="Main problem" desktop />;
 }
 
 function MainProblemContent() {
@@ -146,11 +143,7 @@ function MainProblem() {
 
 
 function OurSolutionHeader() {
-  return (
-    <div className="bg-[#f6967d] content-stretch flex items-center justify-center overflow-clip px-[82px] py-[2px] relative rounded-[100px] shrink-0 w-[442px]" data-name="Our solution header">
-      <p className="[word-break:break-word] font-['Poppins',sans-serif] font-bold leading-[85px] not-italic relative shrink-0 text-[#4f2115] text-[30px] whitespace-nowrap">Our Solution</p>
-    </div>
-  );
+  return <AlmaPill label="Our Solution" desktop />;
 }
 
 function OurSolutionContent() {
@@ -168,7 +161,7 @@ function OurSolution() {
   return (
     <div className="mb-[-1px] relative shrink-0 w-full" style={{ background: ALMA_DARK.bg }} data-name="Our Solution">
       <div className="overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col gap-[59px] items-start px-[150px] py-[134px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[60px] items-start px-[150px] py-[134px] relative size-full">
           <OurSolutionHeader />
           <OurSolutionContent />
         </div>

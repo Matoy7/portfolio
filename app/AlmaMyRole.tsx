@@ -17,11 +17,11 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import arrow from "@/imports/AlmaMyRole/flow-arrow.svg";
+import { AlmaPill } from "./AlmaPill";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
 const T = CASE_STUDY_THEME.alma;
 const INK = T.ink; // #4f2115
-const PILL = "#f6967d"; // Alma's section pill (Main problem / Our Solution)
 const SURA = "'Sura', sans-serif";
 const POPPINS = "'Poppins', sans-serif";
 /**
@@ -58,25 +58,6 @@ const FLOW_RING = "#fffaf7"; // soft light outline around each pill, as in the r
  */
 export const ALMA_MY_ROLE_MOBILE_HEIGHT = 656;
 
-function Pill({ desktop }: { desktop: boolean }) {
-  return (
-    <div
-      style={{
-        background: PILL,
-        borderRadius: 999,
-        height: desktop ? 88 : 42.144,
-        width: desktop ? 442 : undefined,
-        padding: desktop ? 0 : "0 26.44px",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        alignSelf: "flex-start",
-      }}
-    >
-      <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: desktop ? 30 : 16, lineHeight: 1, color: INK, whiteSpace: "nowrap" }}>My Role</span>
-    </div>
-  );
-}
 
 function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
   return (
@@ -162,7 +143,7 @@ export function AlmaMyRoleDesktop() {
   return (
     <section data-name="My Role" className="relative shrink-0 w-full" style={{ background: DARK_BG, marginBottom: -1 }}>
       <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 134px" }}>
-        <Pill desktop />
+        <AlmaPill label="My Role" desktop />
         <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
@@ -196,7 +177,7 @@ export function AlmaMyRoleMobile() {
   return (
     <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ background: DARK_BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
       <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>
-        <Pill desktop={false} />
+        <AlmaPill label="My Role" desktop={false} />
         <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>

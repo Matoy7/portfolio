@@ -15,9 +15,8 @@
  * his request).
  */
 import imgPhoto from "@/imports/CaseStudyDesktop-1/c427900d4e4e0c1b60ff85f655b76b66b2ef3dd2.png";
-import { CASE_STUDY_THEME } from "./caseStudies";
+import { AlmaPill, ALMA_PILL } from "./AlmaPill";
 
-const INK = CASE_STUDY_THEME.alma.ink; // #4f2115, pill text
 const PILL = "#f6967d"; // Alma's section pill
 const HEAD = "#fde5de"; // Alma's cream on photos
 const BODY = "#f6ebe5";
@@ -30,35 +29,10 @@ const SUPPORT =
   "I interviewed 24 pregnant women to understand how they navigate food safety during pregnancy, where conflicting information creates uncertainty, and what they need to make confident decisions.";
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights are adjusted by it). */
-export const ALMA_INTERVIEWS_MOBILE_HEIGHT = 610;
+export const ALMA_INTERVIEWS_MOBILE_HEIGHT = 629;
 /** Heights of the two old mobile persona blocks this section replaces (Frame21 + Frame22). */
 export const ALMA_OLD_PERSONAS_MOBILE_HEIGHT = 590.833 + 543.738;
 
-function Pill({ desktop }: { desktop: boolean }) {
-  return (
-    <span
-      style={{
-        alignSelf: "flex-start",
-        display: "inline-flex",
-        alignItems: "center",
-        background: PILL,
-        color: INK,
-        borderRadius: 999,
-        height: desktop ? 58 : 34,
-        padding: desktop ? "0 36px" : "0 18px",
-        fontFamily: POPPINS,
-        fontWeight: 700,
-        fontSize: desktop ? 23 : 13,
-        letterSpacing: desktop ? "0.6px" : "0.4px",
-        lineHeight: 1,
-        textTransform: "uppercase",
-        whiteSpace: "nowrap",
-      }}
-    >
-      User Interviews
-    </span>
-  );
-}
 
 export function AlmaInterviewsDesktop() {
   return (
@@ -76,8 +50,8 @@ export function AlmaInterviewsDesktop() {
         }}
       />
       <div style={{ position: "absolute", left: 1089, top: 0, bottom: 0, width: 760, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Pill desktop />
-        <h2 style={{ margin: "34px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 104, lineHeight: "100px", letterSpacing: "-0.5px", color: HEAD }}>
+        <AlmaPill label="User Interviews" desktop />
+        <h2 style={{ margin: `${ALMA_PILL.gapDesktop}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 104, lineHeight: "100px", letterSpacing: "-0.5px", color: HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
           ))}
@@ -107,8 +81,8 @@ export function AlmaInterviewsMobile() {
         />
       </div>
       <div style={{ position: "relative", width: 324.755, margin: "0 auto", paddingTop: M_PHOTO_H - 64, display: "flex", flexDirection: "column" }}>
-        <Pill desktop={false} />
-        <h2 style={{ margin: "16px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 34, lineHeight: "36px", color: HEAD }}>
+        <AlmaPill label="User Interviews" desktop={false} />
+        <h2 style={{ margin: `${ALMA_PILL.gapMobile}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 34, lineHeight: "36px", color: HEAD }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block" }}>{l}</span>
           ))}

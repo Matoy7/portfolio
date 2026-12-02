@@ -2,7 +2,7 @@
  * Alma case study — Competitor Research.
  *
  * Sits after the Process Flow and before User Interviews on both artboards.
- * Alma's language: the coral uppercase pill (as in User Interviews), Sura 700
+ * Alma's language: the shared Alma section tag (AlmaPill, Main problem's), Sura 700
  * headline, Poppins text, dark brown ink, cream cards on the peach.
  *
  * Logos: the apps' original store icons (imports/AlmaCompetitors/): Oli and
@@ -12,9 +12,9 @@
  * No divider lines (case-study rule). Content is exactly what Yotam supplied.
  */
 import { CASE_STUDY_THEME } from "./caseStudies";
+import { AlmaPill, ALMA_PILL } from "./AlmaPill";
 
 const INK = CASE_STUDY_THEME.alma.ink; // #4f2115
-const PILL = "#f6967d"; // Alma's coral section pill
 const TAG = "rgba(246, 150, 125, 0.36)"; // same soft coral as the My Role stack tags
 const CARD = "#fff8f5";
 const SURA = "'Sura', sans-serif";
@@ -37,33 +37,8 @@ const APPS = [
 ];
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights include it). */
-export const ALMA_COMPETITORS_MOBILE_HEIGHT = 950;
+export const ALMA_COMPETITORS_MOBILE_HEIGHT = 969;
 
-function SectionPill({ desktop }: { desktop: boolean }) {
-  return (
-    <span
-      style={{
-        alignSelf: "flex-start",
-        display: "inline-flex",
-        alignItems: "center",
-        background: PILL,
-        color: INK,
-        borderRadius: 999,
-        height: desktop ? 58 : 34,
-        padding: desktop ? "0 36px" : "0 18px",
-        fontFamily: POPPINS,
-        fontWeight: 700,
-        fontSize: desktop ? 23 : 13,
-        letterSpacing: desktop ? "0.6px" : "0.4px",
-        lineHeight: 1,
-        textTransform: "uppercase",
-        whiteSpace: "nowrap",
-      }}
-    >
-      Competitor Research
-    </span>
-  );
-}
 
 function Logo({ app, size, radius }: { app: (typeof APPS)[number]; size: number; radius: number }) {
   const src = logo(app.key);
@@ -122,8 +97,8 @@ export function AlmaCompetitorsDesktop() {
     <section data-name="Competitor Research" className="relative shrink-0 w-full" style={{ backgroundImage: BG, marginBottom: -1 }}>
       <div style={{ padding: "134px 150px" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <SectionPill desktop />
-          <h2 style={{ margin: "34px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK }}>
+          <AlmaPill label="Competitor Research" desktop />
+          <h2 style={{ margin: `${ALMA_PILL.gapDesktop}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK }}>
             {HEADLINE.map((l) => (
               <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
             ))}
@@ -148,8 +123,8 @@ export function AlmaCompetitorsMobile() {
       style={{ backgroundImage: BG, height: ALMA_COMPETITORS_MOBILE_HEIGHT + 1, marginBottom: -1 }}
     >
       <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>
-        <SectionPill desktop={false} />
-        <h2 style={{ margin: "16px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 30, lineHeight: "34px", color: INK }}>
+        <AlmaPill label="Competitor Research" desktop={false} />
+        <h2 style={{ margin: `${ALMA_PILL.gapMobile}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 30, lineHeight: "34px", color: INK }}>
           {HEADLINE.map((l) => (
             <span key={l} style={{ display: "block" }}>{l}</span>
           ))}

@@ -33,6 +33,7 @@ import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe7
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import MockupScreenVideo from "@/app/MockupScreenVideo";
+import { AlmaPill } from "@/app/AlmaPill";
 import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT, AlmaFlowMobile, ALMA_FLOW_MOBILE_HEIGHT, ALMA_DARK } from "@/app/AlmaMyRole";
 import { AlmaInterviewsMobile, ALMA_INTERVIEWS_MOBILE_HEIGHT, ALMA_OLD_PERSONAS_MOBILE_HEIGHT } from "@/app/AlmaInterviews";
 import { AlmaCompetitorsMobile, ALMA_COMPETITORS_MOBILE_HEIGHT } from "@/app/AlmaCompetitors";
@@ -130,20 +131,9 @@ function Section() {
   );
 }
 
-function Paragraph2() {
-  return (
-    <div className="absolute h-[22.311px] left-[26.44px] top-[9.92px] w-[104.585px]" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[22.311px] left-0 not-italic text-[#4f2115] text-[16px] top-0 whitespace-nowrap">Main problem</p>
-    </div>
-  );
-}
 
 function Container2() {
-  return (
-    <div className="absolute bg-[#f6967d] h-[42.144px] left-0 rounded-[22182104px] top-0 w-[157.471px]" data-name="Container">
-      <Paragraph2 />
-    </div>
-  );
+  return <AlmaPill label="Main problem" desktop={false} style={{ position: "absolute", left: 0, top: 0 }} />;
 }
 
 function InlineContent() {
@@ -218,20 +208,9 @@ function Section1() {
 
 
 
-function Paragraph6() {
-  return (
-    <div className="absolute h-[22.311px] left-[26.44px] top-[9.92px] w-[91.559px]" data-name="Paragraph">
-      <p className="[word-break:break-word] absolute font-['Poppins',sans-serif] font-bold leading-[22.311px] left-0 not-italic text-[#4f2115] text-[14.874px] top-0 whitespace-nowrap">Our Solution</p>
-    </div>
-  );
-}
 
 function Container6() {
-  return (
-    <div className="absolute bg-[#f6967d] h-[42.144px] left-0 rounded-[22182104px] top-0 w-[144.446px]" data-name="Container">
-      <Paragraph6 />
-    </div>
-  );
+  return <AlmaPill label="Our Solution" desktop={false} style={{ position: "absolute", left: 0, top: 0 }} />;
 }
 
 function InlineContent1() {
