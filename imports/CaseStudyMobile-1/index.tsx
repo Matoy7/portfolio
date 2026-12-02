@@ -35,6 +35,7 @@ import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe7
 import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
 import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import MockupScreenVideo from "@/app/MockupScreenVideo";
+import { AlmaMyRoleMobile, ALMA_MY_ROLE_MOBILE_HEIGHT } from "@/app/AlmaMyRole";
 import onboardingStep1 from "@/imports/AlmaOnboarding/step-1.mp4";
 import onboardingStep1Webm from "@/imports/AlmaOnboarding/step-1.webm";
 
@@ -2563,6 +2564,7 @@ function MobileCaseStudyAdaptation() {
   return (
     <div className="absolute bg-white content-stretch flex flex-col items-start left-0 overflow-clip top-0 w-[373.51px]" data-name="Mobile Case Study Adaptation">
       <Section />
+      <AlmaMyRoleMobile />
       <Section1 />
       <Frame21 />
       <Frame22 />
@@ -2584,7 +2586,7 @@ function MobileCaseStudyAdaptation() {
 
 function Frame20() {
   return (
-    <div className="h-[7802.81px] relative shrink-0 w-[373.51px]">
+    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT }}>
       <MobileCaseStudyAdaptation />
     </div>
   );
@@ -2592,7 +2594,7 @@ function Frame20() {
 
 function Mobile() {
   return (
-    <div className="bg-white content-stretch flex flex-col h-[7973.83px] items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" data-name="Mobile">
+    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT }} data-name="Mobile">
       <Frame20 />
     </div>
   );

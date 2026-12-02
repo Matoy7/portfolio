@@ -1,0 +1,197 @@
+/**
+ * Alma case study — My Role.
+ *
+ * Sits between the Hero and "Main problem" on both artboards. Built in Alma's
+ * own language: the salmon section pill used by "Main problem" / "Our
+ * Solution", Sura 700 for the headline, Poppins for everything else, dark
+ * brown ink and coral accents on the same peach as the next section (its
+ * gradient ends exactly on Main problem's first colour, so the two join
+ * without a seam).
+ *
+ * The process arrow is a VectorCraft export (imports/AlmaMyRole/process-arrow.svg).
+ *
+ * Content is exactly what Yotam supplied; nothing added.
+ */
+import arrow from "@/imports/AlmaMyRole/process-arrow.svg";
+import { CASE_STUDY_THEME } from "./caseStudies";
+
+const T = CASE_STUDY_THEME.alma;
+const INK = T.ink; // #4f2115
+const PILL = "#f6967d"; // Alma's section pill (Main problem / Our Solution)
+const CORAL = "244, 124, 92"; // #f47c5c, Alma's headline emphasis coral
+const TAG = "rgba(246, 150, 125, 0.36)"; // stack tags: the pill colour, softened
+const SURA = "'Sura', sans-serif";
+const POPPINS = "'Poppins', sans-serif";
+/** Top → bottom; ends on Main problem's first colour, rgb(251, 221, 212). */
+const BG = "linear-gradient(180deg, rgb(253, 233, 226) 0%, rgb(251, 221, 212) 100%)";
+
+const ROLE = ["Product Designer", "(UX/UI)"];
+const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
+const STACK = [["Claude", "ChatGPT", "Gemini"], ["Figma", "Figma Make"]];
+const PROCESS = [["Research &", "Discovery"], ["UX Flow"], ["UI Design"], ["Handoff &", "Support"]];
+
+/**
+ * Mobile artboard height of this section. Fixed, so the mobile artboard's fixed
+ * frame heights grow by exactly this. The section paints 1px more and overlaps
+ * the next one by 1px (no hairline at fractional scales); net flow = this value.
+ */
+export const ALMA_MY_ROLE_MOBILE_HEIGHT = 760;
+
+function Pill({ desktop }: { desktop: boolean }) {
+  return (
+    <div
+      style={{
+        background: PILL,
+        borderRadius: 999,
+        height: desktop ? 88 : 42.144,
+        width: desktop ? 442 : undefined,
+        padding: desktop ? 0 : "0 26.44px",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        alignSelf: "flex-start",
+      }}
+    >
+      <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: desktop ? 30 : 16, lineHeight: 1, color: INK, whiteSpace: "nowrap" }}>My Role</span>
+    </div>
+  );
+}
+
+function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
+  return (
+    <p style={{ margin: 0, ...style }}>
+      {lines.map((l, i) => (
+        <span key={i} style={{ display: "block" }}>{l}</span>
+      ))}
+    </p>
+  );
+}
+
+function Tags({ desktop }: { desktop: boolean }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: desktop ? 18 : 8 }}>
+      {STACK.map((row, r) => (
+        <div key={r} style={{ display: "flex", gap: desktop ? 18 : 8 }}>
+          {row.map((t) => (
+            <span
+              key={t}
+              style={{
+                background: TAG,
+                color: INK,
+                borderRadius: 999,
+                fontFamily: POPPINS,
+                fontWeight: 600,
+                fontSize: desktop ? 26 : 14,
+                lineHeight: 1,
+                height: desktop ? 62 : 34,
+                minWidth: desktop ? 184 : 0,
+                padding: desktop ? "0 36px" : "0 16px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const vSep = (h: number | string) => ({ width: 2, alignSelf: "stretch" as const, minHeight: h, background: `rgba(${CORAL}, 0.6)`, borderRadius: 1, flexShrink: 0 });
+
+export function AlmaMyRoleDesktop() {
+  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 38, lineHeight: "46px", color: INK };
+  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 31, lineHeight: "45px", color: INK, marginTop: 18 };
+  return (
+    <section data-name="My Role" className="relative shrink-0 w-full" style={{ backgroundImage: BG, marginBottom: -1 }}>
+      <div style={{ display: "flex", flexDirection: "column", padding: "134px 150px 120px" }}>
+        <Pill desktop />
+        <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK, whiteSpace: "nowrap" }}>
+          Leading the end-to-end design
+        </h2>
+
+        <div style={{ display: "flex", alignItems: "stretch", marginTop: 96 }}>
+          <div style={{ width: 300, flexShrink: 0 }}>
+            <p style={label}>Role</p>
+            <Lines lines={ROLE} style={value} />
+          </div>
+          <div style={{ ...vSep(160), margin: "0 64px" }} />
+          <div style={{ width: 300, flexShrink: 0 }}>
+            <p style={label}>Timeline</p>
+            <Lines lines={TIMELINE} style={value} />
+          </div>
+          <div style={{ ...vSep(160), margin: "0 72px 0 64px" }} />
+          <div>
+            <p style={label}>Stack</p>
+            <div style={{ marginTop: 22 }}>
+              <Tags desktop />
+            </div>
+          </div>
+        </div>
+
+        <div style={{ height: 2, background: `rgba(${CORAL}, 0.2)`, marginTop: 88 }} />
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 64 }}>
+          {PROCESS.map((stage, i) => (
+            <div key={stage.join(" ")} style={{ display: "contents" }}>
+              {i > 0 && <img src={arrow} alt="" aria-hidden="true" style={{ width: 52, height: "auto", flexShrink: 0 }} />}
+              <Lines lines={stage} style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: 50, lineHeight: "54px", letterSpacing: "-0.5px", color: INK, whiteSpace: "nowrap" }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AlmaMyRoleMobile() {
+  const label: React.CSSProperties = { margin: 0, fontFamily: POPPINS, fontWeight: 700, fontSize: 18, lineHeight: "24px", color: INK };
+  const value: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 400, fontSize: 16, lineHeight: "22px", color: INK, marginTop: 8 };
+  const stage: React.CSSProperties = { fontFamily: POPPINS, fontWeight: 700, fontSize: 22, lineHeight: "28px", color: INK, whiteSpace: "nowrap" };
+  return (
+    <section data-name="My Role" className="relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: BG, height: ALMA_MY_ROLE_MOBILE_HEIGHT + 1, marginBottom: -1 }}>
+      <div style={{ width: 324.755, margin: "0 auto", padding: "32px 0 0", display: "flex", flexDirection: "column" }}>
+        <Pill desktop={false} />
+        <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: INK }}>
+          Leading the end-to-end design
+        </h2>
+
+        <div style={{ display: "flex", alignItems: "stretch", marginTop: 28 }}>
+          <div style={{ flex: 1 }}>
+            <p style={label}>Role</p>
+            <Lines lines={ROLE} style={value} />
+          </div>
+          <div style={{ ...vSep(70), margin: "0 20px" }} />
+          <div style={{ flex: 1 }}>
+            <p style={label}>Timeline</p>
+            <Lines lines={TIMELINE} style={value} />
+          </div>
+        </div>
+
+        <div style={{ marginTop: 24 }}>
+          <p style={label}>Stack</p>
+          <div style={{ marginTop: 12 }}>
+            <Tags desktop={false} />
+          </div>
+        </div>
+
+        <div style={{ height: 1.5, background: `rgba(${CORAL}, 0.22)`, marginTop: 28 }} />
+
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10, marginTop: 24 }}>
+          {PROCESS.map((s, i) => (
+            <div key={s.join(" ")} style={{ display: "contents" }}>
+              {i > 0 && (
+                <img src={arrow} alt="" aria-hidden="true" style={{ width: 28, height: "auto", transform: "rotate(90deg)", margin: "8px 0 8px -4px" }} />
+              )}
+              <p style={{ margin: 0, ...stage }}>{s.join(" ")}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
