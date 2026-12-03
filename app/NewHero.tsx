@@ -200,9 +200,9 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
           }}
         >
           <HighlightMark delay={500}>Design</HighlightMark>
-          {"\nEngineer\nwith a\n"}
-          <HighlightMark delay={850}>development</HighlightMark>
-          {"\nbackground"}
+          {"\n"}
+          <HighlightMark delay={680}>Engineer</HighlightMark>
+          {"\nwith a\ndevelopment\nbackground"}
         </p>
 
       </div>

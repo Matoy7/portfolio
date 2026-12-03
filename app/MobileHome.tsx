@@ -334,8 +334,7 @@ function MobileHero() {
           margin: "16px 0 0",
         }}
       >
-        <HighlightMark delay={500} bleed={[0.04, 0.02]}>Design</HighlightMark> Engineer with a{" "}
-        <HighlightMark delay={850} bleed={[0.04, 0.02]}>development</HighlightMark> background
+        <HighlightMark delay={500} bleed={[0.04, 0.02]}>Design Engineer</HighlightMark> with a development background
       </h1>
 
       {/* Portrait card */}
@@ -747,7 +746,7 @@ function MobileFooter() {
               letterSpacing: "-0.6px",
             }}
           >
-            Let's <strong style={{ fontWeight: 800 }}><HighlightMark delay={400} bleed={[0.06, 0.04]} ink="#161616">build</HighlightMark></strong> something great together
+            Let's <strong style={{ fontWeight: 800 }}>build</strong> something great together
           </h2>
           <p style={{ fontWeight: 400, fontSize: "14px", color: "#9ca3af", margin: "14px 0 0" }}>
             Currently open to new opportunities.
@@ -757,7 +756,7 @@ function MobileFooter() {
             className="flex items-center justify-center gap-[8px] transition-transform duration-150 active:scale-95"
             style={{
               marginTop: "24px",
-              background: "#fefefe",
+              background: "#FFE54D",
               borderRadius: "999px",
               height: "52px",
               padding: "0 28px",

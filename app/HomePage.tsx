@@ -761,7 +761,7 @@ function SiteFooter() {
               <div className="text-[#f5f5f5] text-[44px] text-center tracking-[-0.88px] leading-[1.2]" style={{ fontWeight: 500 }}>
                 <p className="mb-0">
                   <span style={{ fontWeight: 500 }}>{"Let's "}</span>
-                  <span style={{ fontWeight: 800 }}><HighlightMark delay={400} bleed={[0.06, 0.04]} ink="#161616">build</HighlightMark></span>
+                  <span style={{ fontWeight: 800 }}>build</span>
                   <span style={{ fontWeight: 500 }}>{" something"}</span>
                 </p>
                 <p>great together</p>
@@ -779,7 +779,7 @@ function SiteFooter() {
             <Reveal delay={240}>
               <a
                 href="tel:0505795099"
-                className="relative group flex gap-[8px] items-center bg-[#fefefe] hover:bg-white px-[23.2px] py-[11.2px] rounded-[6px] transition-all duration-200 hover:shadow-[0_0_0_3px_rgba(255,255,255,0.15)] hover:-translate-y-[2px] active:scale-95 active:translate-y-0 cursor-pointer no-underline inline-flex"
+                className="relative group flex gap-[8px] items-center bg-[#FFE54D] hover:bg-[#FFE54D] px-[23.2px] py-[11.2px] rounded-[6px] transition-all duration-200 hover:shadow-[0_0_0_3px_rgba(255,255,255,0.15)] hover:-translate-y-[2px] active:scale-95 active:translate-y-0 cursor-pointer no-underline inline-flex"
               >
                 <span aria-hidden className="absolute inset-0 rounded-[6px] border-[1.2px] border-[rgba(255,255,255,0.25)] pointer-events-none" />
                 <FtrPhoneIcon />
