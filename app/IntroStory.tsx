@@ -249,7 +249,7 @@ export function ExpandingCard({
   }, [insetPct, radius, lift]);
 
   return (
-    <div ref={ref} style={{ background, position: "relative", willChange: "clip-path, transform" }}>
+    <div ref={ref} style={{ background, position: "relative", overflowX: "clip", willChange: "clip-path, transform" }}>
       {children}
     </div>
   );

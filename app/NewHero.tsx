@@ -205,6 +205,49 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
           {"\nwith a\ndevelopment\nbackground"}
         </p>
 
+        {/* Scroll indicator — vertical editorial label, thin line, slowly drifting arrow */}
+        <div
+          aria-hidden
+          className="absolute flex flex-col items-center"
+          style={{
+            right: "104px",
+            bottom: "84px",
+            gap: "18px",
+            color: "#161616",
+            opacity: mounted ? 1 : 0,
+            transition: reducedMotion ? "none" : `opacity 900ms ${EASE} 900ms`,
+          }}
+        >
+          <span
+            style={{
+              writingMode: "vertical-rl",
+              transform: "rotate(180deg)",
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 500,
+              fontSize: "12px",
+              letterSpacing: "3px",
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Scroll to explore
+          </span>
+          <span style={{ width: "1px", height: "72px", background: "#161616" }} />
+          <svg
+            width="12"
+            height="14"
+            viewBox="0 0 12 14"
+            fill="none"
+            className={reducedMotion ? undefined : "hero-scroll-arrow"}
+            style={{ marginTop: "-6px" }}
+          >
+            <path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" stroke="#161616" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <style>{`
+            @keyframes heroScrollArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+            .hero-scroll-arrow { animation: heroScrollArrow 2.8s ease-in-out infinite; }
+          `}</style>
+        </div>
       </div>
     </div>
   );
