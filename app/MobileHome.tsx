@@ -550,6 +550,7 @@ function MobileGlanceCard({
 }
 
 function MobileAtAGlance() {
+  const glanceLabelRef = useRef<HTMLParagraphElement>(null);
   const icon = (paths: string[], viewBox: string) => (
     <svg width="30" height="30" viewBox={viewBox} fill="none">
       {paths.map((d, i) => (
@@ -560,8 +561,9 @@ function MobileAtAGlance() {
 
   return (
     <section id="mobile-glance" className="w-full" style={{ marginTop: "72px" }}>
-      <Reveal className="w-full flex justify-center" style={{ marginBottom: "20px" } as React.CSSProperties}>
+      <Reveal className="w-full flex justify-center" style={{ marginBottom: "20px", position: "relative", zIndex: 2 } as React.CSSProperties}>
         <p
+          ref={glanceLabelRef}
           style={{
             fontFamily: "Inter, sans-serif",
             fontWeight: 600,
@@ -569,6 +571,7 @@ function MobileAtAGlance() {
             letterSpacing: "2.2px",
             textTransform: "uppercase",
             color: "#121111",
+            transition: "color 200ms ease",
           }}
         >
           At a Glance
@@ -577,7 +580,7 @@ function MobileAtAGlance() {
 
       <Reveal className="w-full bg-[#161616]" style={{ borderRadius: "0px" } as React.CSSProperties}>
         {/* Light-to-dark transition: curved top edge, swells in on scroll */}
-        <CurvedTop variant="mobile" />
+        <CurvedTop variant="mobile" label={glanceLabelRef} />
         <div className="divide-y" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
           <div style={{ borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
             <MobileGlanceCard
@@ -739,7 +742,7 @@ function MobileFooter() {
 
   return (
     <div className="w-full bg-[#0f0f0f]" style={{ marginTop: "64px" }}>
-      <footer id="mobile-contact" className="bg-[#161616]" style={{ borderRadius: "32px 32px 0 0", fontFamily: "Inter, sans-serif" }}>
+      <footer id="mobile-contact" className="bg-[#161616]" style={{ fontFamily: "Inter, sans-serif" }}>
         {/* Light-to-dark transition: curved top edge, swells in on scroll */}
         <CurvedTop variant="mobile" />
         <Reveal className="flex flex-col items-center text-center" style={{ padding: "56px 24px 40px" } as React.CSSProperties}>

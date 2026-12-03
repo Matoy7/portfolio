@@ -424,6 +424,7 @@ function AtAGlanceSection() {
   const [designHeight, setDesignHeight] = useState<number | null>(null);
   const glanceContentRef = useRef<HTMLDivElement>(null);
   const [boxRef, dividersVisible] = useInViewOnce<HTMLDivElement>(0.3);
+  const glanceLabelRef = useRef<HTMLParagraphElement>(null);
 
   // Measure the card's natural (unscaled) height once — it's fixed regardless
   // of viewport since every value inside it is a fixed pixel value.
@@ -440,7 +441,7 @@ function AtAGlanceSection() {
     <section id="at-a-glance" className="w-full flex flex-col items-center" style={{ marginTop: 96 * upscale }}>
       <Reveal className="w-full flex flex-col items-center" style={{ gap: 24 * upscale }}>
         {/* Eyebrow label — design size up to 1512px, then grows with the page */}
-        <p style={{ zoom: upscale }} className="font-['Inter',sans-serif] font-semibold leading-[29.01px] not-italic text-[#121111] text-[22px] tracking-[5.8019px] uppercase whitespace-nowrap">
+        <p ref={glanceLabelRef} style={{ zoom: upscale, position: "relative", zIndex: 2, transition: "color 200ms ease" }} className="font-['Inter',sans-serif] font-semibold leading-[29.01px] not-italic text-[#121111] text-[22px] tracking-[5.8019px] uppercase whitespace-nowrap">
           At a Glance
         </p>
 
@@ -451,7 +452,7 @@ function AtAGlanceSection() {
           style={{ height: designHeight !== null ? `${designHeight * scale}px` : undefined }}
         >
           {/* Light-to-dark transition: curved top edge, swells in on scroll */}
-          <CurvedTop variant="desktop" />
+          <CurvedTop variant="desktop" label={glanceLabelRef} />
           {/* Black stats card — always rendered at its fixed native design
               width (1512.02px) with every padding/font/icon/border untouched,
               then scaled down as a single unit and centered within the
@@ -733,7 +734,7 @@ function SiteFooter() {
     <div className="w-full bg-[#0f0f0f] flex items-end" style={{ marginTop: "96px", zoom: upscale }}>
       <footer
         id="contact"
-        className="bg-[#161616] rounded-tl-[50px] rounded-tr-[50px] w-full flex flex-col items-start"
+        className="bg-[#161616] w-full flex flex-col items-start"
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
         {/* Light-to-dark transition: curved top edge, swells in on scroll */}
