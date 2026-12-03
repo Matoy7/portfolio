@@ -17,7 +17,7 @@ import { PulseKpiDrawer } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawer } from "@/app/PulseRevenueDrawer";
 import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
 import { PulseKeyInsightsDesktop } from "@/app/PulseKeyInsights";
-import { PulseInterviewsDesktop } from "@/app/PulseInterviews";
+import { PulseInterviewsDesktop, INTERVIEWS_DESKTOP_HEIGHT, INTERVIEWS_DESKTOP_ORIGINAL_HEIGHT } from "@/app/PulseInterviews";
 import { PulseHeroShowcase } from "@/app/PulseHero";
 
 function Hero() {
@@ -11122,7 +11122,7 @@ function Frame20() {
 
 function Frame21() {
   return (
-    <div className="absolute h-[791px] left-0 top-[14362px] w-[1920px]">
+    <div className="absolute h-[791px] left-0 w-[1920px]" style={{ top: 14362 - (INTERVIEWS_DESKTOP_ORIGINAL_HEIGHT - INTERVIEWS_DESKTOP_HEIGHT) }}>
       <div className="absolute h-[791px] left-0 top-0 w-[1920px]" data-name="image 30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="" className="absolute h-[136.66%] left-[-0.02%] max-w-none top-[-20.23%] w-[100.04%]" src={imgImage30} />

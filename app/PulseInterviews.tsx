@@ -30,13 +30,15 @@ function Headline({ size, line }: { size: number; line: number }) {
 }
 
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
-export const INTERVIEWS_DESKTOP_HEIGHT = 1079; // unchanged, so the desktop thank-you offset stays exact
+export const INTERVIEWS_DESKTOP_HEIGHT = 810;
+/** The section's original height; the absolutely placed thank-you block was laid out against it. */
+export const INTERVIEWS_DESKTOP_ORIGINAL_HEIGHT = 1079;
 
 export function PulseInterviewsDesktop() {
   return (
     <section data-name="User Interviews" style={{ position: "relative", flexShrink: 0, width: "100%", height: INTERVIEWS_DESKTOP_HEIGHT, background: C.dark, overflow: "hidden", fontFamily: FONT }}>
-      {/* the original portrait, full-bleed on the right (its left side is already the dark backdrop) */}
-      <img src={portrait} alt="Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "right center", pointerEvents: "none" }} />
+      {/* the original portrait, full-bleed on the right, anchored at the top and cropped below the mug */}
+      <img src={portrait} alt="Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "right top", pointerEvents: "none" }} />
 
       <div style={{ position: "absolute", left: 153.68, top: 112, width: 800 }}>
         <PulseLabel number={PULSE_SECTION.persona} text="User Interviews" desktop dark />
