@@ -20,7 +20,8 @@ import { SHAPE, END_ABOVE_TOP, CATCH_UP, boxHeight, domePath, easeInOutCubic } f
  * the curves are drawn in a pointer-transparent overlay positioned on them.
  */
 
-const PURPLE = "rgb(12, 4, 37)";
+let PURPLE = "rgb(12, 4, 37)"; // the case study's dark colour (set per page)
+let SKIP_IMAGE_EDGES = false; // per page: no curve where the light side is an image
 const PEAK = 3;
 const CLEAR = 10; // px kept free between a hump and the content above it
 
@@ -54,6 +55,14 @@ function colorAt(root: Element, x: number, y: number): { color: string; found: b
   });
   if (best) return { color: (best as { color: string }).color, found: true };
   return { color: bgOf(root), found: y >= root.getBoundingClientRect().top && y <= root.getBoundingClientRect().bottom };
+}
+
+/** True if a large image (not an icon) covers the page point. */
+function imageAt(root: Element, x: number, y: number) {
+  return Array.from(root.querySelectorAll("img, picture, canvas, video")).some((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 200 && r.height > 120 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  });
 }
 
 /** Lowest bottom of real content (text, images, svg) above `y` within [x0, x1]. */
@@ -96,7 +105,9 @@ function findBoundaries(root: HTMLElement, variant: "desktop" | "mobile"): Bound
     // light below → light hump rising from the light block's top into the purple
     const belowC = colorAt(root, r.left + r.width / 2, r.bottom + 4);
     const below = belowC.color;
-    if (belowC.found && !isPurple(below)) {
+    // Only where the light side is a flat colour: if it's painted by an image
+    // (a picture/illustrated background), one-colour curve would leave a seam.
+    if (belowC.found && !isPurple(below) && !(SKIP_IMAGE_EDGES && (imageAt(root, r.left + r.width / 2, r.bottom + 4) || imageAt(root, r.left + 8, r.bottom + 4)))) {
       const cb = contentBottomAbove(b, r.bottom, x0, x1, document.createElement("i"));
       out.push({ el: b, edge: "bottom", color: below, left: r.left, width: r.width, maxH: Math.min(base * PEAK, r.bottom - cb - CLEAR) });
     }
@@ -174,14 +185,20 @@ function Hump({ b, variant }: { b: Boundary; variant: "desktop" | "mobile" }) {
   );
 }
 
-export default function PulseCurves() {
+export default function PulseCurves({
+  dark = "rgb(12, 4, 37)",
+  rootSelector = '[data-name="Desktop"], [data-name="Mobile"]',
+  skipImageEdges = false,
+}: { dark?: string; rootSelector?: string; skipImageEdges?: boolean } = {}) {
+  PURPLE = dark;
+  SKIP_IMAGE_EDGES = skipImageEdges;
   const [list, setList] = useState<{ variant: "desktop" | "mobile"; bounds: Boundary[] }>({ variant: "desktop", bounds: [] });
 
   useEffect(() => {
     let alive = true;
     const measure = () => {
       if (!alive) return;
-      const root = document.querySelector<HTMLElement>('[data-name="Desktop"], [data-name="Mobile"]');
+      const root = document.querySelector<HTMLElement>(rootSelector);
       if (!root) return;
       const variant = window.innerWidth < 1024 ? "mobile" : "desktop";
       const bounds = findBoundaries(root, variant);
@@ -207,7 +224,7 @@ export default function PulseCurves() {
       window.clearTimeout(rt);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [rootSelector]);
 
   return createPortal(
     <div aria-hidden style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 0, overflow: "visible", zIndex: 5, pointerEvents: "none" }}>
