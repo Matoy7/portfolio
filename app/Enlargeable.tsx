@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { DRAWER_DURATION, DRAWER_EASE } from "./PulseDrawer";
+import { pauseSmoothScroll, resumeSmoothScroll } from "./smoothScroll";
 
 /**
  * Tap / click to enlarge for the Pulse case study visuals (desktop + mobile).
@@ -61,9 +62,11 @@ export function useLightbox(label: string, render: (w: number, h: number) => Rea
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    pauseSmoothScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      resumeSmoothScroll();
     };
   }, [phase, close]);
 

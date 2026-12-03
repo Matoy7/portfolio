@@ -1,6 +1,7 @@
 import { useEffect, useState, lazy, Suspense } from "react";
 import HomePage from "./HomePage";
 import PixelPerfectInvite from "./PixelPerfectInvite";
+import { haltSmoothScroll } from "./smoothScroll";
 
 // Lazy-load case studies — massive win: initial page load doesn't ship 200MB of
 // Alma/Curio/Pulse assets. Each page (and all its images) is fetched only when
@@ -29,6 +30,7 @@ export default function App() {
 
   // Scroll to top whenever the page changes.
   useEffect(() => {
+    haltSmoothScroll();
     window.scrollTo(0, 0);
   }, [route]);
 

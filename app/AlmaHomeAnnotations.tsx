@@ -16,6 +16,7 @@
  * prefers-reduced-motion: all annotations are shown and nothing is locked.
  */
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { haltSmoothScroll } from "./smoothScroll";
 
 export const HOME_ANNOTATION_COUNT = 4;
 const STEP_COOLDOWN = 420; // ms between two steps
@@ -73,6 +74,7 @@ export function useHomeAnnotationSteps(ref: RefObject<HTMLElement | null>) {
       snapping = true;
       window.clearTimeout(snapTimer);
       const far = Math.abs(window.scrollY - y) > 6;
+      haltSmoothScroll(); // stop any smooth-scroll glide so it can't drag the page past the pin
       window.scrollTo({ top: y, behavior: far ? "smooth" : "auto" });
       snapTimer = window.setTimeout(() => {
         snapping = false;
@@ -98,7 +100,10 @@ export function useHomeAnnotationSteps(ref: RefObject<HTMLElement | null>) {
         snapTo(p); // arrive first; the next gesture reveals
         return "snap";
       }
-      if (off > 1) window.scrollTo({ top: p, behavior: "auto" }); // settle a few px silently
+      if (off > 1) {
+        haltSmoothScroll();
+        window.scrollTo({ top: p, behavior: "auto" }); // settle a few px silently
+      }
       const now = performance.now();
       if (newGesture && now - lastStepAt > STEP_COOLDOWN) {
         lastStepAt = now;
@@ -191,15 +196,17 @@ export function useHomeAnnotationSteps(ref: RefObject<HTMLElement | null>) {
     // Landing below the section (reload / deep link): show everything.
     if (window.scrollY > pinY() + 1) set(N);
 
-    window.addEventListener("wheel", onWheel, { passive: false });
+    // Capture phase: runs before the site's smooth scrolling, which then leaves
+    // any event claimed here (preventDefault) alone.
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchmove", onTouchMove, { capture: true });
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("scroll", onScroll);
       window.clearTimeout(snapTimer);
