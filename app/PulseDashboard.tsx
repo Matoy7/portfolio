@@ -124,13 +124,13 @@ export function PulseDashboardDesktop() {
       <div style={abs({ left: 153.68, top: 112 })}>
         <Label desktop />
       </div>
-      <div style={abs({ left: 0, right: 0, top: 176 })}>
-        <Headline size={66} line={74} tracking={-2.4} />
+      <div style={abs({ left: 0, right: 0, top: 202 })}>
+        <Headline size={92} line={100} tracking={-3.4326} />
       </div>
-      <div style={abs({ left: 0, right: 0, top: 286 })}>
+      <div style={abs({ left: 0, right: 0, top: 326 })}>
         <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.62} />
       </div>
-      <div style={abs({ left: (1920 - DEVICE_W) / 2, top: 364 })}>
+      <div style={abs({ left: (1920 - DEVICE_W) / 2, top: 404 })}>
         {/* click / tap to enlarge (shows the current light/dark mode) */}
         <Enlargeable label="Pulse dashboard" render={(w) => <Device dark={dark} width={w} />}>
           <Device dark={dark} width={DEVICE_W} />
@@ -153,7 +153,7 @@ export function PulseDashboardMobile() {
           <Label desktop={false} />
         </div>
         <div style={{ marginTop: 18, padding: "0 16px" }}>
-          <Headline size={22} line={28} tracking={-0.6} />
+          <Headline size={28} line={34} tracking={-1} />
         </div>
         <div style={{ marginTop: 18 }}>
           <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.32} labelSize={13} />

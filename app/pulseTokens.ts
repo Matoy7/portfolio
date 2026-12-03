@@ -26,7 +26,6 @@
  * TYPE (Inter)                 desktop (1920 artboard)        mobile (375 artboard)
  *   display (editorial lists)  92 / 100 / 800 / -0.037em      24 / 29 / 800 / -1px
  *   h2  section heading        92 / 100 / 800 / -0.037em      28 / 34 / 800 / -1px
- *   h2-compact (07 Dashboard)  66 / 74  / 800 / -0.036em      22 / 28 / 800 / -0.6px
  *   card title                 36 / 44  / 700 / -0.03em       18–24 / 1.2 / 700
  *   body                       28 / 48.4 / 400 / +0.28px      16 / 22–24 / 400
  *   body emphasis              700                            700
