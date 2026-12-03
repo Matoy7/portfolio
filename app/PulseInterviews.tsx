@@ -5,23 +5,18 @@ import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
 /**
  * Pulse case study — "05 / User Interviews" (desktop + mobile).
  *
- * The research is the story: "15 Interviews. Real Insights." leads, the
- * research line sits under it, and Daniel's quote follows as a smaller,
- * supporting human voice. Daniel's original portrait (unaltered asset) fills
+ * The research is the story: "15 Interviews. Real Insights." leads and the
+ * research line sits under it. The original portrait (unaltered asset) fills
  * the right side on desktop and gets its own block on mobile, so text never
- * sits on his face. All text is live HTML.
+ * sits on the face. All text is live HTML.
  */
 
 export const INTERVIEWS_HEADLINE = { number: "15", line1: " Interviews.", line2: "Real Insights." };
 export const INTERVIEWS_TEXT = "I interviewed 15 Product Managers in the gaming industry to understand their biggest challenges, frustrations, and needs firsthand.";
-export const PERSONA_QUOTE: [string, string, string] = ["I can see the numbers.", "Understanding what they mean", "is the hard part."];
-export const PERSONA_NAME = "Daniel Cohen";
-export const PERSONA_ROLE = "34 • Product Manager at Nova Arena Studios";
 
 const C = PULSE.color;
 const FONT = PULSE.font;
 const MUTED_WHITE = "rgba(255,255,255,0.86)";
-const QUOTE_MARK = "rgba(123,92,246,0.25)"; // the oversized “ — kept subtle, as before
 
 function Headline({ size, line }: { size: number; line: number }) {
   return (
@@ -34,38 +29,14 @@ function Headline({ size, line }: { size: number; line: number }) {
   );
 }
 
-function Quote({ desktop }: { desktop: boolean }) {
-  const d = desktop;
-  return (
-    <figure style={{ margin: 0, display: "flex", alignItems: "flex-start" }}>
-      <span aria-hidden style={{ width: d ? 115 : 46, marginRight: d ? 36 : 18, flexShrink: 0, fontFamily: "Georgia, serif", fontWeight: 700, fontSize: d ? 232 : 92, lineHeight: d ? "150px" : "60px", height: d ? 96 : 40, overflow: "visible", color: QUOTE_MARK, letterSpacing: d ? "-10px" : "-4px" }}>
-        “
-      </span>
-      <div>
-        <blockquote style={{ margin: 0, fontSize: d ? 30 : 18, lineHeight: d ? "40px" : "24px", fontWeight: 700, letterSpacing: d ? "-0.3px" : "-0.2px", color: C.onDark }}>
-          {PERSONA_QUOTE[0]}
-          {d ? <br /> : " "}
-          <span style={{ color: C.accentOnDark }}>{PERSONA_QUOTE[1]}</span>
-          {d ? <br /> : " "}
-          {PERSONA_QUOTE[2]}
-        </blockquote>
-        <figcaption>
-          <p style={{ margin: d ? "36px 0 0" : "20px 0 0", fontSize: d ? 26 : 16, lineHeight: 1.3, fontWeight: 700, color: C.onDark }}>{PERSONA_NAME}</p>
-          <p style={{ margin: d ? "8px 0 0" : "4px 0 0", fontSize: d ? 19 : 13, lineHeight: 1.4, color: MUTED_WHITE }}>{PERSONA_ROLE}</p>
-        </figcaption>
-      </div>
-    </figure>
-  );
-}
-
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
 export const INTERVIEWS_DESKTOP_HEIGHT = 1079; // unchanged, so the desktop thank-you offset stays exact
 
 export function PulseInterviewsDesktop() {
   return (
     <section data-name="User Interviews" style={{ position: "relative", flexShrink: 0, width: "100%", height: INTERVIEWS_DESKTOP_HEIGHT, background: C.dark, overflow: "hidden", fontFamily: FONT }}>
-      {/* Daniel's original portrait, full-bleed on the right (its left side is already the dark backdrop) */}
-      <img src={portrait} alt="Daniel Cohen, Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "right center", pointerEvents: "none" }} />
+      {/* the original portrait, full-bleed on the right (its left side is already the dark backdrop) */}
+      <img src={portrait} alt="Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "right center", pointerEvents: "none" }} />
 
       <div style={{ position: "absolute", left: 153.68, top: 112, width: 800 }}>
         <PulseLabel number={PULSE_SECTION.persona} text="User Interviews" desktop dark />
@@ -73,9 +44,6 @@ export function PulseInterviewsDesktop() {
           <Headline size={110} line={102} />
         </div>
         <p style={{ margin: "30px 0 0", maxWidth: 760, fontSize: 31, lineHeight: "44px", fontWeight: 400, letterSpacing: "0.1px", color: MUTED_WHITE }}>{INTERVIEWS_TEXT}</p>
-        <div style={{ marginTop: 76 }}>
-          <Quote desktop />
-        </div>
       </div>
     </section>
   );
@@ -99,11 +67,7 @@ export function PulseInterviewsMobile() {
 
       {/* portrait as its own block (no text over it), fading into the section */}
       <div style={{ position: "relative", height: 300, marginTop: 40 }}>
-        <img src={portrait} alt="Daniel Cohen, Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "76% 30%", pointerEvents: "none", WebkitMaskImage: PORTRAIT_FADE, maskImage: PORTRAIT_FADE }} />
-      </div>
-
-      <div style={{ padding: "8px 24px 64px" }}>
-        <Quote desktop={false} />
+        <img src={portrait} alt="Product Manager" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", objectFit: "cover", objectPosition: "76% 30%", pointerEvents: "none", WebkitMaskImage: PORTRAIT_FADE, maskImage: PORTRAIT_FADE }} />
       </div>
     </section>
   );
