@@ -8,7 +8,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
  *
  * - Placed as the first child of a dark section. Zero-height wrapper, the SVG
  *   hangs above the section's top edge → no layout change.
- * - Scroll-scrubbed: height scale goes from a small resting arc to a tall dome
+ * - Scroll-scrubbed: height goes from a small resting arc to a tall dome
  *   while the section travels from the bottom of the viewport to past the top.
  *   power3.inOut timing (as in the reference) keeps it modest while the light
  *   content above is still on screen and lets it grow big as that leaves.
@@ -36,6 +36,21 @@ const END_ABOVE_TOP = 0.5;
 const CATCH_UP = 0.14;
 const COVERED_LABEL = "#9ca3af";
 
+/** Fixed SVG box height: tall enough for the dome at its peak (+1px overlap). */
+const boxHeight = (base: number, peak: number) => Math.ceil(base * peak) + 2;
+
+/**
+ * Elliptical cap of height h sitting on the bottom of a box of height boxH
+ * (viewBox x 0–1000, y in px). The ellipse is 120% of the width (rx = 600), so
+ * at the screen edges it is already ~55% of h up and it peaks in the middle.
+ */
+function domePath(boxH: number, h: number) {
+  const bottom = boxH - 1;
+  if (h < 0.5) return "";
+  const edgeY = (bottom - h * 0.5528).toFixed(2);
+  return `M0 ${boxH} L0 ${edgeY} A600 ${h.toFixed(2)} 0 0 1 1000 ${edgeY} L1000 ${boxH} Z`;
+}
+
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function CurvedTop({
@@ -49,8 +64,12 @@ export default function CurvedTop({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
   const shape = SHAPE[variant];
   const [base, setBase] = useState(shape.min);
+  const baseRef = useRef(base);
+  baseRef.current = base;
+  const scaleRef = useRef(shape.rest);
 
   // Hump size from the element's own (local, un-zoomed) width.
   useLayoutEffect(() => {
@@ -66,9 +85,14 @@ export default function CurvedTop({
   useEffect(() => {
     const el = wrapRef.current;
     const svg = svgRef.current;
-    if (!el || !svg) return;
+    const path = pathRef.current;
+    if (!el || !svg || !path) return;
+    // The SVG box never changes size (no layout shift); only the path is
+    // redrawn at the current height, so the edge stays crisp at every frame.
+    const boxH = boxHeight(baseRef.current, shape.peak);
     const setScale = (s: number) => {
-      svg.style.transform = `scaleY(${s.toFixed(4)})`;
+      scaleRef.current = s;
+      path.setAttribute("d", domePath(boxH, baseRef.current * s));
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setScale(shape.rest);
@@ -98,7 +122,7 @@ export default function CurvedTop({
       setScale(current);
 
       if (labelEl) {
-        const apex = svg.getBoundingClientRect().top;
+        const apex = svg.getBoundingClientRect().bottom - 1 - baseRef.current * current;
         const lr = labelEl.getBoundingClientRect();
         const now = apex < lr.top + lr.height / 2;
         if (now !== covered) {
@@ -120,12 +144,9 @@ export default function CurvedTop({
       window.removeEventListener("resize", kick);
       if (labelEl) labelEl.style.color = labelColor;
     };
-  }, [shape, label]);
+  }, [shape, label, base]);
 
-  // Elliptical cap: an ellipse 120% of the width (rx = 600 of 1000), so at the
-  // screen edges it is already ~45% up and it peaks in the middle.
-  const edge = 44.7;
-  const d = `M0 101 L0 ${edge} A600 100 0 0 1 1000 ${edge} L1000 101 Z`;
+  const boxH = boxHeight(base, shape.peak);
 
   return (
     <div
@@ -135,22 +156,18 @@ export default function CurvedTop({
     >
       <svg
         ref={svgRef}
-        viewBox="0 0 1000 100"
+        viewBox={`0 0 1000 ${boxH}`}
         preserveAspectRatio="none"
         style={{
           position: "absolute",
           left: 0,
           bottom: -1,
           width: "100%",
-          height: base + 1,
+          height: boxH,
           display: "block",
-          overflow: "visible",
-          transformOrigin: "50% 100%",
-          transform: `scaleY(${shape.rest})`,
-          willChange: "transform",
         }}
       >
-        <path d={d} fill={color} />
+        <path ref={pathRef} d={domePath(boxH, base * scaleRef.current)} fill={color} />
       </svg>
     </div>
   );

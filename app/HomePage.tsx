@@ -4,6 +4,7 @@ import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewpo
 import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
 import CurvedTop from "./CurvedTop";
+import FooterCurve from "./FooterCurve";
 import imgHero from "@/imports/Frame11/376b4ff69c76e4c7548a2d9016b80b772b65dbee.png";
 import imgHeroDashboard from "@/imports/Frame11/hero_dashboard.png";
 import imgHeroCurio from "@/imports/Frame11/hero_curio.png";
@@ -737,8 +738,9 @@ function SiteFooter() {
         className="bg-[#161616] w-full flex flex-col items-start"
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
-        {/* Light-to-dark transition: curved top edge, swells in on scroll */}
-        <CurvedTop variant="desktop" />
+        {/* Light-to-dark transition: the light page hangs into the footer as a
+            curved edge with a soft shadow, and flattens as you scroll to the end */}
+        <FooterCurve variant="desktop" />
 
         {/* Top section – eyebrow + heading + CTA */}
         <div className="w-full flex flex-col items-center pb-[48px] pt-[64px] px-6">
