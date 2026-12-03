@@ -199,9 +199,8 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
             transition: reducedMotion ? "none" : `opacity 750ms ${EASE} 80ms, transform 750ms ${EASE} 80ms`,
           }}
         >
-          {"A product\n"}
-          <HighlightMark delay={500}>designer</HighlightMark>
-          {"\nwith a\n"}
+          <HighlightMark delay={500}>Design</HighlightMark>
+          {"\nEngineer\nwith a\n"}
           <HighlightMark delay={850}>development</HighlightMark>
           {"\nbackground"}
         </p>

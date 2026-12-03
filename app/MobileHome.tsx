@@ -334,7 +334,7 @@ function MobileHero() {
           margin: "16px 0 0",
         }}
       >
-        A product <HighlightMark delay={500} bleed={[0.04, 0.02]}>designer</HighlightMark> with a{" "}
+        <HighlightMark delay={500} bleed={[0.04, 0.02]}>Design</HighlightMark> Engineer with a{" "}
         <HighlightMark delay={850} bleed={[0.04, 0.02]}>development</HighlightMark> background
       </h1>
 
