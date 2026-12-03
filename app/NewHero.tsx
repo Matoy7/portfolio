@@ -205,14 +205,13 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
           {"\nwith a\ndevelopment\nbackground"}
         </p>
 
-        {/* Scroll indicator — vertical editorial label, thin line, slowly drifting arrow */}
+        {/* Scroll indicator — vertical editorial label, thin line, double chevron with a soft pulse */}
         <div
           aria-hidden
           className="absolute flex flex-col items-center"
           style={{
-            right: "104px",
-            bottom: "84px",
-            gap: "18px",
+            right: "84px",
+            top: "204px",
             color: "#161616",
             opacity: mounted ? 1 : 0,
             transition: reducedMotion ? "none" : `opacity 900ms ${EASE} 900ms`,
@@ -224,28 +223,32 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
               transform: "rotate(180deg)",
               fontFamily: "Inter, sans-serif",
               fontWeight: 500,
-              fontSize: "12px",
-              letterSpacing: "3px",
+              fontSize: "14px",
+              letterSpacing: "3.2px",
               textTransform: "uppercase",
               whiteSpace: "nowrap",
             }}
           >
             Scroll to explore
           </span>
-          <span style={{ width: "1px", height: "72px", background: "#161616" }} />
+          <span style={{ width: "1.5px", height: "94px", background: "#161616", marginTop: "22px" }} />
           <svg
-            width="12"
-            height="14"
-            viewBox="0 0 12 14"
+            width="32"
+            height="26"
+            viewBox="0 0 32 26"
             fill="none"
-            className={reducedMotion ? undefined : "hero-scroll-arrow"}
-            style={{ marginTop: "-6px" }}
+            className={reducedMotion ? undefined : "hero-scroll-chevrons"}
+            style={{ marginTop: "12px" }}
           >
-            <path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" stroke="#161616" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M3 3l13 9 13-9" stroke="#161616" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M3 13l13 9 13-9" stroke="#161616" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <style>{`
-            @keyframes heroScrollArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-            .hero-scroll-arrow { animation: heroScrollArrow 2.8s ease-in-out infinite; }
+            @keyframes heroScrollPulse {
+              0%, 100% { transform: translateY(0); opacity: 1; }
+              50% { transform: translateY(6px); opacity: 0.35; }
+            }
+            .hero-scroll-chevrons { animation: heroScrollPulse 2.2s ease-in-out infinite; }
           `}</style>
         </div>
       </div>
