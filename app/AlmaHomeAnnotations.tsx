@@ -51,7 +51,12 @@ export function useHomeAnnotationSteps(ref: RefObject<HTMLElement | null>) {
     const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
     const pinY = () => {
       const r = el.getBoundingClientRect();
-      const y = window.scrollY + r.top + r.height / 2 - window.innerHeight / 2;
+      // Ignore the section's own entrance slide (a translateY on the element while it
+      // fades in): pin to where it will rest, not where it is mid-animation.
+      const t = getComputedStyle(el).transform;
+      const scale = el.offsetHeight ? r.height / el.offsetHeight : 1;
+      const ty = t && t !== "none" ? new DOMMatrixReadOnly(t).m42 * scale : 0;
+      const y = window.scrollY + r.top - ty + r.height / 2 - window.innerHeight / 2;
       return Math.max(0, Math.min(maxScroll(), Math.round(y)));
     };
     const active = () => el.getClientRects().length > 0; // mounted & displayed
