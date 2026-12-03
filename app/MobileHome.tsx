@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import HighlightMark from "./HighlightMark";
+import CurvedTop from "./CurvedTop";
 import mobilePortrait from "@/imports/mobile-portrait.png";
 import imgPulseCard from "@/imports/Frame13/b408d64d475512d56275485cd8a85bf540ac8e83.png";
 import imgAlmaCard from "@/imports/Frame13/fde8b98f3f8528432f9f6c69d09f5bccf388e844.png";
@@ -575,6 +576,8 @@ function MobileAtAGlance() {
       </Reveal>
 
       <Reveal className="w-full bg-[#161616]" style={{ borderRadius: "0px" } as React.CSSProperties}>
+        {/* Light-to-dark transition: curved top edge, swells in on scroll */}
+        <CurvedTop variant="mobile" />
         <div className="divide-y" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
           <div style={{ borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
             <MobileGlanceCard
@@ -737,6 +740,8 @@ function MobileFooter() {
   return (
     <div className="w-full bg-[#0f0f0f]" style={{ marginTop: "64px" }}>
       <footer id="mobile-contact" className="bg-[#161616]" style={{ borderRadius: "32px 32px 0 0", fontFamily: "Inter, sans-serif" }}>
+        {/* Light-to-dark transition: curved top edge, swells in on scroll */}
+        <CurvedTop variant="mobile" />
         <Reveal className="flex flex-col items-center text-center" style={{ padding: "56px 24px 40px" } as React.CSSProperties}>
           <p style={{ fontWeight: 600, fontSize: "12px", letterSpacing: "2.4px", textTransform: "uppercase", color: "#9ca3af" }}>
             Let's Connect

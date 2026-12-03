@@ -3,6 +3,7 @@ import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
 import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
+import CurvedTop from "./CurvedTop";
 import imgHero from "@/imports/Frame11/376b4ff69c76e4c7548a2d9016b80b772b65dbee.png";
 import imgHeroDashboard from "@/imports/Frame11/hero_dashboard.png";
 import imgHeroCurio from "@/imports/Frame11/hero_curio.png";
@@ -449,6 +450,8 @@ function AtAGlanceSection() {
           className="relative w-full bg-[#161616]"
           style={{ height: designHeight !== null ? `${designHeight * scale}px` : undefined }}
         >
+          {/* Light-to-dark transition: curved top edge, swells in on scroll */}
+          <CurvedTop variant="desktop" />
           {/* Black stats card — always rendered at its fixed native design
               width (1512.02px) with every padding/font/icon/border untouched,
               then scaled down as a single unit and centered within the
@@ -733,6 +736,9 @@ function SiteFooter() {
         className="bg-[#161616] rounded-tl-[50px] rounded-tr-[50px] w-full flex flex-col items-start"
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
+        {/* Light-to-dark transition: curved top edge, swells in on scroll */}
+        <CurvedTop variant="desktop" />
+
         {/* Top section – eyebrow + heading + CTA */}
         <div className="w-full flex flex-col items-center pb-[48px] pt-[64px] px-6">
           <div className="flex flex-col gap-[20px] items-center">
