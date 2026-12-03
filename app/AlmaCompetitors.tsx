@@ -11,6 +11,7 @@
  *
  * No divider lines (case-study rule). Content is exactly what Yotam supplied.
  */
+import Mark from "./Mark";
 import AlmaCarousel from "./AlmaCarousel";
 import { CASE_STUDY_THEME } from "./caseStudies";
 import { AlmaPill, ALMA_PILL, ALMA_BODY } from "./AlmaPill";
@@ -28,6 +29,8 @@ const LOGOS = import.meta.glob("@/imports/AlmaCompetitors/*.{png,svg,webp,jpg}",
 const logo = (key: string) => Object.entries(LOGOS).find(([p]) => p.split("/").pop()!.split(".")[0].toLowerCase() === `alma-competitor-${key}`)?.[1];
 
 const HEADLINE = ["A Crowded Space", "With a Clear Gap"];
+const TITLE_MARK = "#cb654a"; // Alma's title-emphasis coral (as in "menu", "barcode", "Search & fix")
+
 const SUPPORT =
   "I mapped the main apps that help pregnant women check food safety and make informed choices, to understand common patterns, strengths, and opportunities for Alma.";
 const APPS = [
@@ -102,7 +105,7 @@ export function AlmaCompetitorsDesktop() {
           <AlmaPill label="Competitor Research" desktop />
           <h2 style={{ margin: `${ALMA_PILL.gapDesktop}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: INK }}>
             {HEADLINE.map((l) => (
-              <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
+              <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}><Mark text={l} word="Crowded" color={TITLE_MARK} /></span>
             ))}
           </h2>
           <p style={{ margin: "40px 0 0", maxWidth: 830, ...ALMA_BODY.desktop }}>{SUPPORT}</p>
@@ -128,7 +131,7 @@ export function AlmaCompetitorsMobile() {
         <AlmaPill label="Competitor Research" desktop={false} />
         <h2 style={{ margin: `${ALMA_PILL.gapMobile}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 30, lineHeight: "34px", color: INK }}>
           {HEADLINE.map((l) => (
-            <span key={l} style={{ display: "block" }}>{l}</span>
+            <span key={l} style={{ display: "block" }}><Mark text={l} word="Crowded" color={TITLE_MARK} /></span>
           ))}
         </h2>
         <p style={{ margin: "16px 0 0", ...ALMA_BODY.mobile }}>{SUPPORT}</p>

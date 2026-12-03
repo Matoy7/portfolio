@@ -33,7 +33,7 @@ export const ALMA_ONBOARDING_MOBILE_HEIGHT = 690;
 /** Height of the section this replaces on the mobile artboard. */
 export const ALMA_ONBOARDING_OLD_MOBILE_HEIGHT = 607.031;
 
-const accent: CSSProperties = { color: CORAL, fontStyle: "italic" };
+const accent: CSSProperties = { color: CORAL };
 
 function Background({ position }: { position: string }) {
   return (

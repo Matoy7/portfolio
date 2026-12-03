@@ -144,7 +144,7 @@ function OurSolutionHeader() {
 function OurSolutionContent() {
   return (
     <div className="[word-break:break-word] h-[318px] not-italic relative shrink-0 w-full" style={{ color: ALMA_DARK.body }} data-name="Our solution content">
-      <p className="absolute font-['Sura',sans-serif] font-bold leading-[85px] left-0 text-[92px] top-0 w-[1617px] whitespace-nowrap" style={{ color: ALMA_DARK.head }}>Alma gives pregnant women clear<br />instant answers they can actually trust</p>
+      <p className="absolute font-['Sura',sans-serif] font-bold leading-[85px] left-0 text-[92px] top-0 w-[1617px] whitespace-nowrap" style={{ color: ALMA_DARK.head }}>Alma gives pregnant women clear<br />instant answers they can <span style={{ color: "#cb654a" }}>actually trust</span></p>
       <p className="absolute font-['Poppins',sans-serif] font-bold leading-[30.236px] left-0 text-[22px] top-[198px] w-[1231px]" dir="auto">
         Instead of searching across multiple sources, users can use Alma, which is connected to official Ministry of Health guidelines, to check any food in seconds and get a simple, reliable answer: Safe, Caution or Unsafe, along with the context they need to feel confident in their decision.
       </p>

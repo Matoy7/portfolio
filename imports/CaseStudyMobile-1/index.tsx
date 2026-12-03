@@ -220,7 +220,7 @@ function Heading2() {
   return (
     <div className="relative shrink-0 w-full" data-name="Heading 2">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-        <p className="[word-break:break-word] font-['Sura',sans-serif] font-bold leading-[34.707px] not-italic relative shrink-0 text-[30px] w-[324.755px]" style={{ color: ALMA_DARK.head }}>Clear instant answers that you can trust on</p>
+        <p className="[word-break:break-word] font-['Sura',sans-serif] font-bold leading-[34.707px] not-italic relative shrink-0 text-[30px] w-[324.755px]" style={{ color: ALMA_DARK.head }}>Clear instant answers that you can <span style={{ color: "#cb654a" }}>trust</span> on</p>
       </div>
     </div>
   );

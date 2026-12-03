@@ -14,6 +14,7 @@
  * Content is exactly what Yotam supplied (the interview quote was removed at
  * his request).
  */
+import Mark from "./Mark";
 import imgPhoto from "@/imports/CaseStudyDesktop-1/c427900d4e4e0c1b60ff85f655b76b66b2ef3dd2.png";
 import { AlmaPill, ALMA_PILL } from "./AlmaPill";
 
@@ -25,6 +26,8 @@ const SURA = "'Sura', sans-serif";
 const POPPINS = "'Poppins', sans-serif";
 
 const HEADLINE = ["24 Interviews.", "Real Insights."];
+const TITLE_MARK = "#cb654a"; // Alma's title-emphasis coral (as in "menu", "barcode", "Search & fix")
+
 const SUPPORT =
   "I interviewed 24 pregnant women to understand how they navigate food safety during pregnancy, where conflicting information creates uncertainty, and what they need to make confident decisions.";
 
@@ -53,7 +56,7 @@ export function AlmaInterviewsDesktop() {
         <AlmaPill label="User Interviews" desktop />
         <h2 style={{ margin: `${ALMA_PILL.gapDesktop}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 104, lineHeight: "100px", letterSpacing: "-0.5px", color: HEAD }}>
           {HEADLINE.map((l) => (
-            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
+            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}><Mark text={l} word="Insights" color={TITLE_MARK} /></span>
           ))}
         </h2>
         <p style={{ margin: "40px 0 0", fontFamily: POPPINS, fontWeight: 500, fontSize: 27, lineHeight: "37.5px", color: BODY, maxWidth: 740 }}>{SUPPORT}</p>
@@ -84,7 +87,7 @@ export function AlmaInterviewsMobile() {
         <AlmaPill label="User Interviews" desktop={false} />
         <h2 style={{ margin: `${ALMA_PILL.gapMobile}px 0 0`, fontFamily: SURA, fontWeight: 700, fontSize: 34, lineHeight: "36px", color: HEAD }}>
           {HEADLINE.map((l) => (
-            <span key={l} style={{ display: "block" }}>{l}</span>
+            <span key={l} style={{ display: "block" }}><Mark text={l} word="Insights" color={TITLE_MARK} /></span>
           ))}
         </h2>
         <p style={{ margin: "16px 0 0", fontFamily: POPPINS, fontWeight: 500, fontSize: 15, lineHeight: "22px", color: BODY }}>{SUPPORT}</p>

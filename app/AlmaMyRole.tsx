@@ -15,6 +15,7 @@
  *
  * Content is exactly what Yotam supplied; nothing added.
  */
+import Mark from "./Mark";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import arrow from "@/imports/AlmaMyRole/flow-arrow.svg";
 import AlmaCarousel from "./AlmaCarousel";
@@ -45,6 +46,8 @@ const TAG_TEXT = "#280a07";
 
 /** Headline, set as two lines on desktop and mobile. */
 const HEADLINE = ["Leading the", "end-to-end design"];
+const TITLE_MARK = "#cb654a"; // Alma's title-emphasis coral (as in "menu", "barcode", "Search & fix")
+
 const ROLE = ["Product Designer", "(UX/UI)"];
 const TIMELINE = ["Jan – Mar 2026", "(3 months)"];
 const STACK = [["Claude", "ChatGPT", "Gemini"], ["Figma", "Figma Make"]];
@@ -147,7 +150,7 @@ export function AlmaMyRoleDesktop() {
         <AlmaPill label="My Role" desktop />
         <h2 style={{ margin: "60px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 92, lineHeight: "95px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
-            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
+            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}><Mark text={l} word="end-to-end" color={TITLE_MARK} /></span>
           ))}
         </h2>
 
@@ -181,7 +184,7 @@ export function AlmaMyRoleMobile() {
         <AlmaPill label="My Role" desktop={false} />
         <h2 style={{ margin: "26.443px 0 0", fontFamily: SURA, fontWeight: 700, fontSize: 29.749, lineHeight: "34.707px", color: DARK_HEAD }}>
           {HEADLINE.map((l) => (
-            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}>{l}</span>
+            <span key={l} style={{ display: "block", whiteSpace: "nowrap" }}><Mark text={l} word="end-to-end" color={TITLE_MARK} /></span>
           ))}
         </h2>
 
