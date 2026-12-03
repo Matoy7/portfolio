@@ -10,6 +10,7 @@
  * clean edge. No divider lines (case-study rule).
  * Content is exactly what Yotam supplied.
  */
+import AlmaCarousel from "./AlmaCarousel";
 import iconScan from "@/imports/AlmaInsights/scan.svg";
 import iconContext from "@/imports/AlmaInsights/context.svg";
 import iconPersonal from "@/imports/AlmaInsights/personal.svg";
@@ -30,7 +31,7 @@ const INSIGHTS = [
 ];
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights include it). */
-export const ALMA_INSIGHTS_MOBILE_HEIGHT = 651;
+export const ALMA_INSIGHTS_MOBILE_HEIGHT = 361;
 
 
 function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
@@ -43,10 +44,11 @@ function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }
   );
 }
 
-function Card({ item, desktop }: { item: (typeof INSIGHTS)[number]; desktop: boolean }) {
+function Card({ item, desktop, fill }: { item: (typeof INSIGHTS)[number]; desktop: boolean; fill?: boolean }) {
   return (
     <div
       style={{
+        flex: fill ? 1 : undefined,
         background: CARD,
         borderRadius: desktop ? 40 : 22,
         boxShadow: "0 10px 34px rgba(79, 33, 21, 0.05)",
@@ -110,11 +112,11 @@ export function AlmaInsightsMobile() {
     >
       <div style={{ width: 324.755, margin: "0 auto", padding: "52.886px 0 0", display: "flex", flexDirection: "column" }}>
         <AlmaPill label="Insights" desktop={false} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: ALMA_PILL.gapMobile }}>
+        <AlmaCarousel label="Insights" padY={[8, 30]} style={{ marginTop: ALMA_PILL.gapMobile }}>
           {INSIGHTS.map((it) => (
-            <Card key={it.title.join(" ")} item={it} desktop={false} />
+            <Card key={it.title.join(" ")} item={it} desktop={false} fill />
           ))}
-        </div>
+        </AlmaCarousel>
       </div>
     </section>
   );

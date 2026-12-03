@@ -17,6 +17,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import arrow from "@/imports/AlmaMyRole/flow-arrow.svg";
+import AlmaCarousel from "./AlmaCarousel";
 import { AlmaPill, ALMA_PILL } from "./AlmaPill";
 import { CASE_STUDY_THEME } from "./caseStudies";
 
@@ -56,7 +57,7 @@ const FLOW_RING = "#fffaf7"; // soft light outline around each pill, as in the r
  * frame heights grow by exactly this. The section paints 1px more and overlaps
  * the next one by 1px (no hairline at fractional scales); net flow = this value.
  */
-export const ALMA_MY_ROLE_MOBILE_HEIGHT = 652;
+export const ALMA_MY_ROLE_MOBILE_HEIGHT = 440;
 
 
 function Lines({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
@@ -184,22 +185,22 @@ export function AlmaMyRoleMobile() {
           ))}
         </h2>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, marginTop: 26 }}>
-          <InfoCard desktop={false}>
+        <AlmaCarousel label="My role" tone="dark" style={{ marginTop: 26 }}>
+          <InfoCard desktop={false} style={{ flex: 1 }}>
             <p style={label}>Role</p>
             <Lines lines={ROLE} style={value} />
           </InfoCard>
-          <InfoCard desktop={false}>
+          <InfoCard desktop={false} style={{ flex: 1 }}>
             <p style={label}>Timeline</p>
             <Lines lines={TIMELINE} style={value} />
           </InfoCard>
-          <InfoCard desktop={false}>
+          <InfoCard desktop={false} style={{ flex: 1 }}>
             <p style={label}>Stack</p>
             <div style={{ marginTop: 12 }}>
               <Tags desktop={false} />
             </div>
           </InfoCard>
-        </div>
+        </AlmaCarousel>
       </div>
     </section>
   );
@@ -213,7 +214,7 @@ export function AlmaMyRoleMobile() {
 const FLOW_BG = "#ffffff";
 const FLOW_PAD_MOBILE = 52.886;
 /** Mobile artboard height of the Process Flow section (fixed, like My Role). */
-export const ALMA_FLOW_MOBILE_HEIGHT = 484;
+export const ALMA_FLOW_MOBILE_HEIGHT = 188;
 
 /**
  * Scroll reveal for each Process Flow item (pill or arrow): it fades in and
@@ -324,19 +325,19 @@ export function AlmaFlowMobile() {
       className="relative shrink-0 w-full overflow-hidden"
       style={{ background: FLOW_BG, height: ALMA_FLOW_MOBILE_HEIGHT + 1, marginBottom: -1 }}
     >
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: `${FLOW_PAD_MOBILE}px 0` }}>
-        {PROCESS.map((label, i) => (
-          <div key={label} style={{ display: "contents" }}>
-            {i > 0 && (
-              <Reveal delay="queue">
-                <img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto", transform: "rotate(90deg)", margin: "14px 0" }} />
-              </Reveal>
-            )}
-            <Reveal delay="queue">
+      <div style={{ width: 324.755, margin: "0 auto", padding: `${FLOW_PAD_MOBILE}px 0` }}>
+        <AlmaCarousel
+          label="Process"
+          slideWidth={236}
+          separatorWidth={30}
+          separator={<img src={arrow} alt="" aria-hidden="true" style={{ width: 30, height: "auto" }} />}
+        >
+          {PROCESS.map((label) => (
+            <Reveal key={label} delay="queue">
               <FlowPill label={label} desktop={false} />
             </Reveal>
-          </div>
-        ))}
+          ))}
+        </AlmaCarousel>
       </div>
     </section>
   );

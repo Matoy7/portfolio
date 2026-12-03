@@ -11,6 +11,7 @@
  *
  * No divider lines (case-study rule). Content is exactly what Yotam supplied.
  */
+import AlmaCarousel from "./AlmaCarousel";
 import { CASE_STUDY_THEME } from "./caseStudies";
 import { AlmaPill, ALMA_PILL, ALMA_BODY } from "./AlmaPill";
 
@@ -37,7 +38,7 @@ const APPS = [
 ];
 
 /** Mobile artboard height of this section (fixed: the mobile artboard's fixed frame heights include it). */
-export const ALMA_COMPETITORS_MOBILE_HEIGHT = 950;
+export const ALMA_COMPETITORS_MOBILE_HEIGHT = 547;
 
 
 function Logo({ app, size, radius }: { app: (typeof APPS)[number]; size: number; radius: number }) {
@@ -49,10 +50,11 @@ function Logo({ app, size, radius }: { app: (typeof APPS)[number]; size: number;
   );
 }
 
-function Card({ app, desktop }: { app: (typeof APPS)[number]; desktop: boolean }) {
+function Card({ app, desktop, fill }: { app: (typeof APPS)[number]; desktop: boolean; fill?: boolean }) {
   return (
     <div
       style={{
+        flex: fill ? 1 : undefined,
         background: CARD,
         borderRadius: desktop ? 36 : 22,
         boxShadow: "0 10px 34px rgba(79, 33, 21, 0.05)",
@@ -130,11 +132,11 @@ export function AlmaCompetitorsMobile() {
           ))}
         </h2>
         <p style={{ margin: "16px 0 0", ...ALMA_BODY.mobile }}>{SUPPORT}</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 28 }}>
+        <AlmaCarousel label="Competitors" padY={[8, 30]} style={{ marginTop: 28 }}>
           {APPS.map((a) => (
-            <Card key={a.key} app={a} desktop={false} />
+            <Card key={a.key} app={a} desktop={false} fill />
           ))}
-        </div>
+        </AlmaCarousel>
       </div>
     </section>
   );
