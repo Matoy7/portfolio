@@ -24,34 +24,34 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 
 type Variant = "desktop" | "mobile";
 
-const SHAPE: Record<Variant, { ratio: number; min: number; max: number; rest: number; peak: number }> = {
+export const SHAPE: Record<Variant, { ratio: number; min: number; max: number; rest: number; peak: number }> = {
   // base hump height (px) = width × ratio, clamped; scale goes rest → peak
   desktop: { ratio: 0.032, min: 30, max: 64, rest: 0.4, peak: 6 },
   mobile: { ratio: 0.082, min: 26, max: 40, rest: 0.5, peak: 5 },
 };
 
 /** Scroll range: section top from the viewport bottom (0) to half a viewport above the top (1). */
-const END_ABOVE_TOP = 0.5;
+export const END_ABOVE_TOP = 0.5;
 /** Catch-up per frame toward the scroll target (scrub feel). */
-const CATCH_UP = 0.14;
+export const CATCH_UP = 0.14;
 const COVERED_LABEL = "#9ca3af";
 
 /** Fixed SVG box height: tall enough for the dome at its peak (+1px overlap). */
-const boxHeight = (base: number, peak: number) => Math.ceil(base * peak) + 2;
+export const boxHeight = (base: number, peak: number) => Math.ceil(base * peak) + 2;
 
 /**
  * Elliptical cap of height h sitting on the bottom of a box of height boxH
  * (viewBox x 0–1000, y in px). The ellipse is 120% of the width (rx = 600), so
  * at the screen edges it is already ~55% of h up and it peaks in the middle.
  */
-function domePath(boxH: number, h: number) {
+export function domePath(boxH: number, h: number) {
   const bottom = boxH - 1;
   if (h < 0.5) return "";
   const edgeY = (bottom - h * 0.5528).toFixed(2);
   return `M0 ${boxH} L0 ${edgeY} A600 ${h.toFixed(2)} 0 0 1 1000 ${edgeY} L1000 ${boxH} Z`;
 }
 
-const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+export const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function CurvedTop({
   variant,
