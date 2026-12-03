@@ -68,8 +68,13 @@ export default function App() {
   const [route, setRoute] = useState<string>(routeFromHash());
   const curtain = useRef<CurtainHandle>(null);
   const transitioning = useRef(false);
-  // Direct load / reload of a case study URL: start behind the curtain with its name.
-  const [initialCurtain] = useState(() => (prefersReducedMotion() ? null : caseStudyTitle(routeFromHash())));
+  // Load / reload: start behind the curtain — "Hello" on the homepage (the
+  // reference's "Hello!" intro), the case study's name on a case study URL.
+  const [initialCurtain] = useState(() => {
+    if (prefersReducedMotion()) return null;
+    const r = routeFromHash();
+    return r === "home" ? "Hello" : caseStudyTitle(r);
+  });
 
   useEffect(() => {
     if (!initialCurtain) return;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import HighlightMark from "./HighlightMark";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
+import { IntroStatement, ExpandingCard } from "./IntroStory";
 import mobilePortrait from "@/imports/mobile-portrait.png";
 import imgPulseCard from "@/imports/Frame13/b408d64d475512d56275485cd8a85bf540ac8e83.png";
 import imgAlmaCard from "@/imports/Frame13/fde8b98f3f8528432f9f6c69d09f5bccf388e844.png";
@@ -352,22 +353,6 @@ function MobileHero() {
         </div>
       </div>
 
-      {/* Supporting text */}
-      <p
-        style={{
-          ...step(mounted, 14, 550, 200),
-          fontFamily: "Inter, sans-serif",
-          fontWeight: 400,
-          fontSize: "16px",
-          lineHeight: "1.6",
-          color: "#4b4b4b",
-          margin: "20px 0 0",
-        }}
-      >
-        As a digital <strong style={{ color: "#161616" }}>product designer</strong> with a strong foundation in{" "}
-        <strong style={{ color: "#161616" }}>software development</strong>, I design intuitive digital products
-        that balance user needs, business goals, and technical feasibility.
-      </p>
     </div>
   );
 }
@@ -471,6 +456,7 @@ function MobileFeaturedWorks({ onNavigate }: { onNavigate: (page: string) => voi
             textTransform: "uppercase",
             color: "#8a8a8a",
             margin: 0,
+            transform: "translateX(var(--card-inset, 0px))",
           }}
         >
           Featured Works
@@ -854,7 +840,14 @@ export default function MobileHome({ onNavigate }: { onNavigate: (page: string) 
 
       <MobileHero />
 
-      <MobileFeaturedWorks onNavigate={onNavigate} />
+      {/* Intro statement on dark (reference "I'm Aziz…" block); the case studies
+          sit in a light card inside it that opens to full width on scroll */}
+      <IntroStatement variant="mobile">
+        <ExpandingCard variant="mobile">
+          <MobileFeaturedWorks onNavigate={onNavigate} />
+          <div style={{ height: 1 }} />
+        </ExpandingCard>
+      </IntroStatement>
 
       <MobileAtAGlance />
 

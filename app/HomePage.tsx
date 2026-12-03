@@ -5,6 +5,7 @@ import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
+import { IntroStatement, ExpandingCard } from "./IntroStory";
 import imgHero from "@/imports/Frame11/376b4ff69c76e4c7548a2d9016b80b772b65dbee.png";
 import imgHeroDashboard from "@/imports/Frame11/hero_dashboard.png";
 import imgHeroCurio from "@/imports/Frame11/hero_curio.png";
@@ -959,20 +960,26 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
       </div>
 
 
+      {/* ── Intro statement on dark (reference "I'm Aziz…" block); the case
+          studies sit in a light card inside it that opens to full width ── */}
+      <IntroStatement variant="desktop" zoom={upscale}>
+      <ExpandingCard variant="desktop">
       {/* ── Featured Works — Case Studies grid (Figma Make) ────── */}
       <section
         id="case-studies"
         className="relative w-full bg-white flex flex-col gap-[48px] items-start justify-center"
-        style={{ padding: "10px 52px 48px", marginTop: "20px", zoom: upscale }}
+        style={{ padding: "72px 52px 48px", zoom: upscale, ["--home-zoom" as string]: upscale } as React.CSSProperties}
       >
-        {/* Title */}
+        {/* Title (follows the expanding card's left edge while it opens) */}
         <Reveal className="flex items-center justify-center relative shrink-0 w-full">
+          <div className="w-full" style={{ transform: "translateX(calc(var(--card-inset, 0px) / var(--home-zoom, 1)))" }}>
           <p
             className="flex-[1_0_0] font-['Inter',sans-serif] font-semibold leading-[29.01px] min-w-px not-italic relative text-[#121111] text-[22px] tracking-[5.8019px] uppercase whitespace-nowrap"
             dir="auto"
           >
             Selected <HighlightMark delay={400} bleed={[0.3, 0.05]}>Case Studies</HighlightMark>
           </p>
+          </div>
         </Reveal>
 
         {/* Grid */}
@@ -1047,6 +1054,8 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
           </div>
         </div>
       </section>
+      </ExpandingCard>
+      </IntroStatement>
 
       <AtAGlanceSection />
 

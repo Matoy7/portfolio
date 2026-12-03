@@ -206,29 +206,6 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
           {"\nbackground"}
         </p>
 
-        {/* Body copy */}
-        <p
-          className="absolute not-italic text-[#161616] whitespace-pre-wrap"
-          style={{
-            fontFamily: "Inter, sans-serif",
-            fontSize: "18px",
-            lineHeight: "26px",
-            left: "1114px",
-            top: "377px",
-            width: "308px",
-            opacity: mounted ? 1 : 0,
-            transform: mounted ? "translateY(0px)" : "translateY(20px)",
-            transition: reducedMotion ? "none" : `opacity 700ms ${EASE} 260ms, transform 700ms ${EASE} 260ms`,
-          }}
-        >
-          <span style={{ fontWeight: 400 }}>{"As a digital "}</span>
-          <span style={{ fontWeight: 800 }}>{"product designer \n"}</span>
-          <span style={{ fontWeight: 400 }}>{"with a strong foundation in "}</span>
-          <span style={{ fontWeight: 800 }}>software development</span>
-          <span style={{ fontWeight: 400 }}>
-            {", I design intuitive digital products that balance user needs, business goals, and technical feasibility."}
-          </span>
-        </p>
       </div>
     </div>
   );
