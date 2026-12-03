@@ -189,7 +189,6 @@ export function PulseCompetitorsDesktop() {
       <div style={{ boxSizing: "border-box", padding: "112px 153.677px 0" }}>
         <Label size="desktop" />
         <h2 style={{ margin: "48px 0 0", fontSize: 92, lineHeight: "100px", fontWeight: 800, letterSpacing: "-3.4326px", color: NAVY }}>{COMPETITORS_HEADING}</h2>
-        <div style={{ width: 120, height: 7, borderRadius: 7, background: PURPLE, marginTop: 30 }} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24, marginTop: 64 }} onMouseLeave={() => setActive(null)}>
           {COMPETITORS.map((c, i) => (
             <DesktopCard key={c.name} c={c} active={active === i} onEnter={() => setActive(i)} onLeave={() => setActive((cur) => (cur === i ? null : cur))} />
@@ -241,7 +240,6 @@ export function PulseCompetitorsMobile() {
       <div style={{ padding: "64px 24px 64px" }}>
         <Label size="mobile" />
         <h2 style={{ margin: "24px 0 0", fontSize: 28, lineHeight: "34px", fontWeight: 800, letterSpacing: "-1px", color: NAVY }}>{COMPETITORS_HEADING}</h2>
-        <div style={{ width: 40, height: 4, borderRadius: 4, background: PURPLE, marginTop: 14 }} />
         <div style={{ marginTop: 24 }}>
           <MobileCarousel label="Key players in the market" slideWidth={M.w} slides={COMPETITORS.map((c) => <MobileCard key={c.name} c={c} />)} />
         </div>

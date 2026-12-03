@@ -76,7 +76,6 @@ export function PulseMyRoleDesktop() {
         <br />
         <span style={{ color: PURPLE }}>{MY_ROLE_HEADING[1]}</span>
       </h2>
-      <div style={abs({ left: 97, top: 482, width: 101, height: 9, borderRadius: 9, background: PURPLE })} />
 
       {/* Role / Duration / Tools */}
       <div style={abs({ left: 63, top: 564, width: 633, height: 147, borderRadius: PULSE.radius.card, background: META_BG })}>
@@ -132,7 +131,6 @@ export function PulseMyRoleMobile() {
           <br />
           <span style={{ color: PURPLE }}>{MY_ROLE_HEADING[1]}</span>
         </h2>
-        <div style={{ width: 40, height: 4, borderRadius: 4, background: PURPLE, marginTop: 16 }} />
 
         <div style={{ marginTop: 24, padding: "15px 14px", borderRadius: PULSE.radius.cardMobile, background: META_BG, display: "grid", gridTemplateColumns: "1.15fr 0.8fr 1.1fr" }}>
           {MY_ROLE_DETAILS.map((d, i) => (
