@@ -1,13 +1,9 @@
 import CaseStudyDesktop from "@/imports/CaseStudyDesktop-1/index";
 import MobileAlmaPage from "./MobileAlmaPage";
 import { CaseStudy } from "./CaseStudyLayout";
-import PulseCurves from "./PulseCurves";
 
 export default function AlmaPage({ onNavigate }: { onNavigate: (page: string) => void }) {
   return (
-    <>
-    {/* Homepage curved section transitions at every light ↔ Alma dark boundary */}
-    <PulseCurves dark="rgb(54, 17, 12)" rootSelector='[data-name="Case Study - Desktop"], [data-name="Case Study - Mobile"]' skipImageEdges />
     <CaseStudy
       current="alma"
       onNavigate={onNavigate}
@@ -18,6 +14,5 @@ export default function AlmaPage({ onNavigate }: { onNavigate: (page: string) =>
       }}
       mobile={{ artboard: <MobileAlmaPage /> }}
     />
-    </>
   );
 }
