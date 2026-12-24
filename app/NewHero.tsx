@@ -82,13 +82,13 @@ export default function NewHero({ video, onNavigateAbout, onScrollContact, onScr
             poster={video.poster}
             autoPlay
             muted
-            loop
             playsInline
             preload="auto"
             aria-hidden
             className="absolute inset-0 pointer-events-none"
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
+          {/* plays once and rests on its last frame (no loop) */}
           {/* the nav sits on the film: white type */}
           <style>{`
             .hero-film .hero-nav, .hero-film .hero-nav * { color: #ffffff !important; }
