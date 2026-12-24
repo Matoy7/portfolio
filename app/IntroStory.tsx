@@ -150,7 +150,7 @@ export function words(source: string): Word[] {
  * to the site's highlight yellow instead of white.
  */
 
-export const INTRO_LINES = ["*15* years developing products.", "*2* years designing them.", "Now, I do *both*."];
+export const INTRO_LINES = ["Hi, I'm Yotam.", "*15* years developing products.", "*2* years designing them.", "Now, I bring *design*", "into *production*."];
 
 const FILL = "#ffffff";
 const ACCENT = "#FFE54D"; // site highlight yellow (HighlightMark)
@@ -270,7 +270,7 @@ export function IntroStatement({
         .intro-track-d { height: 270vh; }
         .intro-track-m { height: 250vh; height: 250svh; }
         .intro-fill-d { font-size: 116px; }
-        .intro-fill-m { font-size: min(72px, 18.5vw); }
+        .intro-fill-m { font-size: min(72px, 18.5vw, 7vh); font-size: min(72px, 18.5vw, 7svh); }
       `}</style>
       {children}
     </section>
