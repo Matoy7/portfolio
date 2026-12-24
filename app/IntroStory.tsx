@@ -143,8 +143,85 @@ export function words(source: string): Word[] {
   return out;
 }
 
-export const INTRO_TEXT =
-  "As a digital *product designer* with a strong foundation in *software development*, I design intuitive digital products that balance user needs, business goals, and technical feasibility.";
+/* ── Scroll-filled statement (bushkoppies.com reference) ───────────────────
+ * A giant condensed all-caps statement. Every word starts as a faint ghost and
+ * fills to solid as you scroll, a few words at a time in reading order, scrubbed
+ * to the scroll position (scrolling back un-fills it). *Asterisked* text fills
+ * to the site's highlight yellow instead of white.
+ */
+
+export const INTRO_LINES = ["15 years developing products.", "2 years designing them.", "Now, I do *both*."];
+
+const FILL = "#ffffff";
+const ACCENT = "#FFE54D"; // site highlight yellow (HighlightMark)
+const GHOST = 0.13; // opacity of a word before it fills
+const WINDOW = 2.4; // how many words are mid-fill at once
+
+export function ScrollFillStatement({ lines, wrap = false, className, style }: { lines: string[]; wrap?: boolean; className?: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const spans = Array.from(root.querySelectorAll<HTMLSpanElement>("[data-fill]"));
+    const n = spans.length;
+    const paint = (p: number) => {
+      spans.forEach((s, i) => {
+        const f = Math.min(1, Math.max(0, (p * (n + WINDOW) - i) / WINDOW));
+        s.style.opacity = (GHOST + (1 - GHOST) * f).toFixed(3);
+      });
+    };
+    if (reduced()) {
+      paint(1);
+      return;
+    }
+    // 0 when the statement's top reaches 88% of the viewport, 1 when its middle reaches 42%
+    const progress = () => {
+      const r = root.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.88;
+      const end = vh * 0.42 - r.height / 2;
+      return Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+    };
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      paint(progress());
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    frame();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
+    };
+  }, [lines]);
+
+  return (
+    <p ref={ref} className={className} style={{ margin: 0, fontFamily: "Anton, 'Inter', sans-serif", fontWeight: 400, textTransform: "uppercase", lineHeight: 1.04, letterSpacing: "0.002em", ...style }}>
+      {lines.map((line, li) => (
+        <span key={li} style={{ display: "block", whiteSpace: wrap ? "normal" : "nowrap" }}>
+          {words(line).map((w, wi) => (
+            <span key={wi}>
+              {wi > 0 && " "}
+              <span data-fill style={{ opacity: GHOST, willChange: "opacity" }}>
+                {w.parts.map((pt, j) => (
+                  <span key={j} style={{ color: pt.bold ? ACCENT : FILL }}>
+                    {pt.text}
+                  </span>
+                ))}
+              </span>
+            </span>
+          ))}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 /* ── Dark intro section with the rising curved hump ────────────────────── */
 
@@ -161,25 +238,13 @@ export function IntroStatement({
   return (
     <section aria-label="Introduction" className="relative w-full bg-[#161616]">
       <CurvedTop variant={variant} />
-      <div style={{ padding: desktop ? "72px 16px 104px" : "44px 16px 56px", zoom: desktop ? zoom : undefined }}>
-        <WordReveal
-          words={words(INTRO_TEXT)}
-          className={desktop ? "intro-statement-d" : "intro-statement-m"}
-          style={{
-            margin: "0 auto",
-            maxWidth: desktop ? 1152 : undefined,
-            width: "100%",
-            textAlign: "center",
-            color: "#ffffff",
-            fontFamily: "Inter, sans-serif",
-            fontWeight: 400,
-          }}
-        />
+      <div style={{ padding: desktop ? "64px 48px 112px" : "40px 16px 56px", zoom: desktop ? zoom : undefined }}>
+        {/* desktop: one line per sentence, sized to the content width; mobile: words wrap at poster size */}
+        <ScrollFillStatement lines={INTRO_LINES} wrap={!desktop} className={desktop ? "intro-fill-d" : "intro-fill-m"} />
       </div>
       <style>{`
-        .intro-statement-m { font-size: 20px; }
-        .intro-statement-d { font-size: 36px; }
-        @media (min-width: 1280px) { .intro-statement-d { font-size: 48px; } }
+        .intro-fill-d { font-size: 116px; }
+        .intro-fill-m { font-size: min(76px, 19.5vw); }
       `}</style>
       {children}
     </section>
