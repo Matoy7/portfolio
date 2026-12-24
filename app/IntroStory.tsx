@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import CurvedTop from "./CurvedTop";
 
 /**
@@ -156,19 +156,16 @@ const FILL = "#ffffff";
 const ACCENT = "#FFE54D"; // site highlight yellow (HighlightMark)
 const GHOST = 0.13; // opacity of a word before it fills
 const WINDOW = 4; // how many words are mid-fill at once (a soft gradient across the line)
-const DELAY = 0.14; // share of the pinned scroll before the first word starts filling
-const HOLD = 0.12; // share of the pinned scroll the finished statement holds before it moves on
+const DELAY = 0.14; // share of the scroll before the first word starts filling
+const HOLD = 0.12; // share of the scroll the finished statement holds before it moves on
 
 export function ScrollFillStatement({
   lines,
-  track,
   wrap = false,
   className,
   style,
 }: {
   lines: string[];
-  /** the tall scroll track the statement is pinned in; the fill follows scroll progress through it */
-  track: RefObject<HTMLElement>;
   wrap?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -190,14 +187,15 @@ export function ScrollFillStatement({
       paint(1);
       return;
     }
-    // progress through the pinned stretch of the track: 0 when the track's top reaches the
-    // top of the screen (statement pinned, centred), 1 when its bottom does; a short pause
-    // before the first word and a short hold at the end
+    // scroll progress while the statement crosses the screen (no pinning): 0 when its top
+    // enters the bottom of the viewport, 1 when its bottom has risen to 30% from the top;
+    // a short pause before the first word and a short hold at the end
     const progress = () => {
-      const el = track.current ?? root;
-      const r = el.getBoundingClientRect();
-      const pinned = Math.max(1, r.height - window.innerHeight);
-      const raw = Math.min(1, Math.max(0, -r.top / pinned));
+      const r = root.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh; // top at the bottom edge
+      const end = vh * 0.3 - r.height; // bottom at 30%
+      const raw = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
       return Math.min(1, Math.max(0, (raw - DELAY) / (1 - DELAY - HOLD)));
     };
     let raf = 0;
@@ -216,7 +214,7 @@ export function ScrollFillStatement({
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
     };
-  }, [lines, track]);
+  }, [lines]);
 
   return (
     <p ref={ref} className={className} style={{ margin: 0, fontFamily: "Anton, 'Inter', sans-serif", fontWeight: 400, textTransform: "uppercase", lineHeight: 1.04, letterSpacing: "0.002em", ...style }}>
@@ -252,23 +250,14 @@ export function IntroStatement({
   children?: ReactNode;
 }) {
   const desktop = variant === "desktop";
-  const track = useRef<HTMLDivElement>(null);
   return (
     <section aria-label="Introduction" className="relative w-full bg-[#161616]">
       <CurvedTop variant={variant} />
-      {/* tall track: the statement stays pinned mid-screen while it fills over a long scroll */}
-      <div ref={track} className={desktop ? "intro-track-d" : "intro-track-m"} style={{ position: "relative" }}>
-        <div className="intro-pin" style={{ position: "sticky", top: 0, display: "flex", alignItems: "center", overflow: "hidden" }}>
-          <div style={{ width: "100%", padding: desktop ? "0 48px" : "0 16px", zoom: desktop ? zoom : undefined }}>
-            {/* desktop: one line per sentence, sized to the content width; mobile: words wrap at poster size */}
-            <ScrollFillStatement lines={INTRO_LINES} track={track} wrap={!desktop} className={desktop ? "intro-fill-d" : "intro-fill-m"} />
-          </div>
-        </div>
+      <div style={{ padding: desktop ? "140px 48px 168px" : "72px 16px 96px", zoom: desktop ? zoom : undefined }}>
+        {/* desktop: one line per sentence, sized to the content width; mobile: words wrap at poster size */}
+        <ScrollFillStatement lines={INTRO_LINES} wrap={!desktop} className={desktop ? "intro-fill-d" : "intro-fill-m"} />
       </div>
       <style>{`
-        .intro-pin { height: 100vh; height: 100svh; }
-        .intro-track-d { height: 270vh; }
-        .intro-track-m { height: 250vh; height: 250svh; }
         .intro-fill-d { font-size: 116px; }
         .intro-fill-m { font-size: min(72px, 18.5vw, 7vh); font-size: min(72px, 18.5vw, 7svh); }
       `}</style>
