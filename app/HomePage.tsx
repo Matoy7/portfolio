@@ -3,6 +3,8 @@ import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
 import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
+import heroFilm from "@/imports/hero-film.mp4";
+import heroFilmPoster from "@/imports/hero-film-poster.jpg";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
 import { IntroStatement, ExpandingCard } from "./IntroStory";
@@ -953,6 +955,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
       {/* ── New Hero (desktop only, full width, includes its own nav) ─── */}
       <div className="w-full">
         <NewHero
+          video={{ src: heroFilm, poster: heroFilmPoster }}
           onNavigateAbout={() => document.getElementById("at-a-glance")?.scrollIntoView({ behavior: "smooth" })}
           onScrollContact={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
           onScrollWork={() => document.getElementById("case-studies")?.scrollIntoView({ behavior: "smooth" })}

@@ -5,6 +5,8 @@ import HighlightMark from "./HighlightMark";
 import heroPhoto from "@/imports/Frame_19__3_.png";
 
 interface Props {
+  /** desktop film hero: plays this video full-screen behind the nav instead of the portrait + headline */
+  video?: { src: string; poster?: string };
   onNavigateAbout: () => void;
   onScrollContact: () => void;
   onScrollWork: () => void;
@@ -14,7 +16,7 @@ const DESIGN_WIDTH = 1512;
 const DESIGN_HEIGHT = 908;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork }: Props) {
+export default function NewHero({ video, onNavigateAbout, onScrollContact, onScrollWork }: Props) {
   // Scales with the usable viewport width (scrollbar excluded, and re-measured
   // when the scrollbar appears — innerWidth would clip the right edge).
   const scale = useViewportWidth() / DESIGN_WIDTH;
@@ -69,11 +71,36 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
   }, [reducedMotion]);
 
   return (
-    <div className="bg-white relative w-full" style={{ overflow: "hidden", height: `${scale * DESIGN_HEIGHT}px` }}>
+    <div
+      className={`${video ? "hero-film bg-[#0b0b0b]" : "bg-white"} relative w-full`}
+      style={{ overflow: "hidden", height: video ? "100vh" : `${scale * DESIGN_HEIGHT}px` }}
+    >
+      {video && (
+        <>
+          <video
+            src={video.src}
+            poster={video.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            className="absolute inset-0 pointer-events-none"
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+          {/* the nav sits on the film: white type */}
+          <style>{`
+            .hero-film .hero-nav, .hero-film .hero-nav * { color: #ffffff !important; }
+            .hero-film .hero-nav .bg-\\[\\#161616\\] { background-color: #ffffff !important; }
+          `}</style>
+        </>
+      )}
       <div
         className="absolute top-0 left-0"
         style={{ width: DESIGN_WIDTH, height: DESIGN_HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
       >
+        {!video && (<>
         {/* Hero portrait — dissolves smoothly into the white background via a
             mask applied directly to the image itself (no separate overlay
             box, so there is no hard edge/seam anywhere in the transition).
@@ -125,10 +152,12 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
           </div>
         </div>
 
+        </>)}
+
         {/* Nav bar — fixed 80px height, content vertically centered via flex
             rather than relying on line-height, so typography is untouched */}
         <div
-          className="absolute left-0 top-0 flex items-center justify-between whitespace-nowrap not-italic text-[#161616]"
+          className="hero-nav absolute left-0 top-0 flex items-center justify-between whitespace-nowrap not-italic text-[#161616]"
           style={{
             height: "80px",
             width: "1512px",
@@ -182,6 +211,7 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
           </div>
         </div>
 
+        {!video && (<>
         {/* Headline */}
         <p
           className="absolute not-italic text-[#161616] whitespace-pre-wrap"
@@ -251,6 +281,7 @@ export default function NewHero({ onNavigateAbout, onScrollContact, onScrollWork
             .hero-scroll-chevrons { animation: heroScrollPulse 2.2s ease-in-out infinite; }
           `}</style>
         </div>
+        </>)}
       </div>
     </div>
   );
