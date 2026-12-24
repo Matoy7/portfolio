@@ -73,7 +73,9 @@ export default function App() {
   const [initialCurtain] = useState(() => {
     if (prefersReducedMotion()) return null;
     const r = routeFromHash();
-    return r === "home" ? "Hello" : caseStudyTitle(r);
+    // desktop homepage opens straight on the film hero (no "Hello" curtain); mobile keeps it
+    if (r === "home") return window.innerWidth >= 768 ? null : "Hello";
+    return caseStudyTitle(r);
   });
 
   useEffect(() => {
