@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import HighlightMark from "./HighlightMark";
+import heroFilmMobile from "@/imports/hero-film-mobile.mp4";
+import heroFilmMobilePoster from "@/imports/hero-film-mobile-poster.jpg";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
 import { IntroStatement, ExpandingCard } from "./IntroStory";
-import mobilePortrait from "@/imports/mobile-portrait.png";
 import imgPulseCard from "@/imports/Frame13/b408d64d475512d56275485cd8a85bf540ac8e83.png";
 import imgAlmaCard from "@/imports/Frame13/fde8b98f3f8528432f9f6c69d09f5bccf388e844.png";
 import imgCurioCard from "@/imports/Frame13/c51554de7237f51893371d0ee285af660281af21.png";
@@ -199,7 +199,7 @@ function MobileNav({
 
   return (
     <>
-      <div className="w-full flex items-center justify-between" style={{ padding: "18px 20px" }}>
+      <div className="m-nav-bar w-full flex items-center justify-between" style={{ padding: "18px 20px" }}>
         <p className="font-bold text-[#161616]" style={{ fontFamily: "Inter, sans-serif", fontSize: "17px" }}>
           {scrambledName}
         </p>
@@ -282,76 +282,29 @@ function MobileNav({
 
 /* ── Hero ───────────────────────────────────────────────────── */
 
-function MobileHero() {
-  const [mounted, setMounted] = useState(false);
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setMounted(true);
-      return;
-    }
-    const raf = requestAnimationFrame(() => requestAnimationFrame(() => setMounted(true)));
-    return () => cancelAnimationFrame(raf);
-  }, [reducedMotion]);
-
-  const step = (visible: boolean, y = 16, dur = 550, delay = 0) => ({
-    opacity: visible ? 1 : 0,
-    transform: visible ? "translateY(0px)" : `translateY(${y}px)`,
-    transition: reducedMotion ? "none" : `opacity ${dur}ms ${EASE} ${delay}ms, transform ${dur}ms ${EASE} ${delay}ms`,
-  });
-
+function MobileHero({ nav }: { nav: React.ReactNode }) {
+  // full-screen film (plays once and rests on its last frame), only the header on top — as on desktop
   return (
-    <div className="w-full flex flex-col" style={{ padding: "8px 20px 0" }}>
-      {/* Eyebrow */}
-      <div style={step(mounted, 12, 500, 0)}>
-        <span
-          className="inline-flex items-center rounded-full"
-          style={{
-            background: "#f2f2f2",
-            padding: "7px 14px",
-            fontFamily: "Inter, sans-serif",
-            fontWeight: 600,
-            fontSize: "11px",
-            letterSpacing: "1.6px",
-            color: "#525252",
-          }}
-        >
-          PRODUCT DESIGNER
-        </span>
+    <div className="m-hero-film relative w-full" style={{ height: "100svh", background: "#0b0b0b", overflow: "hidden" }}>
+      <video
+        src={heroFilmMobile}
+        poster={heroFilmMobilePoster}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+      />
+      <div className="absolute left-0 top-0 w-full" style={{ zIndex: 2 }}>
+        {nav}
       </div>
-
-      {/* Headline */}
-      <h1
-        style={{
-          ...step(mounted, 20, 600, 80),
-          fontFamily: "Inter, sans-serif",
-          fontWeight: 600,
-          fontSize: "38px",
-          lineHeight: "1.08",
-          letterSpacing: "-1.2px",
-          color: "#161616",
-          margin: "16px 0 0",
-        }}
-      >
-        <HighlightMark delay={500} bleed={[0.04, 0.02]}>Design Engineer</HighlightMark> with a development background
-      </h1>
-
-      {/* Portrait card */}
-      <div style={step(mounted, 18, 700, 140)}>
-        <div
-          className="relative w-full overflow-hidden"
-          style={{ marginTop: "20px", borderRadius: "24px", background: "#ffffff", aspectRatio: "1 / 1.05" }}
-        >
-          <img
-            src={mobilePortrait}
-            alt="Yotam Eliraz"
-            className="absolute inset-0"
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
-          />
-        </div>
-      </div>
-
+      {/* the nav sits on the film: white name and menu icon (the open menu sheet keeps its own colours) */}
+      <style>{`
+        .m-hero-film .m-nav-bar p { color: #ffffff !important; }
+        .m-hero-film .m-nav-bar svg path { stroke: #ffffff !important; }
+      `}</style>
     </div>
   );
 }
@@ -831,13 +784,15 @@ export default function MobileHome({ onNavigate }: { onNavigate: (page: string) 
 
   return (
     <div className="bg-white min-h-screen w-full" style={{ overflowX: "clip", maxWidth: "100vw", touchAction: "pan-y" }}>
-      <MobileNav
-        onWork={() => scrollTo("mobile-work")}
-        onGlance={() => scrollTo("mobile-glance")}
-        onContact={() => scrollTo("mobile-contact")}
+      <MobileHero
+        nav={
+          <MobileNav
+            onWork={() => scrollTo("mobile-work")}
+            onGlance={() => scrollTo("mobile-glance")}
+            onContact={() => scrollTo("mobile-contact")}
+          />
+        }
       />
-
-      <MobileHero />
 
       {/* Intro statement on dark (reference "I'm Aziz…" block); the case studies
           sit in a light card inside it that opens to full width on scroll */}
