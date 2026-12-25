@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FilmPlayer, type FilmFrame } from "./FilmPlayer";
 import { useTextScramble } from "./useTextScramble";
 import { useViewportWidth } from "./useViewportWidth";
 import HighlightMark from "./HighlightMark";
@@ -6,7 +7,7 @@ import heroPhoto from "@/imports/Frame_19__3_.png";
 
 interface Props {
   /** desktop film hero: plays this video full-screen behind the nav instead of the portrait + headline */
-  video?: { src: string; poster?: string };
+  video?: FilmFrame;
   onNavigateAbout: () => void;
   onScrollContact: () => void;
   onScrollWork: () => void;
@@ -77,27 +78,21 @@ export default function NewHero({ video, onNavigateAbout, onScrollContact, onScr
     >
       {video && (
         <>
-          <video
-            src={video.src}
-            poster={video.poster}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden
-            className="absolute inset-0 pointer-events-none"
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          />
-          {/* plays once and rests on its last frame (no loop) */}
+          {/* poster still + Play ring; the film loads and plays only after Play */}
+          <FilmPlayer film={video} variant="desktop" />
           {/* the nav sits on the film: white type */}
           <style>{`
             .hero-film .hero-nav, .hero-film .hero-nav * { color: #ffffff !important; }
             .hero-film .hero-nav .bg-\\[\\#161616\\] { background-color: #ffffff !important; }
+            .hero-film [data-film-overlay] { pointer-events: none; }
+            .hero-film [data-film-overlay] .hero-nav { pointer-events: auto; }
           `}</style>
         </>
       )}
       <div
         className="absolute top-0 left-0"
+        // over the film only the nav takes clicks, so the Play ring below stays clickable
+        {...(video ? { "data-film-overlay": "" } : {})}
         style={{ width: DESIGN_WIDTH, height: DESIGN_HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
       >
         {!video && (<>

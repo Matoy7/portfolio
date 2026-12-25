@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import heroFilmMobile from "@/imports/hero-film-mobile.mp4";
-import heroFilmMobilePoster from "@/imports/hero-film-mobile-poster.jpg";
+import heroPosterTall from "@/imports/hero-poster-tall.webp";
+import { FilmPlayer, FILM_RING_TALL } from "./FilmPlayer";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
 import { IntroStatement, ExpandingCard } from "./IntroStory";
@@ -283,20 +284,11 @@ function MobileNav({
 /* ── Hero ───────────────────────────────────────────────────── */
 
 function MobileHero({ nav }: { nav: React.ReactNode }) {
-  // full-screen film (plays once and rests on its last frame), only the header on top — as on desktop
+  // full-screen film hero, only the header on top — as on desktop
   return (
     <div className="m-hero-film relative w-full" style={{ height: "100svh", background: "#0b0b0b", overflow: "hidden" }}>
-      <video
-        src={heroFilmMobile}
-        poster={heroFilmMobilePoster}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-      />
+      {/* poster still + Play ring; the film loads and plays only after a tap on Play */}
+      <FilmPlayer film={{ src: heroFilmMobile, poster: heroPosterTall, w: 1080, h: 1920, ring: FILM_RING_TALL }} variant="mobile" />
       <div className="absolute left-0 top-0 w-full" style={{ zIndex: 2 }}>
         {nav}
       </div>
