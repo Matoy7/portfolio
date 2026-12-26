@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AboutSection } from "./AboutSection";
 import heroFilmMobile from "@/imports/hero-film-mobile.mp4";
 import heroPosterTall from "@/imports/hero-poster-tall.webp";
 import { FilmPlayer, FILM_RING_TALL } from "./FilmPlayer";
@@ -797,7 +798,7 @@ export default function MobileHome({ onNavigate }: { onNavigate: (page: string) 
 
       <MobileAtAGlance />
 
-      <MobileFaq />
+      <AboutSection variant="mobile" />
 
       <MobileFooter />
     </div>

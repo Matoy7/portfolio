@@ -3,6 +3,7 @@ import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
 import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
+import { AboutSection } from "./AboutSection";
 import heroFilm from "@/imports/hero-film.mp4";
 import heroPosterWide from "@/imports/hero-poster-wide.webp";
 import { FILM_RING_WIDE } from "./FilmPlayer";
@@ -1063,7 +1064,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
 
       <AtAGlanceSection />
 
-      <FaqSection />
+      <AboutSection variant="desktop" />
 
       <SiteFooter />
     </div>
