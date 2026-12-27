@@ -24,16 +24,14 @@ export function HeroStars({
   active,
   pointerArea,
   sparkle,
-  ring,
 }: {
   kind: Kind;
   width: number;
   height: number;
   active: boolean;
   pointerArea: RefObject<HTMLElement>;
-  /** true while the Play ring is hovered/focused: stars around it sparkle */
+  /** true while the Play ring is hovered/focused: the cursor light rests (stars stay calm) */
   sparkle?: MutableRefObject<boolean>;
-  ring?: { x: number; y: number };
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -50,11 +48,7 @@ export function HeroStars({
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const k = width / map.w; // poster px -> css px
-    const stars = map.stars.map(([x, y, b]) => ({ x: x * width, y: y * height, b, heat: 0, ph: Math.random() * 6.28, sp: 3 + Math.random() * 4 }));
-    const rx = (ring?.x ?? 0.5) * width;
-    const ry = (ring?.y ?? 0.6) * height;
-    const RS = 300 * k; // reach of the Play ring sparkle
-    let spark = 0;
+    const stars = map.stars.map(([x, y, b]) => ({ x: x * width, y: y * height, b, heat: 0 }));
     const hx = map.hero[0] * width;
     const hy = map.hero[1] * height;
 
@@ -149,18 +143,12 @@ export function HeroStars({
 
       // ── stars catching the cursor's light ──
       if (interactive) {
-        strength += (targetStrength - strength) * 0.08;
-        spark += ((sparkle?.current ? 1 : 0) - spark) * 0.07;
+        strength += ((sparkle?.current ? 0 : targetStrength) - strength) * 0.08;
         mx += (tx - mx) * 0.16;
         my += (ty - my) * 0.16;
         for (const s of stars) {
           const d = Math.hypot(s.x - mx, s.y - my);
-          let target = d < R ? strength * Math.pow(1 - d / R, 2) : 0;
-          if (spark > 0.01) {
-            // stars around the Play ring twinkle, each on its own rhythm
-            const dr = Math.hypot(s.x - rx, s.y - ry);
-            if (dr < RS) target = Math.max(target, spark * Math.pow(1 - dr / RS, 1.5) * (0.35 + 0.65 * Math.max(0, Math.sin(t * s.sp + s.ph))));
-          }
+          const target = d < R ? strength * Math.pow(1 - d / R, 2) : 0;
           s.heat += (target - s.heat) * (target > s.heat ? 0.22 : 0.05); // quick to light, slow to fade
           if (s.heat > 0.01) {
             const h = s.heat;
@@ -184,7 +172,7 @@ export function HeroStars({
       }
       ctx.clearRect(0, 0, width, height);
     };
-  }, [kind, width, height, active, pointerArea, sparkle, ring?.x, ring?.y]);
+  }, [kind, width, height, active, pointerArea, sparkle]);
 
   return <canvas ref={ref} aria-hidden style={{ position: "absolute", inset: 0, width, height, pointerEvents: "none" }} />;
 }

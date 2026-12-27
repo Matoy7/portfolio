@@ -15,7 +15,6 @@ import { HeroStars } from "./HeroStars";
  */
 
 const GOLD = "#e0b05c"; // sampled from the reference ring
-const GOLD_HI = "#f2c877";
 const CREAM = "#eee7d5"; // sampled from the reference play triangle
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -35,7 +34,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
   const [started, setStarted] = useState(false); // video element exists (loads only after Play)
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false); // video shown over the poster
-  const sparkle = useRef(false); // Play hovered: stars around it sparkle
+  const sparkle = useRef(false); // Play hovered: the cursor star-light rests
 
   // cover-fit the film frame into the hero box
   useLayoutEffect(() => {
@@ -90,7 +89,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
           <img src={film.poster} alt="Yotam Eliraz, Design Engineer" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
           {/* twinkling star + cursor-lit stars over the still (hidden while the film plays) */}
           <div style={{ position: "absolute", inset: 0, opacity: playing ? 0 : 1, transition: `opacity 600ms ${EASE}`, pointerEvents: "none" }}>
-            <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} sparkle={sparkle} ring={film.ring} />
+            <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} sparkle={sparkle} />
           </div>
           {started && (
             <video
@@ -137,6 +136,14 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
           >
             <span className="film-play-inner" style={{ display: "block", width: d, height: d }}>
               <svg viewBox="0 0 128 128" width="100%" height="100%" aria-hidden style={{ display: "block", overflow: "visible" }}>
+                <defs>
+                  <radialGradient id={`film-fill-${variant}`} cx="38%" cy="32%" r="75%">
+                    <stop offset="0%" stopColor="#bd8a3c" />
+                    <stop offset="100%" stopColor="#a4702a" />
+                  </radialGradient>
+                </defs>
+                {/* gold fill that appears on hover (sampled from the reference) */}
+                <circle className="film-play-fill" cx="64" cy="64" r="61" fill={`url(#film-fill-${variant})`} />
                 <circle className="film-play-ring" cx="64" cy="64" r="62" fill="none" strokeWidth="2.6" />
                 <path className="film-play-tri" d="M54 45.5 L85 64 L54 82.5 Z" strokeLinejoin="round" strokeWidth="2" />
               </svg>
@@ -148,16 +155,20 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
         .film-play-inner { transition: transform 420ms ${EASE}, filter 420ms ${EASE}; filter: drop-shadow(0 0 3px rgba(224,176,92,0.35)); }
         .film-play-ring { stroke: ${GOLD}; transition: stroke 420ms ${EASE}; }
         .film-play-tri { fill: ${CREAM}; stroke: ${CREAM}; transition: fill 420ms ${EASE}, stroke 420ms ${EASE}; }
+        .film-play-fill { opacity: 0; transition: opacity 380ms ${EASE}; }
         @media (hover: hover) {
-          .film-play:hover .film-play-inner { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(242,200,119,0.55)) drop-shadow(0 0 22px rgba(224,176,92,0.25)); }
-          .film-play:hover .film-play-ring { stroke: ${GOLD_HI}; }
-          .film-play:hover .film-play-tri { fill: #fffaf0; stroke: #fffaf0; }
+          .film-play:hover .film-play-inner { transform: scale(1.04); filter: drop-shadow(0 0 8px rgba(224,176,92,0.45)); }
+          .film-play:hover .film-play-fill { opacity: 1; }
+          .film-play:hover .film-play-ring { stroke: #f5c159; }
+          .film-play:hover .film-play-tri { fill: #f9edd1; stroke: #f9edd1; }
         }
         .film-play:focus-visible { outline: none; }
-        .film-play:focus-visible .film-play-inner { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(242,200,119,0.7)); }
-        .film-play:focus-visible .film-play-ring { stroke: ${GOLD_HI}; }
+        .film-play:focus-visible .film-play-inner { transform: scale(1.04); filter: drop-shadow(0 0 8px rgba(224,176,92,0.55)); }
+        .film-play:focus-visible .film-play-fill { opacity: 1; }
+        .film-play:focus-visible .film-play-ring { stroke: #f5c159; }
         .film-play-touch:active .film-play-inner { transform: scale(0.94); filter: drop-shadow(0 0 12px rgba(242,200,119,0.6)); transition-duration: 120ms; }
-        .film-play-touch:active .film-play-ring { stroke: ${GOLD_HI}; }
+        .film-play-touch:active .film-play-ring { stroke: #f5c159; }
+        .film-play-touch:active .film-play-fill { opacity: 1; transition-duration: 120ms; }
       `}</style>
     </div>
   );
