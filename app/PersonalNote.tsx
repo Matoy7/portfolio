@@ -17,7 +17,7 @@ const CARD = "#faf8f5"; // warm off-white
 const FONT = "Inter, sans-serif";
 
 const LABEL_STYLE = (mobile: boolean) =>
-  ({ margin: 0, fontSize: mobile ? 12 : 15, lineHeight: 1.4, fontWeight: 600, letterSpacing: mobile ? "3px" : "4px", textTransform: "uppercase", color: LABEL }) as const;
+  ({ margin: 0, fontSize: mobile ? 12 : 13, lineHeight: 1.4, fontWeight: 600, letterSpacing: mobile ? "3px" : "3.6px", textTransform: "uppercase", color: LABEL }) as const;
 
 function Card({ mobile }: { mobile: boolean }) {
   return (
@@ -25,7 +25,7 @@ function Card({ mobile }: { mobile: boolean }) {
       style={{
         background: CARD,
         borderRadius: mobile ? 18 : 20,
-        padding: mobile ? "26px 22px 28px" : "52px 56px",
+        padding: mobile ? "26px 22px 28px" : "28px 52px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -36,11 +36,11 @@ function Card({ mobile }: { mobile: boolean }) {
       }}
     >
       <p style={LABEL_STYLE(mobile)}>On a personal note</p>
-      <p style={{ margin: mobile ? "16px 0 0" : "22px 0 0", fontSize: mobile ? 18 : 26, lineHeight: mobile ? 1.5 : 1.45, fontWeight: 400, letterSpacing: mobile ? "-0.2px" : "-0.4px" }}>{NOTE_INTRO}</p>
-      <p style={{ ...LABEL_STYLE(mobile), marginTop: mobile ? 26 : 36 }}>I'm also:</p>
-      <ul style={{ listStyle: "none", margin: mobile ? "14px 0 0" : "18px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: mobile ? 14 : 18 }}>
+      <p style={{ margin: mobile ? "16px 0 0" : "14px 0 0", fontSize: mobile ? 18 : 21, lineHeight: mobile ? 1.5 : 1.45, fontWeight: 400, letterSpacing: mobile ? "-0.2px" : "-0.3px" }}>{NOTE_INTRO}</p>
+      <p style={{ ...LABEL_STYLE(mobile), marginTop: mobile ? 24 : 22 }}>I'm also:</p>
+      <ul style={{ listStyle: "none", margin: mobile ? "14px 0 0" : "10px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: mobile ? 14 : 9 }}>
         {NOTE_POINTS.map((t) => (
-          <li key={t} style={{ display: "flex", alignItems: "center", gap: mobile ? 12 : 16, fontSize: mobile ? 17 : 22, lineHeight: 1.4, letterSpacing: "-0.2px" }}>
+          <li key={t} style={{ display: "flex", alignItems: "center", gap: mobile ? 12 : 14, fontSize: mobile ? 17 : 19, lineHeight: 1.4, letterSpacing: "-0.2px" }}>
             <span aria-hidden style={{ flexShrink: 0, width: mobile ? 7 : 8, height: mobile ? 7 : 8, borderRadius: "50%", background: INK }} />
             {t}
           </li>
@@ -53,7 +53,7 @@ function Card({ mobile }: { mobile: boolean }) {
 function Photo({ mobile }: { mobile: boolean }) {
   return (
     <div style={{ borderRadius: mobile ? 18 : 20, overflow: "hidden", height: mobile ? "auto" : "100%", aspectRatio: mobile ? "3 / 2" : undefined, background: "#e9e7e2" }}>
-      <img src={photo} alt="Yotam Eliraz above Český Krumlov" draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: mobile ? "50% 40%" : "50% 45%" }} />
+      <img src={photo} alt="Yotam Eliraz above Český Krumlov" draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: mobile ? "50% 40%" : "50% 62%" }} />
     </div>
   );
 }
@@ -68,7 +68,7 @@ export function PersonalNote({ variant }: { variant: "desktop" | "mobile" }) {
     );
   }
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.12fr) minmax(0, 1fr)", gap: 20, minHeight: 500, alignItems: "stretch" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.12fr) minmax(0, 1fr)", gap: 20, height: 400, alignItems: "stretch" }}>
       <Photo mobile={false} />
       <Card mobile={false} />
     </div>
