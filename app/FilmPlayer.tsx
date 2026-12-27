@@ -35,6 +35,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
   const [started, setStarted] = useState(false); // video element exists (loads only after Play)
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false); // video shown over the poster
+  const sparkle = useRef(false); // Play hovered: stars around it sparkle
 
   // cover-fit the film frame into the hero box
   useLayoutEffect(() => {
@@ -89,7 +90,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
           <img src={film.poster} alt="Yotam Eliraz, Design Engineer" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
           {/* twinkling star + cursor-lit stars over the still (hidden while the film plays) */}
           <div style={{ position: "absolute", inset: 0, opacity: playing ? 0 : 1, transition: `opacity 600ms ${EASE}`, pointerEvents: "none" }}>
-            <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} />
+            <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} sparkle={sparkle} ring={film.ring} />
           </div>
           {started && (
             <video
@@ -107,6 +108,10 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
             type="button"
             aria-label="Play film"
             onClick={play}
+            onMouseEnter={() => (sparkle.current = true)}
+            onMouseLeave={() => (sparkle.current = false)}
+            onFocus={() => (sparkle.current = true)}
+            onBlur={() => (sparkle.current = false)}
             className={`film-play ${mobile ? "film-play-touch" : ""}`}
             tabIndex={busy ? -1 : 0}
             style={{
@@ -159,5 +164,5 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
 }
 
 /** ring placement measured from the reference against each film's last frame */
-export const FILM_RING_WIDE = { x: 0.5, y: 731 / 1080, d: 63 / 1920 }; // half the reference size
-export const FILM_RING_TALL = { x: 0.5, y: 1215 / 1920, d: 63 / 1080 }; // half the reference size
+export const FILM_RING_WIDE = { x: 0.5, y: 686 / 1080, d: 71 / 1920 }; // ~45px under the subtitle line
+export const FILM_RING_TALL = { x: 0.5, y: 1170 / 1920, d: 71 / 1080 }; // same spacing as wide
