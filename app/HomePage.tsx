@@ -220,7 +220,7 @@ function StickyNav({
         {[
           { label: "Work", onClick: onScrollWork },
           { label: "About", onClick: onNavigateAbout },
-          { label: "CV", onClick: () => window.open("https://raw.githubusercontent.com/Matoy7/portfolio/main/app/CV.pdf", "_blank") },
+          { label: "CV", onClick: () => window.open("https://raw.githubusercontent.com/Matoy7/portfolio/main/app/Yotam%20Eliraz%20-%20Design%20Engineer.pdf", "_blank") },
           { label: "Contact", onClick: onScrollContact },
         ].map((item) => (
           <span

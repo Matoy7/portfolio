@@ -189,7 +189,7 @@ export default function NewHero({ video, onNavigateAbout, onScrollContact, onScr
               <span className="absolute left-1/2 -translate-x-1/2 bottom-[-3px] h-[2px] bg-[#161616] w-[92%] scale-x-0 group-hover:scale-x-100 transition-transform duration-[220ms] ease-in-out origin-left" />
             </span>
             <a
-              href="https://raw.githubusercontent.com/Matoy7/portfolio/main/app/CV.pdf"
+              href="https://raw.githubusercontent.com/Matoy7/portfolio/main/app/Yotam%20Eliraz%20-%20Design%20Engineer.pdf"
               target="_blank"
               className="relative shrink-0 text-[#161616] cursor-pointer group"
             >
