@@ -3,6 +3,7 @@ import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
 import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
+import { PersonalNote } from "./PersonalNote";
 import heroFilm from "@/imports/hero-film.mp4";
 import heroPosterWide from "@/imports/hero-poster-wide.webp";
 import { FILM_RING_WIDE } from "./FilmPlayer";
@@ -648,6 +649,19 @@ function FaqAccordionItem({
   );
 }
 
+/* ── On a personal note (replaces the FAQ on the page) ───────────────── */
+
+function PersonalNoteSection() {
+  const upscale = useHomeUpscale();
+  return (
+    <section id="personal" className="w-full flex justify-center px-8" style={{ marginTop: "96px", zoom: upscale }}>
+      <Reveal className="w-full" style={{ maxWidth: "1180px" }}>
+        <PersonalNote variant="desktop" />
+      </Reveal>
+    </section>
+  );
+}
+
 function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(null);
   const upscale = useHomeUpscale();
@@ -1063,7 +1077,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
 
       <AtAGlanceSection />
 
-      <FaqSection />
+      <PersonalNoteSection />
 
       <SiteFooter />
     </div>
