@@ -3,19 +3,21 @@ import photo from "@/imports/about/about-photo-personal.webp";
 /**
  * Homepage "On a personal note" (replaces the FAQ).
  * Yotam's photo in a rounded frame next to a soft card with a short intro and three
- * personal facts — in the portfolio's own language: Inter, #121111 / #161616 ink,
- * 20px radii, the wide-tracked uppercase label, and the site's yellow accent.
+ * personal facts — in the portfolio's own language: Inter, black / dark-grey ink only,
+ * 20px radii and the wide-tracked uppercase labels (no colour accents).
  * Desktop: photo and card side by side. Mobile: stacked.
  */
 
 export const NOTE_INTRO = "I'm Yotam, a Product and UI/UX Designer with a background in software engineering and 15 years of experience in tech.";
-export const NOTE_POINTS = ["Dog lover", "Coffee enthusiast", "Film buff"];
+export const NOTE_POINTS = ["Tel Aviv based", "Dog lover", "Coffee enthusiast", "Film buff"];
 
 const INK = "#161616";
-const LABEL = "#121111";
-const YELLOW = "#FFE54D";
-const CARD = "#f7f6f3";
+const LABEL = "#4a4a4f"; // understated dark grey for the headings
+const CARD = "#faf8f5"; // warm off-white
 const FONT = "Inter, sans-serif";
+
+const LABEL_STYLE = (mobile: boolean) =>
+  ({ margin: 0, fontSize: mobile ? 12 : 15, lineHeight: 1.4, fontWeight: 600, letterSpacing: mobile ? "3px" : "4px", textTransform: "uppercase", color: LABEL }) as const;
 
 function Card({ mobile }: { mobile: boolean }) {
   return (
@@ -23,7 +25,7 @@ function Card({ mobile }: { mobile: boolean }) {
       style={{
         background: CARD,
         borderRadius: mobile ? 18 : 20,
-        padding: mobile ? "26px 22px 28px" : "52px 52px",
+        padding: mobile ? "26px 22px 28px" : "52px 56px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -33,15 +35,13 @@ function Card({ mobile }: { mobile: boolean }) {
         boxSizing: "border-box",
       }}
     >
-      <p style={{ margin: 0, fontSize: mobile ? 12 : 15, lineHeight: 1.4, fontWeight: 600, letterSpacing: mobile ? "3px" : "4px", textTransform: "uppercase", color: LABEL }}>
-        On a personal note..
-      </p>
-      <div aria-hidden style={{ width: mobile ? 36 : 44, height: mobile ? 4 : 5, borderRadius: 3, background: YELLOW, marginTop: mobile ? 10 : 14 }} />
-      <p style={{ margin: mobile ? "20px 0 0" : "28px 0 0", fontSize: mobile ? 18 : 26, lineHeight: mobile ? 1.5 : 1.45, fontWeight: 500, letterSpacing: mobile ? "-0.2px" : "-0.4px" }}>{NOTE_INTRO}</p>
-      <ul style={{ listStyle: "none", margin: mobile ? "20px 0 0" : "30px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: mobile ? 10 : 14 }}>
+      <p style={LABEL_STYLE(mobile)}>On a personal note</p>
+      <p style={{ margin: mobile ? "16px 0 0" : "22px 0 0", fontSize: mobile ? 18 : 26, lineHeight: mobile ? 1.5 : 1.45, fontWeight: 400, letterSpacing: mobile ? "-0.2px" : "-0.4px" }}>{NOTE_INTRO}</p>
+      <p style={{ ...LABEL_STYLE(mobile), marginTop: mobile ? 26 : 36 }}>I'm also:</p>
+      <ul style={{ listStyle: "none", margin: mobile ? "14px 0 0" : "18px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: mobile ? 14 : 18 }}>
         {NOTE_POINTS.map((t) => (
           <li key={t} style={{ display: "flex", alignItems: "center", gap: mobile ? 12 : 16, fontSize: mobile ? 17 : 22, lineHeight: 1.4, letterSpacing: "-0.2px" }}>
-            <span aria-hidden style={{ flexShrink: 0, width: mobile ? 8 : 10, height: mobile ? 8 : 10, borderRadius: "50%", background: YELLOW, boxShadow: "inset 0 0 0 1px rgba(22,22,22,0.12)" }} />
+            <span aria-hidden style={{ flexShrink: 0, width: mobile ? 7 : 8, height: mobile ? 7 : 8, borderRadius: "50%", background: INK }} />
             {t}
           </li>
         ))}
@@ -52,7 +52,7 @@ function Card({ mobile }: { mobile: boolean }) {
 
 function Photo({ mobile }: { mobile: boolean }) {
   return (
-    <div style={{ borderRadius: mobile ? 18 : 20, overflow: "hidden", height: mobile ? "auto" : "100%", aspectRatio: mobile ? "4 / 3" : undefined, background: "#e9e7e2" }}>
+    <div style={{ borderRadius: mobile ? 18 : 20, overflow: "hidden", height: mobile ? "auto" : "100%", aspectRatio: mobile ? "3 / 2" : undefined, background: "#e9e7e2" }}>
       <img src={photo} alt="Yotam Eliraz above Český Krumlov" draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: mobile ? "50% 40%" : "50% 45%" }} />
     </div>
   );
@@ -68,7 +68,7 @@ export function PersonalNote({ variant }: { variant: "desktop" | "mobile" }) {
     );
   }
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.12fr) minmax(0, 1fr)", gap: 20, height: 480 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.12fr) minmax(0, 1fr)", gap: 20, minHeight: 500, alignItems: "stretch" }}>
       <Photo mobile={false} />
       <Card mobile={false} />
     </div>
