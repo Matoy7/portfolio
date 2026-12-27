@@ -8,7 +8,7 @@ import photo from "@/imports/about/about-photo-personal.webp";
  * Desktop: photo and card side by side. Mobile: stacked.
  */
 
-export const NOTE_INTRO = "I'm a team player and love connecting with people, exchanging ideas, learning new things, and sharing opinions.";
+export const NOTE_INTRO = "Married +3, love connecting with people, exchanging ideas, learning new things, and sharing opinions.";
 export const NOTE_POINTS = ["Tel Aviv based", "Dog lover", "Coffee enthusiast", "Film buff"];
 
 const INK = "#161616";
