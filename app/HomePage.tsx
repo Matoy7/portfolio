@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
-import HighlightMark from "./HighlightMark";
 import NewHero from "./NewHero";
 import { PersonalNote } from "./PersonalNote";
 import heroFilm from "@/imports/hero-film.mp4";
@@ -995,7 +994,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
             className="flex-[1_0_0] font-['Inter',sans-serif] font-semibold leading-[29.01px] min-w-px not-italic relative text-[#121111] text-[22px] tracking-[5.8019px] uppercase whitespace-nowrap"
             dir="auto"
           >
-            Selected <HighlightMark delay={400} bleed={[0.3, 0.05]}>Case Studies</HighlightMark>
+            Selected Case Studies
           </p>
           </div>
         </Reveal>
