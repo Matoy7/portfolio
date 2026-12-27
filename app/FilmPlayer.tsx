@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HeroStars } from "./HeroStars";
 
 /**
  * Homepage hero film (desktop + mobile).
@@ -86,6 +87,10 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
       {size && (
         <div style={{ position: "absolute", left: "50%", top: "50%", width: size.w, height: size.h, transform: "translate(-50%, -50%)" }}>
           <img src={film.poster} alt="Yotam Eliraz, Design Engineer" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
+          {/* twinkling star + cursor-lit stars over the still (hidden while the film plays) */}
+          <div style={{ position: "absolute", inset: 0, opacity: playing ? 0 : 1, transition: `opacity 600ms ${EASE}`, pointerEvents: "none" }}>
+            <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} />
+          </div>
           {started && (
             <video
               ref={videoRef}
@@ -108,8 +113,11 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
               position: "absolute",
               left: `${film.ring.x * 100}%`,
               top: `${film.ring.y * 100}%`,
-              width: d,
-              height: d,
+              // the ring is drawn at d; the button keeps a 44px minimum touch target around it
+              width: Math.max(d, 44),
+              height: Math.max(d, 44),
+              display: "grid",
+              placeItems: "center",
               padding: 0,
               border: "none",
               background: "transparent",
@@ -122,7 +130,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            <span className="film-play-inner" style={{ display: "block", width: "100%", height: "100%" }}>
+            <span className="film-play-inner" style={{ display: "block", width: d, height: d }}>
               <svg viewBox="0 0 128 128" width="100%" height="100%" aria-hidden style={{ display: "block", overflow: "visible" }}>
                 <circle className="film-play-ring" cx="64" cy="64" r="62" fill="none" strokeWidth="2.6" />
                 <path className="film-play-tri" d="M54 45.5 L85 64 L54 82.5 Z" strokeLinejoin="round" strokeWidth="2" />
@@ -151,5 +159,5 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
 }
 
 /** ring placement measured from the reference against each film's last frame */
-export const FILM_RING_WIDE = { x: 0.5, y: 731 / 1080, d: 126 / 1920 };
-export const FILM_RING_TALL = { x: 0.5, y: 1215 / 1920, d: 126 / 1080 };
+export const FILM_RING_WIDE = { x: 0.5, y: 731 / 1080, d: 63 / 1920 }; // half the reference size
+export const FILM_RING_TALL = { x: 0.5, y: 1215 / 1920, d: 63 / 1080 }; // half the reference size
