@@ -61,20 +61,26 @@ function SunI() {
   // background of the "i" — no extra element inside the text, so the name copies cleanly
   const SIZE = 0.32; // em (the disc is 43% of the image ≈ the size of Jost Bold's i-dot)
   const PAD = 0.12; // em of extra paint room each side (cancelled by margins, so layout is untouched)
-  // a brief four-point diffraction sparkle (CSS pseudo-element, so it isn't part of the text)
-  const SPARK = 0.34; // em: the beams reach a little past the sun's disc (≈0.14em)
-  const sparkSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'>
+  // cinematic twinkle: every ~5s the star bursts — the core flashes warm white, the glow swells,
+  // and a thin diffraction cross shoots out and retracts (two pseudo-elements, so nothing is added to the text)
+  const BEAMS = 1.5; // em: the cross reaches ~5 sun-diameters each side at its peak
+  const FLASH = 0.62; // em: core flash + glow swell
+  const beamSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'>
     <defs>
-      <linearGradient id='h' x1='-1' x2='1' y1='0' y2='0' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#fff3d6' stop-opacity='0'/><stop offset='0.5' stop-color='#fffaf0' stop-opacity='0.95'/><stop offset='1' stop-color='#fff3d6' stop-opacity='0'/></linearGradient>
-      <linearGradient id='v' x1='0' x2='0' y1='-1' y2='1' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#fff3d6' stop-opacity='0'/><stop offset='0.5' stop-color='#fffaf0' stop-opacity='0.95'/><stop offset='1' stop-color='#fff3d6' stop-opacity='0'/></linearGradient>
-      <radialGradient id='c'><stop offset='0' stop-color='#ffffff'/><stop offset='0.45' stop-color='#fff6dc' stop-opacity='0.75'/><stop offset='1' stop-color='#ffe2a0' stop-opacity='0'/></radialGradient>
-      <filter id='s' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='0.012'/></filter>
+      <linearGradient id='h' x1='-1' x2='1' y1='0' y2='0' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#ffcf6e' stop-opacity='0'/><stop offset='0.3' stop-color='#ffd98a' stop-opacity='0.55'/><stop offset='0.5' stop-color='#fffaf0'/><stop offset='0.7' stop-color='#ffd98a' stop-opacity='0.55'/><stop offset='1' stop-color='#ffcf6e' stop-opacity='0'/></linearGradient>
+      <linearGradient id='v' x1='0' x2='0' y1='-1' y2='1' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#ffcf6e' stop-opacity='0'/><stop offset='0.3' stop-color='#ffd98a' stop-opacity='0.55'/><stop offset='0.5' stop-color='#fffaf0'/><stop offset='0.7' stop-color='#ffd98a' stop-opacity='0.55'/><stop offset='1' stop-color='#ffcf6e' stop-opacity='0'/></linearGradient>
+      <filter id='g' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='0.018'/></filter>
     </defs>
-    <g filter='url(#s)'>
-      <ellipse rx='1' ry='0.028' fill='url(#h)'/>
-      <ellipse rx='0.028' ry='1' fill='url(#v)'/>
-      <circle r='0.2' fill='url(#c)'/>
+    <g filter='url(#g)'>
+      <ellipse rx='1' ry='0.045' fill='url(#h)' opacity='0.9'/>
+      <ellipse rx='0.045' ry='1' fill='url(#v)' opacity='0.9'/>
     </g>
+    <ellipse rx='0.96' ry='0.014' fill='url(#h)'/>
+    <ellipse rx='0.014' ry='0.96' fill='url(#v)'/>
+  </svg>`;
+  const flashSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'>
+    <defs><radialGradient id='c'><stop offset='0' stop-color='#ffffff'/><stop offset='0.22' stop-color='#fff8e6' stop-opacity='0.95'/><stop offset='0.42' stop-color='#ffe2a0' stop-opacity='0.7'/><stop offset='0.7' stop-color='#f5b53a' stop-opacity='0.28'/><stop offset='1' stop-color='#eba50e' stop-opacity='0'/></radialGradient></defs>
+    <circle r='1' fill='url(#c)'/>
   </svg>`;
   return (
     <span
@@ -92,27 +98,53 @@ function SunI() {
       }}
     >
       <style>{`
-        .sun-i::after {
+        .sun-i::before, .sun-i::after {
           content: "";
           position: absolute;
-          left: ${PAD + J.dotX - SPARK / 2}em;
-          top: ${J.ascent - J.dotY - SPARK / 2}em;
-          width: ${SPARK}em;
-          height: ${SPARK}em;
-          background: url("data:image/svg+xml,${encodeURIComponent(sparkSvg)}") center / 100% 100% no-repeat;
-          opacity: 0;
-          transform: scale(0.35);
           pointer-events: none;
-          animation: sun-spark 6.2s ease-in-out 2.4s infinite;
+          mix-blend-mode: screen;
+          opacity: 0;
+          animation-duration: 5s;
+          animation-iteration-count: infinite;
+          animation-delay: 1.2s;
+          animation-fill-mode: both;
         }
-        /* ~700ms of each cycle: the beams grow out and the centre brightens, then they fade back */
-        @keyframes sun-spark {
-          0% { opacity: 0; transform: scale(0.35); }
-          5.6% { opacity: 1; transform: scale(1); }
-          11.3% { opacity: 0; transform: scale(0.5); }
-          100% { opacity: 0; transform: scale(0.35); }
+        /* core flash + glow swell */
+        .sun-i::before {
+          left: ${PAD + J.dotX - FLASH / 2}em;
+          top: ${J.ascent - J.dotY - FLASH / 2}em;
+          width: ${FLASH}em;
+          height: ${FLASH}em;
+          background: url("data:image/svg+xml,${encodeURIComponent(flashSvg)}") center / 100% 100% no-repeat;
+          animation-name: sun-flash;
         }
-        @media (prefers-reduced-motion: reduce) { .sun-i::after { animation: none; opacity: 0; } }
+        /* diffraction cross */
+        .sun-i::after {
+          left: ${PAD + J.dotX - BEAMS / 2}em;
+          top: ${J.ascent - J.dotY - BEAMS / 2}em;
+          width: ${BEAMS}em;
+          height: ${BEAMS}em;
+          background: url("data:image/svg+xml,${encodeURIComponent(beamSvg)}") center / 100% 100% no-repeat;
+          animation-name: sun-cross;
+        }
+        /* one burst ≈ 1.1s of each 5s cycle (0%–22%) */
+        @keyframes sun-flash {
+          0%   { opacity: 0;    transform: scale(0.55); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+          7%   { opacity: 0.75; transform: scale(0.95); }
+          10%  { opacity: 1;    transform: scale(1.25); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+          16%  { opacity: 0.45; transform: scale(0.95); }
+          22%  { opacity: 0;    transform: scale(0.7); }
+          100% { opacity: 0;    transform: scale(0.55); }
+        }
+        @keyframes sun-cross {
+          0%   { opacity: 0;    transform: scale(0.15); animation-timing-function: cubic-bezier(0.25, 0, 0.15, 1); }
+          6%   { opacity: 0.7;  transform: scale(0.55); }
+          10%  { opacity: 1;    transform: scale(1); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+          15%  { opacity: 0.65; transform: scale(0.6); }
+          22%  { opacity: 0;    transform: scale(0.2); }
+          100% { opacity: 0;    transform: scale(0.15); }
+        }
+        @media (prefers-reduced-motion: reduce) { .sun-i::before, .sun-i::after { animation: none; opacity: 0; } }
       `}</style>
       {/* inline-block box (line-height 1): baseline 0.8475em from its top; keep only the stem */}
       <span style={{ display: "inline-block", clipPath: `inset(${J.baseline - 0.52}em -0.1em -0.3em -0.1em)` }}>i</span>
