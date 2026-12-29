@@ -42,7 +42,9 @@ const NAME = "Yotam Eliraz";
 const J = { width: 4.925, iLeft: 3.46, dotX: 0.113, dotY: 0.67, baseline: 0.8475 };
 const NAME_EM = 140; // font size in poster px
 const NAME_CREAM = "#ecebe2"; // sampled from the original lettering
-const LINE_GOLD = "#c9a14f";
+const LINE_GOLD = "#eba50e"; // sampled from the reference
+// lines measured on the reference relative to the subtitle's cap height (26px there = 22.4 poster px here)
+const LINE = { length: 86, thickness: 3, gapToText: 46 };
 
 function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
   const map = (starMap as unknown as Record<string, { w: number; h: number; hero: [number, number] }>)[kind];
@@ -77,8 +79,8 @@ function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
       >
         {NAME}
       </h1>
-      <div style={{ position: "absolute", left: 0, right: 0, top: u(subY), transform: "translateY(-50%)", display: "flex", justifyContent: "center", alignItems: "center", gap: u(36) }}>
-        <span aria-hidden style={{ width: u(104), height: Math.max(1, u(2)), background: LINE_GOLD, opacity: 0.9 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: u(subY), transform: "translateY(-50%)", display: "flex", justifyContent: "center", alignItems: "center", gap: u(LINE.gapToText - 13.5) }}>
+        <span aria-hidden style={{ width: u(LINE.length), height: Math.max(1.5, u(LINE.thickness)), background: LINE_GOLD, flexShrink: 0 }} />
         <p
           style={{
             margin: 0,
@@ -96,7 +98,7 @@ function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
         >
           Design Engineer
         </p>
-        <span aria-hidden style={{ width: u(104), height: Math.max(1, u(2)), background: LINE_GOLD, opacity: 0.9 }} />
+        <span aria-hidden style={{ width: u(LINE.length), height: Math.max(1.5, u(LINE.thickness)), background: LINE_GOLD, flexShrink: 0 }} />
       </div>
     </div>
   );
