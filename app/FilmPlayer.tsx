@@ -19,6 +19,7 @@ import sunImg from "@/imports/hero-sun.png";
 const GOLD = "#e0b05c"; // sampled from the reference ring
 const CREAM = "#eee7d5"; // sampled from the reference play triangle
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const HILLS_COLOR = "#161616"; // = the intro section below (IntroStatement bg-[#161616])
 
 export type FilmFrame = {
   /** the film; leave out for a still-only hero (no Play button, no video) */
@@ -30,6 +31,8 @@ export type FilmFrame = {
   ring?: { x: number; y: number; d: number };
   /** live, selectable "Yotam Eliraz / Design Engineer" over the (text-free) still */
   title?: boolean;
+  /** alpha mask of the mountains/hills silhouette (poster size); painted in the section-below colour */
+  hills?: string;
 };
 
 /* ── Live hero title ────────────────────────────────────────────────────
@@ -239,6 +242,24 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
       {size && (
         <div style={{ position: "absolute", left: "50%", top: "50%", width: size.w, height: size.h, transform: "translate(-50%, -50%)" }}>
           <img src={film.poster} alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
+          {film.hills && (
+            // the horizon silhouette in exactly the dark section's colour, so the hills run straight into it
+            <div
+              aria-hidden
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: HILLS_COLOR,
+                WebkitMaskImage: `url(${film.hills})`,
+                maskImage: `url(${film.hills})`,
+                WebkitMaskSize: "100% 100%",
+                maskSize: "100% 100%",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                pointerEvents: "none",
+              }}
+            />
+          )}
           {/* twinkling star + cursor-lit stars over the still (hidden while the film plays) */}
           <div style={{ position: "absolute", inset: 0, opacity: playing ? 0 : 1, transition: `opacity 600ms ${EASE}`, pointerEvents: "none" }}>
             <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} sparkle={sparkle} />

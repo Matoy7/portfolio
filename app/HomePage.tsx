@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import heroHillsWide from "@/imports/hero-hills-wide.png";
 import { useHomeFont } from "./useHomeFont";
 import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
@@ -969,7 +970,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
       {/* ── New Hero (desktop only, full width, includes its own nav) ─── */}
       <div className="w-full">
         <NewHero
-          video={{ poster: heroPosterWide, w: 1920, h: 1080, title: true }}
+          video={{ poster: heroPosterWide, w: 1920, h: 1080, title: true, hills: heroHillsWide }}
           onNavigateAbout={() => document.getElementById("at-a-glance")?.scrollIntoView({ behavior: "smooth" })}
           onScrollContact={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
           onScrollWork={() => document.getElementById("case-studies")?.scrollIntoView({ behavior: "smooth" })}
