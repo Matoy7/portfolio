@@ -6,14 +6,13 @@ import { useLightbox } from "./Enlargeable";
  * Shared "sliding drawer" section used by the Pulse case study
  * (08 / Design Concepts · Primary KPI and 10 / Revenue).
  *
- * Closed: the character with her tablet sits at its reduced size next to the
- * section's text. The tablet is the shared premium frame (DeviceFrame) with the
- * original screenshot inside; the character is her own cut-out layer on top.
+ * Closed: the tablet sits at its reduced size next to the section's text. The
+ * tablet is the shared premium frame (DeviceFrame) with the original
+ * screenshot inside.
  * Open (click the screen): the tablet slides left and grows like a heavy
- * drawer being pulled out, over the text, which fades as it is covered. The
- * character fades away as it goes, so the enlarged view is the screen alone.
+ * drawer being pulled out, over the text, which fades as it is covered.
  * Close: click the screen again, anywhere on the background, or press Esc —
- * the tablet slides back and the character fades back in as it lands.
+ * the tablet slides back.
  *
  * Every section passes only its geometry; timing, easing and logic are
  * identical everywhere.
@@ -25,7 +24,7 @@ export const DRAWER_DURATION = 950;
 export type DrawerGeometry = {
   /** section size in artboard units */
   height: number;
-  /** illustration source size (px) — the character layer's canvas */
+  /** source canvas size (px) the device rectangle is measured on */
   src: { w: number; h: number };
   /** device bezel's outer rectangle in source px (the aluminium rim is drawn just outside it) */
   device: { x: number; y: number; w: number; h: number };
@@ -43,8 +42,8 @@ export function openAt(device: DrawerGeometry["device"], s: number, closedDevice
   return { k, x: target.left - device.x * s * k, y: target.top - device.y * s * k };
 }
 
-/** Character + framed tablet, drawn at `s` (source px → artboard px). Static; used inside the drawer and on its own. */
-export function DrawerArt({ g, s, figure, screen, alt, figureStyle }: { g: DrawerGeometry; s: number; figure: string; screen: string; alt: string; figureStyle?: CSSProperties }) {
+/** Framed tablet, drawn at `s` (source px → artboard px). Static; used inside the drawer and on its own. */
+export function DrawerArt({ g, s, screen, alt }: { g: DrawerGeometry; s: number; screen: string; alt: string }) {
   const screenW = (g.device.w - 2 * g.bezel) * s;
   const screenH = (g.device.h - 2 * g.bezel) * s;
   const { rim } = tabletFrameMetrics(screenW, g.bezel * s);
@@ -55,20 +54,12 @@ export function DrawerArt({ g, s, figure, screen, alt, figureStyle }: { g: Drawe
           <Screen src={screen} alt={alt} />
         </TabletFrame>
       </div>
-      <img
-        src={figure}
-        alt=""
-        aria-hidden
-        draggable={false}
-        style={{ position: "absolute", left: 0, top: 0, width: g.src.w * s, height: g.src.h * s, maxWidth: "none", display: "block", userSelect: "none", pointerEvents: "none", ...figureStyle }}
-      />
     </>
   );
 }
 
 export function DrawerSection({
   name,
-  figure,
   screen,
   alt,
   g,
@@ -79,8 +70,6 @@ export function DrawerSection({
   name: string;
   /** mobile: once pulled out, tapping the screen opens it in the full-screen lightbox */
   lightboxWhenOpen?: boolean;
-  /** the character on her own (transparent), on the `g.src` canvas */
-  figure: string;
   /** the original screenshot shown in the tablet */
   screen: string;
   alt: string;
@@ -152,7 +141,7 @@ export function DrawerSection({
         {children}
       </div>
 
-      {/* the drawer panel: character + screen as one piece */}
+      {/* the drawer panel: the framed screen */}
       <div
         style={{
           position: "absolute",
@@ -176,15 +165,7 @@ export function DrawerSection({
             transition: "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
-          {/* framed tablet + character; the character fades out while opening and back in as it lands */}
-          <DrawerArt
-            g={g}
-            s={s}
-            figure={figure}
-            screen={screen}
-            alt={alt}
-            figureStyle={{ opacity: open ? 0 : 1, transition: open ? "opacity 380ms ease 40ms" : `opacity 420ms ease ${DRAWER_DURATION - 380}ms` }}
-          />
+          <DrawerArt g={g} s={s} screen={screen} alt={alt} />
 
           {/* the screen is the control: click to pull it out, click again to put it back */}
           <div

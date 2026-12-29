@@ -5778,7 +5778,7 @@ function Container160() {
 }
 
 function ImagePrimaryKpiView() {
-  // same character + premium tablet frame as desktop 08 (app/PulseKpiDrawer)
+  // same premium tablet frame as desktop 08 (app/PulseKpiDrawer)
   return (
     <div className="relative shrink-0 w-full" data-name="Image (Primary KPI view)">
       <Enlargeable label="Pulse dashboard with the highlighted retention-rate KPI" render={(w) => <PulseKpiArt width={w} />}>
