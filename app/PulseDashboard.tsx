@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
-import lightDashboard from "@/imports/PulseDevices/dashboard-light.webp";
 import darkDashboard from "@/imports/PulseDevices/dashboard-dark.webp";
-import { TabletFrame, Screen } from "./DeviceFrame";
+import { TabletFrame } from "./DeviceFrame";
+import { PulseAppSim, SIM_RATIO } from "./PulseAppSim";
 import { Enlargeable } from "./Enlargeable";
 import { PULSE } from "./pulseTokens";
 import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
@@ -18,7 +18,7 @@ import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
 
 /** Section number — consecutive and identical on desktop and mobile (app/PulseLabel). */
 export const DASHBOARD_NUMBER = PULSE_SECTION.dashboard;
-export const DASHBOARD_HEADLINE: [string, string, string] = ["Total ", "visibility", " from the main screen"];
+export const DASHBOARD_HEADLINE: [string, string, string] = ["Pulse in ", "Action", ""];
 
 // design tokens (app/pulseTokens)
 const NAVY = PULSE.color.ink;
@@ -28,7 +28,9 @@ const BLOB = PULSE.color.lav100;
 const TRACK_OFF = PULSE.color.lav200;
 const FONT = PULSE.font;
 const EASE = PULSE.ease;
-const SCREEN_RATIO = 960 / 1315; // the original light/dark screens (cut from the earlier mockups, unaltered)
+const SCREEN_RATIO = SIM_RATIO; // the app screens (1920 × 1566), shown whole
+const DARK_RATIO = 968 / 1326; // the original dark Dashboard screen
+const DARK_BG = "rgb(25, 36, 55)"; // its page background, continued below it
 
 const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={DASHBOARD_NUMBER} text="Dashboard" desktop={desktop} />;
 
@@ -95,14 +97,20 @@ function DarkModeSwitch({ on, onToggle, scale, labelSize }: { on: boolean; onTog
   );
 }
 
-/** The two renders stacked; dark fades in over light. Full device always visible, aspect ratio kept. */
-/** Premium tablet frame with both screens stacked; dark fades in over light. `width` = outer width of the device. */
+/**
+ * Premium tablet frame. Light: the animated app walkthrough (app/PulseAppSim).
+ * Dark: the original dark Dashboard screen fades in over it (full width, top
+ * aligned, its page background continuing below) and the walkthrough pauses.
+ * `width` = outer width of the device.
+ */
 function Device({ dark, width }: { dark: boolean; width: number }) {
   const screenW = width / 1.0604; // frame adds bezel (2.6%) + rim (0.42%) on each side
   return (
     <TabletFrame screenW={screenW} screenH={screenW * SCREEN_RATIO}>
-      <Screen src={lightDashboard} alt="Pulse dashboard, light mode" style={{ opacity: dark ? 0 : 1, transition: `opacity 520ms ${EASE}` }} />
-      <Screen src={darkDashboard} alt="Pulse dashboard, dark mode" style={{ opacity: dark ? 1 : 0, transition: `opacity 520ms ${EASE}` }} />
+      <PulseAppSim paused={dark} />
+      <div aria-hidden={!dark} style={{ position: "absolute", inset: 0, background: DARK_BG, opacity: dark ? 1 : 0, transition: `opacity 520ms ${EASE}`, pointerEvents: "none" }}>
+        <img src={darkDashboard} alt="Pulse dashboard, dark mode" draggable={false} style={{ display: "block", width: "100%", height: `${(DARK_RATIO / SCREEN_RATIO) * 100}%`, maxWidth: "none" }} />
+      </div>
     </TabletFrame>
   );
 }

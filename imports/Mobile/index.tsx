@@ -6073,10 +6073,6 @@ export default function Mobile() {
       <PulseKeyInsightsMobile />
       <Section5 />
       <PulseDashboardMobile />
-      <Section9 />
-      <Section10 />
-      <Section11 />
-      <Section12 />
     </div>
   );
 }

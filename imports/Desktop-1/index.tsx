@@ -11122,10 +11122,6 @@ export default function Desktop() {
       <PulseKeyInsightsDesktop />
       <Container8 />
       <PulseDashboardDesktop />
-      <Frame3 />
-      <Frame7 />
-      <Frame10 />
-      <Frame19 />
     </div>
   );
 }
