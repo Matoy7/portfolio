@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { CustomCursor } from "./CustomCursor";
 import HomePage from "./HomePage";
 import PixelPerfectInvite from "./PixelPerfectInvite";
 import { haltSmoothScroll } from "./smoothScroll";
@@ -134,6 +135,7 @@ export default function App() {
       {/* PIXEL PERFECT invite: main page only, not inside case studies */}
       {route === "home" && <PixelPerfectInvite />}
       <PageCurtain ref={curtain} initialLabel={initialCurtain} />
+      <CustomCursor />
     </>
   );
 }
