@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PersonalNote } from "./PersonalNote";
-import heroFilmMobile from "@/imports/hero-film-mobile.mp4";
 import heroPosterTall from "@/imports/hero-poster-tall.webp";
-import { FilmPlayer, FILM_RING_TALL } from "./FilmPlayer";
+import { FilmPlayer } from "./FilmPlayer";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
 import { IntroStatement, ExpandingCard } from "./IntroStory";
@@ -288,8 +287,8 @@ function MobileHero({ nav }: { nav: React.ReactNode }) {
   // full-screen film hero, only the header on top — as on desktop
   return (
     <div className="m-hero-film relative w-full" style={{ height: "100svh", background: "#0b0b0b", overflow: "hidden" }}>
-      {/* poster still + Play ring; the film loads and plays only after a tap on Play */}
-      <FilmPlayer film={{ src: heroFilmMobile, poster: heroPosterTall, w: 1080, h: 1920, ring: FILM_RING_TALL }} variant="mobile" />
+      {/* the starry still with the name (+ twinkling stars); no film */}
+      <FilmPlayer film={{ poster: heroPosterTall, w: 1080, h: 1920 }} variant="mobile" />
       <div className="absolute left-0 top-0 w-full" style={{ zIndex: 2 }}>
         {nav}
       </div>

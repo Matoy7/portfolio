@@ -78,7 +78,7 @@ export default function NewHero({ video, onNavigateAbout, onScrollContact, onScr
     >
       {video && (
         <>
-          {/* poster still + Play ring; the film loads and plays only after Play */}
+          {/* the starry still with the name (+ twinkling / cursor-lit stars); no film */}
           <FilmPlayer film={video} variant="desktop" />
           {/* the nav sits on the film: white type */}
           <style>{`

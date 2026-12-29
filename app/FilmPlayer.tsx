@@ -19,12 +19,13 @@ const CREAM = "#eee7d5"; // sampled from the reference play triangle
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export type FilmFrame = {
-  src: string;
+  /** the film; leave out for a still-only hero (no Play button, no video) */
+  src?: string;
   poster: string;
   w: number;
   h: number;
   /** ring centre and diameter as fractions of the frame (x, y of centre; d of frame width) */
-  ring: { x: number; y: number; d: number };
+  ring?: { x: number; y: number; d: number };
 };
 
 export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "desktop" | "mobile" }) {
@@ -79,7 +80,8 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
   }, [started]);
 
   const busy = started && (playing || !visible); // pressed, loading or playing
-  const d = size ? size.w * film.ring.d : 0;
+  const d = size && film.ring ? size.w * film.ring.d : 0;
+  const hasFilm = Boolean(film.src && film.ring);
   const mobile = variant === "mobile";
 
   return (
@@ -91,7 +93,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
           <div style={{ position: "absolute", inset: 0, opacity: playing ? 0 : 1, transition: `opacity 600ms ${EASE}`, pointerEvents: "none" }}>
             <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} sparkle={sparkle} />
           </div>
-          {started && (
+          {hasFilm && started && (
             <video
               ref={videoRef}
               src={film.src}
@@ -103,6 +105,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", opacity: visible ? 1 : 0, transition: `opacity 700ms ${EASE}` }}
             />
           )}
+          {hasFilm && film.ring && (
           <button
             type="button"
             aria-label="Play film"
@@ -149,6 +152,7 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
               </svg>
             </span>
           </button>
+          )}
         </div>
       )}
       <style>{`
