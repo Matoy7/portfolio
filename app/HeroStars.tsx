@@ -52,7 +52,7 @@ export function HeroStars({
     if (!interactive) return; // touch screens: nothing to draw
     const R = 250 * k; // reach of the cursor's light
     // the light follows movement: once the mouse rests for IDLE_MS the stars fade back on their own
-    const IDLE_MS = 650;
+    const IDLE_MS = 250;
     let lastMove = 0;
     let tx = -9999, ty = -9999, mx = -9999, my = -9999, strength = 0, targetStrength = 0;
     const area = pointerArea.current;
@@ -102,13 +102,13 @@ export function HeroStars({
       // ── stars catching the cursor's light ──
       {
         if (targetStrength > 0 && now - lastMove > IDLE_MS) targetStrength = 0;
-        strength += ((sparkle?.current ? 0 : targetStrength) - strength) * 0.06;
+        strength += ((sparkle?.current ? 0 : targetStrength) - strength) * 0.1;
         mx += (tx - mx) * 0.16;
         my += (ty - my) * 0.16;
         for (const s of stars) {
           const d = Math.hypot(s.x - mx, s.y - my);
           const target = d < R ? strength * Math.pow(1 - d / R, 1.3) : 0;
-          s.heat += (target - s.heat) * (target > s.heat ? 0.22 : 0.05); // quick to light, slow to fade
+          s.heat += (target - s.heat) * (target > s.heat ? 0.22 : 0.09); // quick to light, slow to fade
           if (s.heat > 0.01) {
             const h = s.heat;
             glow(s.x, s.y, (10 + 16 * s.b) * k * (1 + 1.2 * h), "214,226,255", 0.75 * h * (0.6 + 0.4 * s.b)); // halo
