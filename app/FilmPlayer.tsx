@@ -61,6 +61,38 @@ function SunI() {
   // background of the "i" — no extra element inside the text, so the name copies cleanly
   const SIZE = 0.32; // em (the disc is 43% of the image ≈ the size of Jost Bold's i-dot)
   const PAD = 0.12; // em of extra paint room each side (cancelled by margins, so layout is untouched)
+  // the living sun at rest: a boiling corona with small flares, shimmering granulation and a slow
+  // breathing glow — an animated SVG layer over the sun image (SMIL, so nothing is added to the text)
+  const aliveSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'>
+    <defs>
+      <radialGradient id='cor'><stop offset='0.5' stop-color='#ffd57a' stop-opacity='1'/><stop offset='0.68' stop-color='#f5b034' stop-opacity='0.6'/><stop offset='1' stop-color='#eba50e' stop-opacity='0'/></radialGradient>
+      <radialGradient id='halo'><stop offset='0.45' stop-color='#ffd27a' stop-opacity='0.35'/><stop offset='1' stop-color='#eba50e' stop-opacity='0'/></radialGradient>
+      <filter id='boil' x='-30%' y='-30%' width='160%' height='160%'>
+        <feTurbulence type='fractalNoise' baseFrequency='2.1' numOctaves='2' seed='4' result='n'>
+          <animate attributeName='baseFrequency' values='2.1;2.8;1.8;2.5;2.1' dur='2.6s' repeatCount='indefinite'/>
+        </feTurbulence>
+        <feDisplacementMap in='SourceGraphic' in2='n' scale='0.36' xChannelSelector='R' yChannelSelector='G'/>
+      </filter>
+      <filter id='boil2' x='-30%' y='-30%' width='160%' height='160%'>
+        <feTurbulence type='fractalNoise' baseFrequency='3.3' numOctaves='2' seed='9' result='n'>
+          <animate attributeName='baseFrequency' values='3.3;2.6;3.8;2.9;3.3' dur='3.4s' repeatCount='indefinite'/>
+        </feTurbulence>
+        <feDisplacementMap in='SourceGraphic' in2='n' scale='0.28' xChannelSelector='G' yChannelSelector='B'/>
+      </filter>
+      <filter id='gran' x='0' y='0' width='100%' height='100%'>
+        <feTurbulence type='fractalNoise' baseFrequency='9' numOctaves='2' seed='2' result='t'>
+          <animate attributeName='baseFrequency' values='9;11;8;9' dur='1.9s' repeatCount='indefinite'/>
+        </feTurbulence>
+        <feColorMatrix in='t' type='matrix' values='0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.75  0 0 0 1.6 -0.55' result='spots'/>
+        <feComposite in='spots' in2='SourceGraphic' operator='in'/>
+      </filter>
+    </defs>
+    <circle r='0.95' fill='url(#halo)'><animate attributeName='opacity' values='0.55;1;0.65;0.9;0.55' dur='3.1s' repeatCount='indefinite'/></circle>
+    <circle r='0.66' fill='url(#cor)' filter='url(#boil)'/>
+    <circle r='0.62' fill='url(#cor)' filter='url(#boil2)' opacity='0.85'/>
+    <circle r='0.41' fill='#fff' filter='url(#gran)' opacity='0.5'/>
+  </svg>`;
+  const ALIVE = 0.4; // em, centred on the sun
   // cinematic twinkle: every ~5s the star bursts — the core flashes warm white, the glow swells,
   // and a thin diffraction cross shoots out and retracts (two pseudo-elements, so nothing is added to the text)
   const BEAMS = 0.72; // em: the cross reaches ~2.5 sun-diameters each side at its peak
@@ -90,10 +122,10 @@ function SunI() {
         // inline box spans the font's ascent..descent; the sun is centred on Jost Bold's i-dot
         padding: `0 ${PAD}em`,
         margin: `0 -${PAD}em`,
-        backgroundImage: `url(${sunImg})`,
-        backgroundRepeat: "no-repeat",
-        backgroundSize: `${SIZE}em ${SIZE}em`,
-        backgroundPosition: `${PAD + J.dotX - SIZE / 2}em ${J.ascent - J.dotY - SIZE / 2}em`,
+        backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(aliveSvg)}"), url(${sunImg})`,
+        backgroundRepeat: "no-repeat, no-repeat",
+        backgroundSize: `${ALIVE}em ${ALIVE}em, ${SIZE}em ${SIZE}em`,
+        backgroundPosition: `${PAD + J.dotX - ALIVE / 2}em ${J.ascent - J.dotY - ALIVE / 2}em, ${PAD + J.dotX - SIZE / 2}em ${J.ascent - J.dotY - SIZE / 2}em`,
         // clip the glyph's own dot: everything above 0.52em over the baseline (the stem stays)
       }}
     >
@@ -140,7 +172,10 @@ function SunI() {
           34%  { opacity: 0;    transform: scale(0.3); }
           100% { opacity: 0;    transform: scale(0.2); }
         }
-        @media (prefers-reduced-motion: reduce) { .sun-i::before, .sun-i::after { animation: none; opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+          .sun-i::before, .sun-i::after { animation: none; opacity: 0; }
+          .sun-i { background-image: url(${sunImg}) !important; background-size: ${SIZE}em ${SIZE}em !important; background-position: ${PAD + J.dotX - SIZE / 2}em ${J.ascent - J.dotY - SIZE / 2}em !important; }
+        }
       `}</style>
       {/* inline-block box (line-height 1): baseline 0.8475em from its top; keep only the stem */}
       <span style={{ display: "inline-block", clipPath: `inset(${J.baseline - 0.52}em -0.1em -0.3em -0.1em)` }}>i</span>
