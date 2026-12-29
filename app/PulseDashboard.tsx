@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import lightDashboard from "@/imports/PulseDevices/dashboard-light.webp";
 import darkDashboard from "@/imports/PulseDevices/dashboard-dark.webp";
 import { TabletFrame, Screen } from "./DeviceFrame";
@@ -107,15 +107,54 @@ function Device({ dark, width }: { dark: boolean; width: number }) {
   );
 }
 
+/** Device outer height for a given outer width (frame = screen + 3.02% bezel/rim per side). */
+const deviceH = (width: number) => (width / 1.0604) * (SCREEN_RATIO + 0.0604);
+
+/**
+ * Viewport fit for the dashboard device only: the largest outer width (artboard
+ * units, capped at `maxW`) whose on-screen height fits the browser viewport with
+ * `padPx` free above and below. The artboard is scaled by CaseStudyLayout, so the
+ * scale is read from the section's rendered width. Aspect ratio is never changed.
+ */
+function useViewportFitWidth(ref: RefObject<HTMLElement | null>, designW: number, maxW: number, padPx: number) {
+  const [w, setW] = useState(maxW);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const s = el.getBoundingClientRect().width / designW;
+      if (!s) return;
+      const availH = Math.max(120, window.innerHeight - 2 * padPx) / s; // in artboard units
+      const fitW = (availH * 1.0604) / (SCREEN_RATIO + 0.0604);
+      setW(Math.min(maxW, fitW));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+    };
+  }, [ref, designW, maxW, padPx]);
+  return w;
+}
+
 // ───────────────────────────── desktop (1920 artboard) ─────────────────────────────
-export const DASHBOARD_DESKTOP_HEIGHT = 1470; // fixed so the desktop thank-you block offset stays exact
-const DEVICE_W = 1330; // hero: largest element; toggle + full device still fit a 1080px-tall screen
+const DEVICE_TOP = 404; // below the switch (unchanged)
+const DEVICE_BOTTOM_GAP = 75; // space under the device (unchanged)
+const DEVICE_MAX_W = 1920 - 2 * 153.68; // the page's content margins
+const VIEWPORT_PAD = 24; // px kept free above and below the device on screen
 
 export function PulseDashboardDesktop() {
   const [dark, setDark] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const deviceW = useViewportFitWidth(ref, 1920, DEVICE_MAX_W, VIEWPORT_PAD);
   const abs = (s: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...s });
   return (
-    <section data-name="Dashboard" style={{ position: "relative", flexShrink: 0, width: "100%", height: DASHBOARD_DESKTOP_HEIGHT, background: BG, fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
+    <section ref={ref} data-name="Dashboard" style={{ position: "relative", flexShrink: 0, width: "100%", height: DEVICE_TOP + deviceH(deviceW) + DEVICE_BOTTOM_GAP, background: BG, fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
       {/* soft abstract shapes, kept to the edges */}
       <div aria-hidden style={abs({ left: 1600, top: -300, width: 640, height: 640, borderRadius: "50%", background: BLOB })} />
       <div aria-hidden style={abs({ left: -330, top: 420, width: 560, height: 560, borderRadius: "50%", background: BLOB })} />
@@ -130,10 +169,10 @@ export function PulseDashboardDesktop() {
       <div style={abs({ left: 0, right: 0, top: 326 })}>
         <DarkModeSwitch on={dark} onToggle={() => setDark((d) => !d)} scale={0.62} />
       </div>
-      <div style={abs({ left: (1920 - DEVICE_W) / 2, top: 404 })}>
+      <div style={abs({ left: (1920 - deviceW) / 2, top: DEVICE_TOP })}>
         {/* click / tap to enlarge (shows the current light/dark mode) */}
         <Enlargeable label="Pulse dashboard" render={(w) => <Device dark={dark} width={w} />}>
-          <Device dark={dark} width={DEVICE_W} />
+          <Device dark={dark} width={deviceW} />
         </Enlargeable>
       </div>
     </section>
@@ -143,8 +182,10 @@ export function PulseDashboardDesktop() {
 // ───────────────────────────── mobile (375 artboard) ─────────────────────────────
 export function PulseDashboardMobile() {
   const [dark, setDark] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const deviceW = useViewportFitWidth(ref, 375, 359, 16);
   return (
-    <section data-name="Dashboard" style={{ position: "relative", flexShrink: 0, width: "100%", background: BG, fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
+    <section ref={ref} data-name="Dashboard" style={{ position: "relative", flexShrink: 0, width: "100%", background: BG, fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", right: -120, top: -110, width: 240, height: 240, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", left: -110, bottom: -90, width: 220, height: 220, borderRadius: "50%", background: BLOB }} />
 
@@ -160,7 +201,7 @@ export function PulseDashboardMobile() {
         </div>
         <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
           <Enlargeable label="Pulse dashboard" render={(w) => <Device dark={dark} width={w} />}>
-            <Device dark={dark} width={359} />
+            <Device dark={dark} width={deviceW} />
           </Enlargeable>
         </div>
       </div>
