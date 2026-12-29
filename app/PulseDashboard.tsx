@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
-import darkDashboard from "@/imports/PulseDevices/dashboard-dark.webp";
 import { TabletFrame } from "./DeviceFrame";
 import { PulseAppSim, SIM_RATIO } from "./PulseAppSim";
 import { Enlargeable } from "./Enlargeable";
@@ -29,8 +28,6 @@ const TRACK_OFF = PULSE.color.lav200;
 const FONT = PULSE.font;
 const EASE = PULSE.ease;
 const SCREEN_RATIO = SIM_RATIO; // the app screens (1920 × 1566), shown whole
-const DARK_RATIO = 968 / 1326; // the original dark Dashboard screen
-const DARK_BG = "rgb(25, 36, 55)"; // its page background, continued below it
 
 const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={DASHBOARD_NUMBER} text="Dashboard" desktop={desktop} />;
 
@@ -98,19 +95,15 @@ function DarkModeSwitch({ on, onToggle, scale, labelSize }: { on: boolean; onTog
 }
 
 /**
- * Premium tablet frame. Light: the animated app walkthrough (app/PulseAppSim).
- * Dark: the original dark Dashboard screen fades in over it (full width, top
- * aligned, its page background continuing below) and the walkthrough pauses.
+ * Premium tablet frame running the animated app walkthrough (app/PulseAppSim).
+ * The Dark mode switch only changes its theme: the walkthrough keeps going.
  * `width` = outer width of the device.
  */
 function Device({ dark, width }: { dark: boolean; width: number }) {
   const screenW = width / 1.0604; // frame adds bezel (2.6%) + rim (0.42%) on each side
   return (
     <TabletFrame screenW={screenW} screenH={screenW * SCREEN_RATIO}>
-      <PulseAppSim paused={dark} />
-      <div aria-hidden={!dark} style={{ position: "absolute", inset: 0, background: DARK_BG, opacity: dark ? 1 : 0, transition: `opacity 520ms ${EASE}`, pointerEvents: "none" }}>
-        <img src={darkDashboard} alt="Pulse dashboard, dark mode" draggable={false} style={{ display: "block", width: "100%", height: `${(DARK_RATIO / SCREEN_RATIO) * 100}%`, maxWidth: "none" }} />
-      </div>
+      <PulseAppSim dark={dark} />
     </TabletFrame>
   );
 }

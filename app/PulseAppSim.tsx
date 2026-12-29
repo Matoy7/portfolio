@@ -13,6 +13,20 @@ import contentFeatures from "@/imports/PulseSim/sim-content-features.webp";
 import contentRevenue from "@/imports/PulseSim/sim-content-revenue.webp";
 import contentBugs from "@/imports/PulseSim/sim-content-bugs.webp";
 
+import sidebarImgDark from "@/imports/PulseSim/sim-sidebar-dark.webp";
+import activeDashboardDark from "@/imports/PulseSim/sim-active-dashboard-dark.webp";
+import activeRetentionsDark from "@/imports/PulseSim/sim-active-retentions-dark.webp";
+import activePlayersDark from "@/imports/PulseSim/sim-active-players-dark.webp";
+import activeFeaturesDark from "@/imports/PulseSim/sim-active-features-dark.webp";
+import activeRevenueDark from "@/imports/PulseSim/sim-active-revenue-dark.webp";
+import activeBugsDark from "@/imports/PulseSim/sim-active-bugs-dark.webp";
+import contentDashboardDark from "@/imports/PulseSim/sim-content-dashboard-dark.webp";
+import contentRetentionsDark from "@/imports/PulseSim/sim-content-retentions-dark.webp";
+import contentPlayersDark from "@/imports/PulseSim/sim-content-players-dark.webp";
+import contentFeaturesDark from "@/imports/PulseSim/sim-content-features-dark.webp";
+import contentRevenueDark from "@/imports/PulseSim/sim-content-revenue-dark.webp";
+import contentBugsDark from "@/imports/PulseSim/sim-content-bugs-dark.webp";
+
 /**
  * Pulse — animated walkthrough of the app inside the Dashboard section's tablet.
  *
@@ -28,6 +42,10 @@ import contentBugs from "@/imports/PulseSim/sim-content-bugs.webp";
  *    and profile never move between screens;
  *  - active pill: each screen's own highlighted link, placed on its link;
  *  - content: everything right of the sidebar, from each screen.
+ * Every layer also has a dark-theme version (imports/PulseSim/*-dark.webp,
+ * made from the light screens: see scripts/pulse-dark-theme.py). The theme is
+ * a prop only: both versions are always mounted and cross-fade, so switching
+ * never touches the timeline, the cursor or the current screen.
  * Coordinates below are in the screens' pixels (app area 1920 × 1566).
  */
 
@@ -39,13 +57,13 @@ const SIDE_W = 319;
 type ScreenId = "dashboard" | "retentions" | "players" | "features" | "revenue" | "bugs";
 
 /** Sidebar order, exactly as in the app. `y` = link centre, `top`/`h` = active pill band. */
-const NAV: { id: ScreenId; label: string; y: number; top: number; h: number; active: string; content: string; read: [number, number] }[] = [
-  { id: "dashboard", label: "Dashboard", y: 186, top: 152, h: 69, active: activeDashboard, content: contentDashboard, read: [930, 560] },
-  { id: "retentions", label: "Retentions", y: 259, top: 224, h: 69, active: activeRetentions, content: contentRetentions, read: [1180, 520] },
-  { id: "players", label: "Players", y: 329.5, top: 295, h: 69, active: activePlayers, content: contentPlayers, read: [860, 700] },
-  { id: "features", label: "Features", y: 400.5, top: 368, h: 69, active: activeFeatures, content: contentFeatures, read: [1150, 820] },
-  { id: "revenue", label: "Revenue", y: 475, top: 440, h: 70, active: activeRevenue, content: contentRevenue, read: [1480, 560] },
-  { id: "bugs", label: "Bugs & Issues", y: 549.5, top: 516, h: 69, active: activeBugs, content: contentBugs, read: [1020, 640] },
+const NAV: { id: ScreenId; label: string; y: number; top: number; h: number; active: string; content: string; activeDark: string; contentDark: string; read: [number, number] }[] = [
+  { id: "dashboard", label: "Dashboard", y: 186, top: 152, h: 69, active: activeDashboard, content: contentDashboard, activeDark: activeDashboardDark, contentDark: contentDashboardDark, read: [930, 560] },
+  { id: "retentions", label: "Retentions", y: 259, top: 224, h: 69, active: activeRetentions, content: contentRetentions, activeDark: activeRetentionsDark, contentDark: contentRetentionsDark, read: [1180, 520] },
+  { id: "players", label: "Players", y: 329.5, top: 295, h: 69, active: activePlayers, content: contentPlayers, activeDark: activePlayersDark, contentDark: contentPlayersDark, read: [860, 700] },
+  { id: "features", label: "Features", y: 400.5, top: 368, h: 69, active: activeFeatures, content: contentFeatures, activeDark: activeFeaturesDark, contentDark: contentFeaturesDark, read: [1150, 820] },
+  { id: "revenue", label: "Revenue", y: 475, top: 440, h: 70, active: activeRevenue, content: contentRevenue, activeDark: activeRevenueDark, contentDark: contentRevenueDark, read: [1480, 560] },
+  { id: "bugs", label: "Bugs & Issues", y: 549.5, top: 516, h: 69, active: activeBugs, content: contentBugs, activeDark: activeBugsDark, contentDark: contentBugsDark, read: [1020, 640] },
 ];
 
 // header controls on every screen (screen pixels)
@@ -70,7 +88,7 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 const sleep = (ms: number, signal: { stop: boolean }) =>
   new Promise<void>((res, rej) => setTimeout(() => (signal.stop ? rej(new Error("stop")) : res()), ms));
 
-export function PulseAppSim({ paused = false }: { paused?: boolean }) {
+export function PulseAppSim({ dark = false }: { dark?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(FEATURES); // index in NAV
   const [prev, setPrev] = useState(FEATURES); // layer under the entering screen
@@ -103,7 +121,7 @@ export function PulseAppSim({ paused = false }: { paused?: boolean }) {
   // preload + decode every layer before starting, so no screen ever flashes in
   useEffect(() => {
     let alive = true;
-    const srcs = [sidebarImg, ...NAV.flatMap((n) => [n.active, n.content])];
+    const srcs = [sidebarImg, sidebarImgDark, ...NAV.flatMap((n) => [n.active, n.content, n.activeDark, n.contentDark])];
     Promise.all(srcs.map((s) => { const i = new Image(); i.src = s; return i.decode().catch(() => undefined); })).then(() => alive && setReady(true));
     return () => { alive = false; };
   }, []);
@@ -119,7 +137,7 @@ export function PulseAppSim({ paused = false }: { paused?: boolean }) {
 
   // the timeline
   useEffect(() => {
-    if (!ready || !visible || paused || reduced) {
+    if (!ready || !visible || reduced) {
       setCursor((c) => ({ ...c, visible: false, down: false }));
       return;
     }
@@ -212,13 +230,13 @@ export function PulseAppSim({ paused = false }: { paused?: boolean }) {
       setDd(false);
       setDdHover(null);
     };
-  }, [ready, visible, paused, reduced]);
+  }, [ready, visible, reduced]);
 
   const cur = NAV[active];
   const under = NAV[prev];
 
   return (
-    <div ref={rootRef} aria-hidden style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#fff", containerType: "inline-size", fontFamily: "'Inter', sans-serif" } as React.CSSProperties}>
+    <div ref={rootRef} aria-hidden style={{ position: "absolute", inset: 0, overflow: "hidden", background: dark ? "rgb(17,27,42)" : "#fff", transition: `background-color ${THEME_MS}ms ease`, containerType: "inline-size", fontFamily: "'Inter', sans-serif" } as React.CSSProperties}>
       <style>{`
         @keyframes psim-refresh { 0% { opacity: 0; } 25% { opacity: .55; } 100% { opacity: 0; } }
         @keyframes psim-pop { from { opacity: 0; transform: translateY(${u(-10)}) scale(.98); } to { opacity: 1; transform: none; } }
@@ -228,33 +246,29 @@ export function PulseAppSim({ paused = false }: { paused?: boolean }) {
 
       {/* content: the previous screen stays underneath while the new one comes in */}
       <div style={{ position: "absolute", inset: 0 }}>
-        <img src={under.content} alt="" draggable={false} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
-        {prev === FEATURES && range > 0 && <FeaturesData range={range} />}
+        <Themed light={under.content} dark={under.contentDark} on={dark} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
+        {prev === FEATURES && range > 0 && <FeaturesData range={range} dark={dark} />}
       </div>
       <div ref={topRef} style={{ position: "absolute", inset: 0 }}>
-        <img src={cur.content} alt="" draggable={false} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
-        {active === FEATURES && range > 0 && <FeaturesData range={range} />}
+        <Themed light={cur.content} dark={cur.contentDark} on={dark} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
+        {active === FEATURES && range > 0 && <FeaturesData range={range} dark={dark} />}
       </div>
 
       {/* sidebar: fixed; only the active pill changes */}
-      <img src={sidebarImg} alt="" draggable={false} style={layer(0, 0, SIDE_W, SIM_H)} />
+      <Themed light={sidebarImg} dark={sidebarImgDark} on={dark} style={layer(0, 0, SIDE_W, SIM_H)} />
       {NAV.map((n, i) => (
-        <img
-          key={n.id}
-          src={n.active}
-          alt=""
-          draggable={false}
-          style={{ ...layer(0, n.top, SIDE_W, n.h), opacity: i === active ? 1 : 0, transition: "opacity 200ms ease" }}
-        />
+        <div key={n.id} style={{ ...layer(0, n.top, SIDE_W, n.h), opacity: i === active ? 1 : 0, transition: "opacity 200ms ease" }}>
+          <Themed light={n.active} dark={n.activeDark} on={dark} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        </div>
       ))}
 
       {/* "filter applied": the data area refreshes briefly */}
-      {applied > 0 && <div key={`ap${applied}`} style={{ ...layer(SIDE_W, 132, SIM_W - SIDE_W, SIM_H - 132), background: "#fff", animation: "psim-refresh 620ms ease-out both" }} />}
+      {applied > 0 && <div key={`ap${applied}`} style={{ ...layer(SIDE_W, 132, SIM_W - SIDE_W, SIM_H - 132), background: dark ? "rgb(17,27,42)" : "#fff", animation: "psim-refresh 620ms ease-out both" }} />}
 
       {/* date-range selector label (the screens show "Last 24 Hours") */}
-      <DateSelector label={RANGES[range]} show={range !== 0} glow={applied} />
-      {dd && <DateDropdown selected={range} hover={ddHover} />}
-      {notif && <NotificationsPanel />}
+      <DateSelector label={RANGES[range]} show={range !== 0} glow={applied} dark={dark} />
+      {dd && <DateDropdown selected={range} hover={ddHover} dark={dark} />}
+      {notif && <NotificationsPanel dark={dark} />}
 
       {/* click feedback */}
       {ripple && (
@@ -301,14 +315,27 @@ function layer(x: number, y: number, w: number, h: number): React.CSSProperties 
   };
 }
 
+const THEME_MS = 380;
+
+/** One image layer in both themes; the dark one cross-fades over the light one. */
+function Themed({ light, dark, on, style }: { light: string; dark: string; on: boolean; style: React.CSSProperties }) {
+  return (
+    <>
+      <img src={light} alt="" draggable={false} style={style} />
+      <img src={dark} alt="" draggable={false} style={{ ...style, opacity: on ? 1 : 0, transition: `opacity ${THEME_MS}ms ease` }} />
+    </>
+  );
+}
+
+/** Colours for the parts drawn in code, per theme (dark values = the same mapping as the dark screens). */
+const THEME = {
+  light: { paper: "#fff", surface: "#fff", ink: "#1e293b", figure: "rgb(17,24,39)", muted: "#64748b", faint: "#94a3b8", body: "#475569", accent: "#6d3fe0", tint: "#efeafd", tintSoft: "#f7f5fe", tintHover: "#f6f3fe", track: "rgb(243,244,246)", border: "#eef0f4", iconBg: "#f1f5f9", amberBg: "#fff4e0", amber: "#d97706", shadow: "rgba(30, 20, 80, 0.16)" },
+  dark: { paper: "rgb(17,27,42)", surface: "rgb(23,34,52)", ink: "rgb(208,213,221)", figure: "rgb(219,224,231)", muted: "rgb(148,155,165)", faint: "rgb(120,132,150)", body: "rgb(170,178,190)", accent: "#a78bfa", tint: "rgba(124,92,246,0.24)", tintSoft: "rgba(124,92,246,0.10)", tintHover: "rgba(124,92,246,0.14)", track: "rgb(27,37,52)", border: "rgb(42,54,76)", iconBg: "rgb(36,48,68)", amberBg: "rgba(217,119,6,0.18)", amber: "#f59e0b", shadow: "rgba(0, 0, 0, 0.45)" },
+};
+const ease = `${THEME_MS}ms ease`;
+
 /** Screen pixels → CSS length that scales with the tablet (container query units). */
 const u = (n: number) => `calc(${n} * 100cqw / ${SIM_W})`;
-
-const INK = "#1e293b";
-const MUTED = "#64748b";
-const PURPLE = "#6d3fe0";
-const LAV = "#efeafd";
-const LINE = "#e9ebef";
 
 type IconName = "star" | "alert" | "users" | "check-circle" | "clock" | "calendar" | "calendar-range" | "check" | "chevron";
 function Icon({ name, size, color, stroke = 1.8 }: { name: IconName; size: number; color: string; stroke?: number }) {
@@ -327,17 +354,20 @@ function Icon({ name, size, color, stroke = 1.8 }: { name: IconName; size: numbe
   );
 }
 
+type Theme = (typeof THEME)["light"];
+
 /**
  * The selector itself stays the screenshot's (icon, border, chevron); only its
  * "Last 24 Hours" text is covered with the chosen period (Inter 500, the
  * screenshot's size and position). After a choice the border glows briefly.
  */
-function DateSelector({ label, show, glow }: { label: string; show: boolean; glow: number }) {
+function DateSelector({ label, show, glow, dark }: { label: string; show: boolean; glow: number; dark: boolean }) {
+  const t = dark ? THEME.dark : THEME.light;
   return (
     <>
       {show && (
-        <div style={{ position: "absolute", left: u(1430), top: u(64), width: u(156), height: u(40), background: "#fff", display: "flex", alignItems: "center", paddingLeft: u(1442 - 1430), boxSizing: "border-box" }}>
-          <span style={{ fontSize: u(20), fontWeight: 500, color: INK, whiteSpace: "nowrap", lineHeight: 1 }}>{label}</span>
+        <div style={{ position: "absolute", left: u(1430), top: u(64), width: u(156), height: u(40), background: t.paper, transition: `background-color ${ease}`, display: "flex", alignItems: "center", paddingLeft: u(1442 - 1430), boxSizing: "border-box" }}>
+          <span style={{ fontSize: u(20), fontWeight: 500, color: t.ink, transition: `color ${ease}`, whiteSpace: "nowrap", lineHeight: 1 }}>{label}</span>
         </div>
       )}
       {glow > 0 && (
@@ -350,21 +380,24 @@ function DateSelector({ label, show, glow }: { label: string; show: boolean; glo
   );
 }
 
-const panel: React.CSSProperties = {
+const panel = (t: Theme): React.CSSProperties => ({
   position: "absolute",
   boxSizing: "border-box",
-  background: "#fff",
+  background: t.surface,
   borderRadius: u(20),
-  border: `${u(1.5)} solid #eef0f4`,
-  boxShadow: `0 ${u(18)} ${u(48)} rgba(30, 20, 80, 0.16), 0 ${u(3)} ${u(10)} rgba(30, 20, 80, 0.06)`,
+  border: `${u(1.5)} solid ${t.border}`,
+  boxShadow: `0 ${u(18)} ${u(48)} ${t.shadow}, 0 ${u(3)} ${u(10)} ${t.shadow}`,
   animation: "psim-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both",
-  color: INK,
-};
+  color: t.ink,
+  transition: `background-color ${ease}, border-color ${ease}, color ${ease}, box-shadow ${ease}`,
+});
+const tr = `background-color ${ease}, color ${ease}`;
 
-function DateDropdown({ selected, hover }: { selected: number; hover: number | null }) {
+function DateDropdown({ selected, hover, dark }: { selected: number; hover: number | null; dark: boolean }) {
+  const t = dark ? THEME.dark : THEME.light;
   const icons: IconName[] = ["clock", "calendar", "calendar", "calendar-range"];
   return (
-    <div style={{ ...panel, left: u(DD.x), top: u(DD.y), width: u(DD.w), padding: u(DD.pad), transformOrigin: "top left" }}>
+    <div style={{ ...panel(t), left: u(DD.x), top: u(DD.y), width: u(DD.w), padding: u(DD.pad), transformOrigin: "top left" }}>
       {RANGES.map((r, i) => {
         const sel = i === selected;
         const hov = i === hover;
@@ -378,14 +411,14 @@ function DateDropdown({ selected, hover }: { selected: number; hover: number | n
               gap: u(16),
               padding: `0 ${u(18)}`,
               borderRadius: u(12),
-              background: sel ? LAV : hov ? "#f6f3fe" : "transparent",
-              color: sel ? PURPLE : INK,
-              transition: "background-color 160ms ease",
+              background: sel ? t.tint : hov ? t.tintHover : "transparent",
+              color: sel ? t.accent : t.ink,
+              transition: tr,
             }}
           >
-            <Icon name={icons[i]} size={26} color={sel ? PURPLE : INK} />
+            <Icon name={icons[i]} size={26} color={sel ? t.accent : t.ink} />
             <span style={{ fontSize: u(24), fontWeight: sel ? 600 : 500, flex: 1, whiteSpace: "nowrap" }}>{r}</span>
-            {sel && <Icon name="check" size={24} color={PURPLE} stroke={2.2} />}
+            {sel && <Icon name="check" size={24} color={t.accent} stroke={2.2} />}
           </div>
         );
       })}
@@ -399,34 +432,35 @@ const NOTES: { icon: IconName; tone: "purple" | "amber"; title: string; text: st
   { icon: "users", tone: "purple", title: "New insight available", text: "Players who use Voice Chat retain 38% higher", time: "6 hours ago" },
 ];
 
-function NotificationsPanel() {
+function NotificationsPanel({ dark }: { dark: boolean }) {
+  const t = dark ? THEME.dark : THEME.light;
   const row = (n: (typeof NOTES)[number] | null, unread: boolean, key: string) => {
     const icon: IconName = n ? n.icon : "check-circle";
     const amber = n?.tone === "amber";
     return (
-      <div key={key} style={{ display: "flex", gap: u(18), padding: `${u(18)} ${u(20)}`, borderRadius: u(14), background: unread ? "#f7f5fe" : "transparent", marginTop: u(8) }}>
-        <div style={{ width: u(46), height: u(46), borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: unread ? (amber ? "#fff4e0" : LAV) : "#f1f5f9" }}>
-          <Icon name={icon} size={24} color={unread ? (amber ? "#d97706" : PURPLE) : MUTED} />
+      <div key={key} style={{ display: "flex", gap: u(18), padding: `${u(18)} ${u(20)}`, borderRadius: u(14), background: unread ? t.tintSoft : "transparent", marginTop: u(8), transition: tr }}>
+        <div style={{ width: u(46), height: u(46), borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: unread ? (amber ? t.amberBg : t.tint) : t.iconBg, transition: tr }}>
+          <Icon name={icon} size={24} color={unread ? (amber ? t.amber : t.accent) : t.muted} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: u(23), fontWeight: 600, lineHeight: 1.3 }}>{n ? n.title : "Report is ready"}</div>
-          <div style={{ fontSize: u(20), color: "#475569", lineHeight: 1.4, marginTop: u(3) }}>{n ? n.text : "Weekly feature performance report"}</div>
-          <div style={{ fontSize: u(18), color: "#94a3b8", marginTop: u(5) }}>{n ? n.time : "Yesterday"}</div>
+          <div style={{ fontSize: u(20), color: t.body, lineHeight: 1.4, marginTop: u(3), transition: tr }}>{n ? n.text : "Weekly feature performance report"}</div>
+          <div style={{ fontSize: u(18), color: t.faint, marginTop: u(5), transition: tr }}>{n ? n.time : "Yesterday"}</div>
         </div>
-        {unread && <div style={{ width: u(12), height: u(12), borderRadius: "50%", background: PURPLE, marginTop: u(8), flexShrink: 0 }} />}
+        {unread && <div style={{ width: u(12), height: u(12), borderRadius: "50%", background: t.accent, marginTop: u(8), flexShrink: 0, transition: tr }} />}
       </div>
     );
   };
   return (
-    <div style={{ ...panel, right: u(NP.right), top: u(NP.y), width: u(NP.w), padding: u(14), transformOrigin: "top right" }}>
+    <div style={{ ...panel(t), right: u(NP.right), top: u(NP.y), width: u(NP.w), padding: u(14), transformOrigin: "top right" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", padding: `${u(12)} ${u(20)} ${u(6)}` }}>
         <span style={{ fontSize: u(28), fontWeight: 700, letterSpacing: u(-0.3) }}>Notifications</span>
-        <span style={{ fontSize: u(20), fontWeight: 600, color: PURPLE }}>Mark all as read</span>
+        <span style={{ fontSize: u(20), fontWeight: 600, color: t.accent, transition: tr }}>Mark all as read</span>
       </div>
       {NOTES.map((n, i) => row(n, true, `n${i}`))}
-      <div style={{ fontSize: u(20), fontWeight: 600, color: "#94a3b8", padding: `${u(18)} ${u(20)} 0` }}>Earlier</div>
+      <div style={{ fontSize: u(20), fontWeight: 600, color: t.faint, padding: `${u(18)} ${u(20)} 0`, transition: tr }}>Earlier</div>
       {row(null, false, "earlier")}
-      <div style={{ margin: `${u(12)} ${u(6)} ${u(6)}`, height: u(58), borderRadius: u(14), background: LAV, color: PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: u(22), fontWeight: 600 }}>
+      <div style={{ margin: `${u(12)} ${u(6)} ${u(6)}`, height: u(58), borderRadius: u(14), background: t.tint, color: t.accent, display: "flex", alignItems: "center", justifyContent: "center", fontSize: u(22), fontWeight: 600, transition: tr }}>
         View all notifications
       </div>
     </div>
@@ -444,8 +478,8 @@ const FEATURE_DATA: Record<1 | 2, FeatureFigures> = {
 function Figure({ text, left, capTop, size, color, weight = 700, tracking = -1, patch }: { text: string; left: number; capTop: number; size: number; color: string; weight?: number; tracking?: number; patch: { x: number; y: number; w: number; h: number; bg: string } }) {
   return (
     <>
-      <div style={{ position: "absolute", left: u(patch.x), top: u(patch.y), width: u(patch.w), height: u(patch.h), background: patch.bg }} />
-      <div style={{ position: "absolute", left: u(left), top: u(capTop - 0.136 * size), fontSize: u(size), lineHeight: 1, fontWeight: weight, letterSpacing: u(tracking), color, whiteSpace: "nowrap" }}>{text}</div>
+      <div style={{ position: "absolute", left: u(patch.x), top: u(patch.y), width: u(patch.w), height: u(patch.h), background: patch.bg, transition: `background-color ${ease}` }} />
+      <div style={{ position: "absolute", left: u(left), top: u(capTop - 0.136 * size), fontSize: u(size), lineHeight: 1, fontWeight: weight, letterSpacing: u(tracking), color, transition: `color ${ease}`, whiteSpace: "nowrap" }}>{text}</div>
     </>
   );
 }
@@ -474,14 +508,15 @@ function trendPath(vals: number[]) {
 }
 
 /** The Features screen's figures for the chosen period, drawn over the screenshot in its own styles. */
-function FeaturesData({ range }: { range: 1 | 2 | number }) {
+function FeaturesData({ range, dark }: { range: number; dark: boolean }) {
+  const t = dark ? THEME.dark : THEME.light;
   const f = FEATURE_DATA[(range === 2 ? 2 : 1) as 1 | 2];
   const heroBg = "linear-gradient(90deg, rgb(107,70,251), rgb(101,62,245))";
-  const card = { bg: "#fff" };
-  const t = trendPath(f.trend);
+  const card = { bg: t.paper };
+  const tp = trendPath(f.trend);
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {/* hero KPI */}
+      {/* hero KPI (the purple card is the same in both themes) */}
       <Figure text={f.hero} left={391} capTop={227} size={80} color="#fff" tracking={-2.4} patch={{ x: 384, y: 218, w: 236, h: 76, bg: heroBg }} />
       <div style={{ position: "absolute", left: u(700), top: u(186), width: u(190), height: u(31), background: "linear-gradient(90deg, rgb(102,62,246), rgb(96,55,240))" }} />
       <div style={{ position: "absolute", right: u(SIM_W - 877), top: u(189), height: u(25), padding: `0 ${u(12)}`, borderRadius: u(13), background: "#fae07a", color: "#2d2100", display: "flex", alignItems: "center", gap: u(9), fontSize: u(14.5), fontWeight: 500, whiteSpace: "nowrap" }}>
@@ -489,28 +524,28 @@ function FeaturesData({ range }: { range: 1 | 2 | number }) {
         {f.badge}
       </div>
       {/* metric cards */}
-      <Figure text={f.usage} left={978} capTop={231} size={45} color="rgb(17,24,39)" patch={{ x: 974, y: 224, w: 160, h: 42, ...card }} />
-      <Figure text={f.dropoff} left={1386} capTop={231} size={45} color="rgb(17,24,39)" patch={{ x: 1382, y: 224, w: 160, h: 42, ...card }} />
-      <Figure text={f.interactions} left={978} capTop={395} size={45} color="rgb(17,24,39)" patch={{ x: 974, y: 388, w: 160, h: 42, ...card }} />
-      <Figure text={f.engagement} left={1386} capTop={395} size={45} color="rgb(17,24,39)" patch={{ x: 1382, y: 388, w: 120, h: 42, ...card }} />
+      <Figure text={f.usage} left={978} capTop={231} size={45} color={t.figure} patch={{ x: 974, y: 224, w: 160, h: 42, ...card }} />
+      <Figure text={f.dropoff} left={1386} capTop={231} size={45} color={t.figure} patch={{ x: 1382, y: 224, w: 160, h: 42, ...card }} />
+      <Figure text={f.interactions} left={978} capTop={395} size={45} color={t.figure} patch={{ x: 974, y: 388, w: 160, h: 42, ...card }} />
+      <Figure text={f.engagement} left={1386} capTop={395} size={45} color={t.figure} patch={{ x: 1382, y: 388, w: 120, h: 42, ...card }} />
       {/* Adoption Rate By Users — same axes, new curve */}
-      <div style={{ position: "absolute", left: u(480), top: u(600), width: u(752), height: u(338), background: "#fff" }} />
+      <div style={{ position: "absolute", left: u(480), top: u(600), width: u(752), height: u(338), background: t.paper, transition: `background-color ${ease}` }} />
       <svg viewBox={`0 0 ${SIM_W} ${SIM_H}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
         <defs>
           <linearGradient id="psim-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgb(123,108,245)" stopOpacity="0.24" />
+            <stop offset="0%" stopColor="rgb(123,108,245)" stopOpacity={dark ? 0.32 : 0.24} />
             <stop offset="100%" stopColor="rgb(123,108,245)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path d={t.area} fill="url(#psim-area)" />
-        <path d={t.line} fill="none" stroke="rgb(123,108,245)" strokeWidth="3.6" strokeLinecap="round" />
+        <path d={tp.area} fill="url(#psim-area)" />
+        <path d={tp.line} fill="none" stroke="rgb(123,108,245)" strokeWidth="3.6" strokeLinecap="round" />
       </svg>
-      {/* Feature Adoption bars */}
+      {/* Feature Adoption bars (fills are the same in both themes, as in the dark screens) */}
       {f.bars.map((v, i) => {
         const [a, b, ink] = BAR_FILL[i];
         const w = Math.min(BAR.w, Math.round(3.75 * v));
         return (
-          <div key={i} style={{ position: "absolute", left: u(BAR.x), top: u(BAR.tops[i]), width: u(BAR.w), height: u(BAR.h), borderRadius: u(10), background: "rgb(243,244,246)" }}>
+          <div key={i} style={{ position: "absolute", left: u(BAR.x), top: u(BAR.tops[i]), width: u(BAR.w), height: u(BAR.h), borderRadius: u(10), background: t.track, transition: `background-color ${ease}` }}>
             <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: u(w), borderRadius: u(10), background: `linear-gradient(90deg, ${a}, ${b})`, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: u(23), boxSizing: "border-box", color: ink, fontSize: u(16.5), fontWeight: 700 }}>
               {v}%
             </div>
