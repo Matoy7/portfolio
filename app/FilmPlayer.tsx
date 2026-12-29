@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HeroStars } from "./HeroStars";
 import starMap from "./heroStars.json";
+import sunImg from "@/imports/hero-sun.png";
 
 /**
  * Homepage hero film (desktop + mobile).
@@ -39,12 +40,42 @@ export type FilmFrame = {
  * 0.8475em below the top of a line-height:1 box.
  */
 const NAME = "Yotam Eliraz";
-const J = { width: 5.748, iLeft: 4.0, dotX: 0.136, dotY: 0.635, baseline: 0.8475 };
+const J = { width: 5.748, iLeft: 4.0, dotX: 0.136, dotY: 0.635, baseline: 0.8475, ascent: 1.07 };
 const NAME_EM = 140; // font size in poster px
 const NAME_CREAM = "#ecebe2"; // sampled from the original lettering
 const LINE_GOLD = "#eba50e"; // sampled from the reference
 // lines measured on the reference relative to the subtitle's cap height (26px there = 22.4 poster px here)
 const LINE = { length: 86, thickness: 3, gapToText: 46 };
+
+/**
+ * The "i" of "Eliraz" with a tiny realistic sun as its dot. The glyph stays a real "i"
+ * (copy-paste gives "Eliraz"); only its own dot is clipped away. The sun sits where
+ * Jost Bold draws the dot (0.136em in, 0.635em above the baseline); its limb is the
+ * gold of the subtitle lines.
+ */
+function SunI() {
+  // a miniature photographic-style sun (limb-darkened disc, granulation, soft corona) as the
+  // background of the "i" — no extra element inside the text, so the name copies cleanly
+  const SIZE = 0.32; // em (the disc is 43% of the image ≈ the size of Jost Bold's i-dot)
+  const PAD = 0.12; // em of extra paint room each side (cancelled by margins, so layout is untouched)
+  return (
+    <span
+      style={{
+        // inline box spans the font's ascent..descent; the sun is centred on Jost Bold's i-dot
+        padding: `0 ${PAD}em`,
+        margin: `0 -${PAD}em`,
+        backgroundImage: `url(${sunImg})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: `${SIZE}em ${SIZE}em`,
+        backgroundPosition: `${PAD + J.dotX - SIZE / 2}em ${J.ascent - J.dotY - SIZE / 2}em`,
+        // clip the glyph's own dot: everything above 0.52em over the baseline (the stem stays)
+      }}
+    >
+      {/* inline-block box (line-height 1): baseline 0.8475em from its top; keep only the stem */}
+      <span style={{ display: "inline-block", clipPath: `inset(${J.baseline - 0.52}em -0.1em -0.3em -0.1em)` }}>i</span>
+    </span>
+  );
+}
 
 function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
   const map = (starMap as unknown as Record<string, { w: number; h: number; hero: [number, number] }>)[kind];
@@ -74,10 +105,13 @@ function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
           whiteSpace: "nowrap",
           color: NAME_CREAM,
           textShadow: `0 ${u(2)}px ${u(18)}px rgba(0,0,0,0.35)`,
+          fontKerning: "normal",
           pointerEvents: "auto",
         }}
       >
-        {NAME}
+        {NAME.slice(0, 8)}
+        <SunI />
+        {NAME.slice(9)}
       </h1>
       <div style={{ position: "absolute", left: 0, right: 0, top: u(subY), transform: "translateY(-50%)", display: "flex", justifyContent: "center", alignItems: "center", gap: u(LINE.gapToText - 13.5) }}>
         <span aria-hidden style={{ width: u(LINE.length), height: Math.max(1.5, u(LINE.thickness)), background: LINE_GOLD, flexShrink: 0 }} />

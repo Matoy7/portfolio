@@ -3,9 +3,7 @@ import starMap from "./heroStars.json";
 
 /**
  * Transparent star layer over the hero poster (canvas; the photo itself is untouched).
- *  - The bright star above the "i" of "Eliraz" twinkles continuously: its brightness and
- *    glow drift on layered, slightly random rhythms, and every few seconds a soft halo
- *    expands out of it and fades.
+ * (The sun of the wordmark now lives in the title itself — see FilmPlayer's SunI.)
  *  - Mouse (fine pointers only): real stars near the cursor (positions measured from the
  *    poster) brighten and glow, following the cursor smoothly, then ease back.
  * Positions are fractions of the poster frame, so it stays aligned at any size.
@@ -49,18 +47,9 @@ export function HeroStars({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const k = width / map.w; // poster px -> css px
     const stars = map.stars.map(([x, y, b]) => ({ x: x * width, y: y * height, b, heat: 0 }));
-    const hx = map.hero[0] * width;
-    const hy = map.hero[1] * height;
-
-    // twinkle rhythm: three detuned waves with random phases
-    const ph = [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28];
-    const sp = [1.1 + Math.random() * 0.4, 2.6 + Math.random() * 0.6, 4.9 + Math.random() * 0.8];
-    let haloAt = performance.now() + 1200 + Math.random() * 1500;
-    let haloStart = -1;
-    const HALO_MS = 2400;
-
     // pointer (fine pointers only)
     const interactive = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!interactive) return; // touch screens: nothing to draw
     const R = 170 * k; // reach of the cursor's light
     let tx = -9999, ty = -9999, mx = -9999, my = -9999, strength = 0, targetStrength = 0;
     const area = pointerArea.current;
@@ -70,18 +59,20 @@ export function HeroStars({
       ty = e.clientY - r.top;
       if (mx < -999) { mx = tx; my = ty; }
       targetStrength = 1;
+      wake();
     };
-    const onLeave = () => { targetStrength = 0; };
-    if (interactive && area) {
+    const onLeave = () => { targetStrength = 0; wake(); };
+    if (area) {
       area.addEventListener("pointermove", onMove);
       area.addEventListener("pointerleave", onLeave);
     }
 
     let raf = 0;
     let visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); });
+    const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(canvas);
-    const onVis = () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(frame); };
+    const onVis = () => {};
     document.addEventListener("visibilitychange", onVis);
 
     function glow(x: number, y: number, r: number, color: string, alpha: number) {
@@ -101,51 +92,11 @@ export function HeroStars({
     function frame(now: number) {
       raf = 0;
       if (!visible || document.hidden) return;
-      const t = now / 1000;
       ctx!.clearRect(0, 0, width, height);
       ctx!.globalCompositeOperation = "lighter";
 
-      // ── the star above the "i" ──
-      const tw = 0.5 + 0.26 * Math.sin(t * sp[0] + ph[0]) + 0.14 * Math.sin(t * sp[1] + ph[1]) + 0.1 * Math.sin(t * sp[2] + ph[2]);
-      const I = Math.max(0, Math.min(1, tw));
-      glow(hx, hy, (60 + 24 * I) * k, "255,206,140", 0.08 + 0.16 * I); // warm outer glow
-      glow(hx, hy, (9 + 5 * I) * k, "255,246,226", 0.25 + 0.5 * I); // bright core
-      // faint diffraction spikes, breathing with the star
-      ctx!.globalAlpha = 0.12 + 0.22 * I;
-      const len = (26 + 30 * I) * k;
-      for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
-        const g = ctx!.createLinearGradient(hx - dx * len, hy - dy * len, hx + dx * len, hy + dy * len);
-        g.addColorStop(0, "rgba(255,230,190,0)");
-        g.addColorStop(0.5, "rgba(255,240,215,0.9)");
-        g.addColorStop(1, "rgba(255,230,190,0)");
-        ctx!.fillStyle = g;
-        if (dx) ctx!.fillRect(hx - len, hy - 0.7 * k, len * 2, 1.4 * k);
-        else ctx!.fillRect(hx - 0.7 * k, hy - len, 1.4 * k, len * 2);
-      }
-      ctx!.globalAlpha = 1;
-      // expanding halo every few seconds (randomised)
-      if (haloStart < 0 && now >= haloAt) haloStart = now;
-      if (haloStart >= 0) {
-        const p = (now - haloStart) / HALO_MS;
-        if (p >= 1) {
-          haloStart = -1;
-          haloAt = now + 2600 + Math.random() * 3200;
-        } else {
-          const r = (14 + 78 * (1 - Math.pow(1 - p, 3))) * k;
-          const a = 0.16 * Math.pow(1 - p, 2);
-          const g = ctx!.createRadialGradient(hx, hy, r * 0.45, hx, hy, r);
-          g.addColorStop(0, "rgba(255,214,160,0)");
-          g.addColorStop(0.75, `rgba(255,214,160,${a})`);
-          g.addColorStop(1, "rgba(255,214,160,0)");
-          ctx!.fillStyle = g;
-          ctx!.beginPath();
-          ctx!.arc(hx, hy, r, 0, Math.PI * 2);
-          ctx!.fill();
-        }
-      }
-
       // ── stars catching the cursor's light ──
-      if (interactive) {
+      {
         strength += ((sparkle?.current ? 0 : targetStrength) - strength) * 0.08;
         mx += (tx - mx) * 0.16;
         my += (ty - my) * 0.16;
@@ -161,15 +112,15 @@ export function HeroStars({
         }
       }
       ctx!.globalCompositeOperation = "source-over";
-      raf = requestAnimationFrame(frame);
+      // keep animating only while stars are lit or the cursor is over the sky
+      if (targetStrength > 0 || strength > 0.01 || stars.some((s) => s.heat > 0.01)) raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
-      if (interactive && area) {
+      if (area) {
         area.removeEventListener("pointermove", onMove);
         area.removeEventListener("pointerleave", onLeave);
       }
