@@ -63,8 +63,8 @@ function SunI() {
   const PAD = 0.12; // em of extra paint room each side (cancelled by margins, so layout is untouched)
   // cinematic twinkle: every ~5s the star bursts — the core flashes warm white, the glow swells,
   // and a thin diffraction cross shoots out and retracts (two pseudo-elements, so nothing is added to the text)
-  const BEAMS = 1.5; // em: the cross reaches ~5 sun-diameters each side at its peak
-  const FLASH = 0.62; // em: core flash + glow swell
+  const BEAMS = 0.72; // em: the cross reaches ~2.5 sun-diameters each side at its peak
+  const FLASH = 0.44; // em: core flash + glow swell
   const beamSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'>
     <defs>
       <linearGradient id='h' x1='-1' x2='1' y1='0' y2='0' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#ffcf6e' stop-opacity='0'/><stop offset='0.3' stop-color='#ffd98a' stop-opacity='0.55'/><stop offset='0.5' stop-color='#fffaf0'/><stop offset='0.7' stop-color='#ffd98a' stop-opacity='0.55'/><stop offset='1' stop-color='#ffcf6e' stop-opacity='0'/></linearGradient>
@@ -104,7 +104,7 @@ function SunI() {
           pointer-events: none;
           mix-blend-mode: screen;
           opacity: 0;
-          animation-duration: 5s;
+          animation-duration: 7s;
           animation-iteration-count: infinite;
           animation-delay: 1.2s;
           animation-fill-mode: both;
@@ -127,22 +127,18 @@ function SunI() {
           background: url("data:image/svg+xml,${encodeURIComponent(beamSvg)}") center / 100% 100% no-repeat;
           animation-name: sun-cross;
         }
-        /* one burst ≈ 1.1s of each 5s cycle (0%–22%) */
+        /* one slow, soft burst ≈ 2.4s of each 7s cycle (0%–34%) */
         @keyframes sun-flash {
-          0%   { opacity: 0;    transform: scale(0.55); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
-          7%   { opacity: 0.75; transform: scale(0.95); }
-          10%  { opacity: 1;    transform: scale(1.25); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
-          16%  { opacity: 0.45; transform: scale(0.95); }
-          22%  { opacity: 0;    transform: scale(0.7); }
-          100% { opacity: 0;    transform: scale(0.55); }
+          0%   { opacity: 0;    transform: scale(0.6); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+          15%  { opacity: 0.8;  transform: scale(1.05); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+          34%  { opacity: 0;    transform: scale(0.75); }
+          100% { opacity: 0;    transform: scale(0.6); }
         }
         @keyframes sun-cross {
-          0%   { opacity: 0;    transform: scale(0.15); animation-timing-function: cubic-bezier(0.25, 0, 0.15, 1); }
-          6%   { opacity: 0.7;  transform: scale(0.55); }
-          10%  { opacity: 1;    transform: scale(1); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-          15%  { opacity: 0.65; transform: scale(0.6); }
-          22%  { opacity: 0;    transform: scale(0.2); }
-          100% { opacity: 0;    transform: scale(0.15); }
+          0%   { opacity: 0;    transform: scale(0.2); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+          15%  { opacity: 0.85; transform: scale(1); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+          34%  { opacity: 0;    transform: scale(0.3); }
+          100% { opacity: 0;    transform: scale(0.2); }
         }
         @media (prefers-reduced-motion: reduce) { .sun-i::before, .sun-i::after { animation: none; opacity: 0; } }
       `}</style>
