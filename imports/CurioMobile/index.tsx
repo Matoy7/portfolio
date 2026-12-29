@@ -37,7 +37,6 @@ import imgImage11 from "./9d959f543c6baa266f0712f891a10c24a8d0af94.png";
 import imgImage4 from "./fc06f3251b6cdcf7882de9dddf81cf6d1c27e79b.png";
 import imgContainer8 from "./37c64f178ccd7cf81d7f54ae862348988af8b8a3.png";
 import imgUntitled23 from "./0347daedce85113bb7ed19ec7f2f8c195fa825e1.png";
-import imgClosing from "./5df8fd1a6948299715c596180941cba6bbf2880e.png";
 
 function ImageCurioAppMockup() {
   return (
@@ -4843,26 +4842,7 @@ function Frame46() {
   );
 }
 
-function Heading9() {
-  return (
-    <div className="-translate-x-1/2 absolute content-stretch flex flex-col items-center left-[calc(50%+0.5px)] top-[31.22px]" data-name="Heading 2">
-      <p className="[word-break:break-word] font-['Quicksand',sans-serif] font-bold leading-[38.5px] relative shrink-0 text-[32px] text-[rgba(76,33,33,0.85)] text-center tracking-[-1px] whitespace-nowrap">Thank you for exploring</p>
-    </div>
-  );
-}
 
-function Closing() {
-  return (
-    <div className="h-[266px] relative shrink-0 w-[375px]" data-name="Closing">
-      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[101.19%] left-[-18.53%] max-w-none top-[-1.88%] w-[137.06%]" src={imgClosing} />
-      </div>
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center overflow-clip px-[32px] relative rounded-[inherit] size-full">
-        <Heading9 />
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -4878,7 +4858,6 @@ export default function App() {
       <p className="[word-break:break-word] absolute font-['Quicksand',sans-serif] font-bold leading-[normal] left-[15px] text-[78.493px] text-[rgba(255,255,255,0.25)] top-[3228px] whitespace-nowrap" dir="auto">
         CATALOG
       </p>
-      <Closing />
     </div>
   );
 }

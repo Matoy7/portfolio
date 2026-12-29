@@ -51,7 +51,6 @@ import imgFrame132 from "./84796abf7225bf058ff517338cf785e0af37db6a.png";
 import imgImage9 from "./fc06f3251b6cdcf7882de9dddf81cf6d1c27e79b.png";
 import imgContainer20 from "./37c64f178ccd7cf81d7f54ae862348988af8b8a3.png";
 import imgUntitled23 from "./0347daedce85113bb7ed19ec7f2f8c195fa825e1.png";
-import imgFrame133 from "./5df8fd1a6948299715c596180941cba6bbf2880e.png";
 import imgStemRobot from "./stem-robot.png";
 import imgCatAnatomy from "./cat-anatomy.png";
 
@@ -11410,14 +11409,6 @@ function Frame100() {
   );
 }
 
-function Frame101() {
-  return (
-    <div className="h-[1028px] overflow-clip relative shrink-0 w-full">
-      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame133} />
-      <p className="[word-break:break-word] absolute font-['Quicksand',sans-serif] font-normal leading-[normal] left-[calc(50%-674px)] text-[130px] text-[rgba(76,33,33,0.85)] top-[145.43px] tracking-[-4px] whitespace-nowrap">Thank you for exploring</p>
-    </div>
-  );
-}
 
 export default function MainContent() {
   return (
@@ -11430,7 +11421,6 @@ export default function MainContent() {
       <Frame88 />
       <Frame86 />
       <Frame100 />
-      <Frame101 />
     </div>
   );
 }

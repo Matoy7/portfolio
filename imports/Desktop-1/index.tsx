@@ -10,14 +10,13 @@ import imgFrame23 from "./3a557dc3ecfab91ea2518aca4cd304bfd267324b.png";
 import imgFrame39 from "./0cdf4e90a762e29c664d6f8eae9808ec45f8eca5.png";
 import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
 import imgFrame49 from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
-import imgImage30 from "./e36a1b9952b7bcd1e980428ed3348c0e08451764.png";
 import { PulseMyRoleDesktop } from "@/app/PulseMyRole";
 import { PulseDashboardDesktop } from "@/app/PulseDashboard";
 import { PulseKpiDrawer } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawer } from "@/app/PulseRevenueDrawer";
 import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
 import { PulseKeyInsightsDesktop } from "@/app/PulseKeyInsights";
-import { PulseInterviewsDesktop, INTERVIEWS_DESKTOP_HEIGHT, INTERVIEWS_DESKTOP_ORIGINAL_HEIGHT } from "@/app/PulseInterviews";
+import { PulseInterviewsDesktop } from "@/app/PulseInterviews";
 import { PulseHeroShowcase } from "@/app/PulseHero";
 
 function Hero() {
@@ -11098,9 +11097,9 @@ function Frame18() {
 }
 
 function Frame19() {
-  // 10 / Revenue uses the shared drawer (app/PulseRevenueDrawer); its section is 1060 tall (was 953)
+  // 10 / Revenue uses the shared drawer (app/PulseRevenueDrawer); its section is 1060 tall (was 953); 1060 + 1571 Features
   return (
-    <div className="content-stretch flex flex-col h-[3422px] items-start relative shrink-0 w-full">
+    <div className="content-stretch flex flex-col h-[2631px] items-start relative shrink-0 w-full">
       <PulseRevenueDrawer>
         <Frame14 />
       </PulseRevenueDrawer>
@@ -11109,29 +11108,7 @@ function Frame19() {
   );
 }
 
-function Frame20() {
-  return (
-    <div className="-translate-x-1/2 absolute bg-[#05081d] content-stretch flex items-center justify-center left-[calc(50%+0.5px)] top-[273px]">
-      <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[0px] text-center text-white whitespace-nowrap" dir="auto">
-        <span className="leading-[153.883px] text-[110px]">{`Thank you for `}</span>
-        <span className="leading-[153.883px] text-[var(--pulse-accent-on-dark)] text-[110px]">scroling</span>
-      </p>
-    </div>
-  );
-}
 
-function Frame21() {
-  return (
-    <div className="absolute h-[791px] left-0 w-[1920px]" style={{ top: 14362 - (INTERVIEWS_DESKTOP_ORIGINAL_HEIGHT - INTERVIEWS_DESKTOP_HEIGHT) }}>
-      <div className="absolute h-[791px] left-0 top-0 w-[1920px]" data-name="image 30">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute h-[136.66%] left-[-0.02%] max-w-none top-[-20.23%] w-[100.04%]" src={imgImage30} />
-        </div>
-      </div>
-      <Frame20 />
-    </div>
-  );
-}
 
 export default function Desktop() {
   return (
@@ -11149,7 +11126,6 @@ export default function Desktop() {
       <Frame7 />
       <Frame10 />
       <Frame19 />
-      <Frame21 />
     </div>
   );
 }

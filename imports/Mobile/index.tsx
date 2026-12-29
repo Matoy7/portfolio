@@ -14,7 +14,6 @@ import imgImageDashboardDetail from "./1392e3b6bbf2b86154095ed29de9a429a1671ac0.
 import imgImageRetentionAnalyticsView from "./0cdf4e90a762e29c664d6f8eae9808ec45f8eca5.png";
 import imgImageRevenueAnalytics from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
 import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
-import imgSection1 from "./e36a1b9952b7bcd1e980428ed3348c0e08451764.png";
 import { imgSvg, imgImage3Vectorized, imgSvg1, imgIcon, imgIcon1, imgIcon2, imgIcon3, imgIcon4 } from "./svg-dp0w6";
 import { PulseMyRoleMobile } from "@/app/PulseMyRole";
 import { PulseCompetitorsMobile } from "@/app/PulseCompetitors";
@@ -6060,31 +6059,7 @@ function Section12() {
   );
 }
 
-function Frame15() {
-  return (
-    <div className="bg-[#05081d] content-stretch flex items-center justify-center relative shrink-0">
-      <p className="[word-break:break-word] font-['Inter',sans-serif] font-extrabold leading-[0] not-italic relative shrink-0 text-[21px] text-center text-white whitespace-nowrap" dir="auto">
-        <span className="leading-[28px]">{`Thank you for `}</span>
-        <span className="leading-[28px] text-[var(--pulse-accent-on-dark)]">scroling</span>
-      </p>
-    </div>
-  );
-}
 
-function Section13() {
-  return (
-    <div className="h-[200px] relative shrink-0 w-full" data-name="Section">
-      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[105.52%] left-[0.1%] max-w-none top-[-0.02%] w-full" src={imgSection1} />
-      </div>
-      <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center px-[24px] relative size-full">
-          <Frame15 />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Mobile() {
   return (
@@ -6102,7 +6077,6 @@ export default function Mobile() {
       <Section10 />
       <Section11 />
       <Section12 />
-      <Section13 />
     </div>
   );
 }

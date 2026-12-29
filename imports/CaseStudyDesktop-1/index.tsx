@@ -41,8 +41,6 @@ import imgImageChickenSalad5 from "./33629e928d955e9b195ace709302738539af6f6f.pn
 import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe75bdbcca6.png";
 import imgMainImage1 from "./39d4789caec75f82502a16d35dd19efb793b6608.png";
 import imgEscalators from "./e9adecc2cec9c9504cc7329feec797726cfd50ee.png";
-import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
-import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import { AlmaOnboardingIntroDesktop } from "@/app/AlmaOnboardingIntro";
 import { AlmaSearchFixDesktop } from "@/app/AlmaSearchFix";
 import { useRef } from "react";
@@ -3728,34 +3726,7 @@ function MainImage1() {
   );
 }
 
-function AppIcon() {
-  return (
-    <div className="absolute h-[225px] left-[955px] rounded-[32px] top-[412px] w-[207px]" data-name="App Icon">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[32px]">
-        <img alt="" className="absolute h-[105.54%] left-[-7.22%] max-w-none top-[-0.13%] w-[114.69%]" src={imgAppIcon} />
-      </div>
-    </div>
-  );
-}
 
-function DeviceImage() {
-  return (
-    <div className="h-[894px] relative shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] shrink-0 w-full" data-name="Device Image">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[104.34%] left-[-5.12%] max-w-none top-[-0.01%] w-[105.1%]" src={imgDeviceImage} />
-      </div>
-      <AppIcon />
-      <p className="[word-break:break-word] absolute font-['Sura',sans-serif] font-bold leading-[0] left-[70px] not-italic text-[#4f2115] text-[120.428px] top-[525px] whitespace-pre" dir="auto">
-        <span className="leading-[111.265px]">
-          {`Thank you `}
-          <br aria-hidden />
-          {`for `}
-        </span>
-        <span className="leading-[111.265px] text-[#cb654a]">watching</span>
-      </p>
-    </div>
-  );
-}
 
 function MainContent() {
   return (
@@ -3774,7 +3745,6 @@ function MainContent() {
       <Frame />
       <BackgroundFrame />
       <MainImage1 />
-      <DeviceImage />
     </div>
   );
 }

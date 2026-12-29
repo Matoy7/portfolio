@@ -24,8 +24,6 @@ import imgImageCapnCrunchPlainCereal2 from "./cdb3ae631f05b16ca490c9e69856b54bcd
 import imgImageCapnCrunchPlainCereal3 from "./2ea0c0edd2c04db4c1013d4b062026788a7bf6d9.png";
 import imgSection1 from "./a2a7785f8cf21d07045aa9e2e9ea5b28d580da61.png";
 import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe75bdbcca6.png";
-import imgDeviceImage from "./156283ba77d5f368bb41b709512cdc36b6b66027.png";
-import imgAppIcon from "./cdc34a2c78496aefc8fe50e9d80dad1e9466727b.png";
 import { AlmaSearchFixMobile, ALMA_SEARCH_FIX_MOBILE_HEIGHT, ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT } from "@/app/AlmaSearchFix";
 import { AlmaOnboardingIntroMobile, ALMA_ONBOARDING_MOBILE_HEIGHT, ALMA_ONBOARDING_OLD_MOBILE_HEIGHT } from "@/app/AlmaOnboardingIntro";
 import { AlmaPill } from "@/app/AlmaPill";
@@ -2173,36 +2171,7 @@ function Section10() {
   );
 }
 
-function AppIcon() {
-  return (
-    <div className="absolute h-[64.472px] left-[273.65px] rounded-[9.169px] top-[118.06px] w-[59.314px]" data-name="App Icon">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[9.169px]">
-        <img alt="" className="absolute h-[105.54%] left-[-7.22%] max-w-none top-[-0.13%] w-[114.69%]" src={imgAppIcon} />
-      </div>
-    </div>
-  );
-}
 
-function DeviceImage() {
-  return (
-    <div className="h-[256.168px] relative shadow-[0px_1.146px_1.146px_0px_rgba(0,0,0,0.25)] shrink-0 w-[550.16px]" data-name="Device Image">
-      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[104.34%] left-[-5.12%] max-w-none top-[-0.01%] w-[105.1%]" src={imgDeviceImage} />
-      </div>
-      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-        <AppIcon />
-        <p className="[word-break:break-word] absolute font-['Sura',sans-serif] font-bold leading-[0] left-[20.06px] not-italic text-[#4f2115] text-[34.508px] top-[150.44px] whitespace-pre" dir="auto">
-          <span className="leading-[31.882px]">
-            {`Thank you `}
-            <br aria-hidden />
-            {`for `}
-          </span>
-          <span className="leading-[31.882px] text-[#cb654a]">watching</span>
-        </p>
-      </div>
-    </div>
-  );
-}
 
 function MobileCaseStudyAdaptation() {
   return (
@@ -2225,14 +2194,13 @@ function MobileCaseStudyAdaptation() {
       <Section8 />
       <Section9 />
       <Section10 />
-      <DeviceImage />
     </div>
   );
 }
 
 function Frame20() {
   return (
-    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7802.81 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT + ALMA_SEARCH_FIX_MOBILE_HEIGHT - ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT }}>
+    <div className="relative shrink-0 w-[373.51px]" style={{ height: 7546.642 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT + ALMA_SEARCH_FIX_MOBILE_HEIGHT - ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT }}>
       <MobileCaseStudyAdaptation />
     </div>
   );
@@ -2240,7 +2208,7 @@ function Frame20() {
 
 function Mobile() {
   return (
-    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7973.83 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT + ALMA_SEARCH_FIX_MOBILE_HEIGHT - ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT }} data-name="Mobile">
+    <div className="bg-white content-stretch flex flex-col items-center overflow-x-clip overflow-y-auto relative shrink-0 w-[375px]" style={{ height: 7717.662 + ALMA_MY_ROLE_MOBILE_HEIGHT + ALMA_FLOW_MOBILE_HEIGHT + ALMA_COMPETITORS_MOBILE_HEIGHT + ALMA_INTERVIEWS_MOBILE_HEIGHT + ALMA_INSIGHTS_MOBILE_HEIGHT - ALMA_OLD_PERSONAS_MOBILE_HEIGHT + ALMA_ONBOARDING_MOBILE_HEIGHT - ALMA_ONBOARDING_OLD_MOBILE_HEIGHT + ALMA_SEARCH_FIX_MOBILE_HEIGHT - ALMA_SEARCH_FIX_OLD_MOBILE_HEIGHT }} data-name="Mobile">
       <Frame20 />
     </div>
   );
