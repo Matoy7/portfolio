@@ -50,7 +50,7 @@ export function HeroStars({
     // pointer (fine pointers only)
     const interactive = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!interactive) return; // touch screens: nothing to draw
-    const R = 170 * k; // reach of the cursor's light
+    const R = 250 * k; // reach of the cursor's light
     let tx = -9999, ty = -9999, mx = -9999, my = -9999, strength = 0, targetStrength = 0;
     const area = pointerArea.current;
     const onMove = (e: PointerEvent) => {
@@ -102,12 +102,12 @@ export function HeroStars({
         my += (ty - my) * 0.16;
         for (const s of stars) {
           const d = Math.hypot(s.x - mx, s.y - my);
-          const target = d < R ? strength * Math.pow(1 - d / R, 2) : 0;
+          const target = d < R ? strength * Math.pow(1 - d / R, 1.3) : 0;
           s.heat += (target - s.heat) * (target > s.heat ? 0.22 : 0.05); // quick to light, slow to fade
           if (s.heat > 0.01) {
             const h = s.heat;
-            glow(s.x, s.y, (5 + 9 * s.b) * k * (1 + 0.8 * h), "214,226,255", 0.35 * h * (0.5 + 0.5 * s.b));
-            glow(s.x, s.y, (1.6 + 1.6 * s.b) * k * (1 + h), "255,255,255", 0.75 * h);
+            glow(s.x, s.y, (10 + 16 * s.b) * k * (1 + 1.2 * h), "214,226,255", 0.75 * h * (0.6 + 0.4 * s.b)); // halo
+            glow(s.x, s.y, (2.6 + 2.6 * s.b) * k * (1 + 1.2 * h), "255,255,255", Math.min(1, 1.1 * h)); // bright core
           }
         }
       }
