@@ -111,7 +111,7 @@ export function HeroStars({
           s.heat += (target - s.heat) * (target > s.heat ? 0.22 : 0.09); // quick to light, slow to fade
           if (s.heat > 0.01) {
             const h = s.heat;
-            glow(s.x, s.y, (10 + 16 * s.b) * k * (1 + 1.2 * h), "214,226,255", 0.75 * h * (0.6 + 0.4 * s.b)); // halo
+            glow(s.x, s.y, (8 + 12 * s.b) * k * (1 + 0.9 * h), "214,226,255", 0.38 * h * (0.6 + 0.4 * s.b)); // soft halo
             glow(s.x, s.y, (2.6 + 2.6 * s.b) * k * (1 + 1.2 * h), "255,255,255", Math.min(1, 1.1 * h)); // bright core
           }
         }
