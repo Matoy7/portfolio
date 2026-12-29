@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useHomeFont } from "./useHomeFont";
 import { PersonalNote } from "./PersonalNote";
 import heroPosterTall from "@/imports/hero-poster-tall.webp";
 import { FilmPlayer } from "./FilmPlayer";
@@ -749,6 +750,7 @@ function MobileFooter() {
 /* ── Root mobile page ───────────────────────────────────────── */
 
 export default function MobileHome({ onNavigate }: { onNavigate: (page: string) => void }) {
+  useHomeFont();
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };

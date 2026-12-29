@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import { useHomeFont } from "./useHomeFont";
 import MobileHome from "./MobileHome";
 import { useViewportWidth, useHomeUpscale, HOME_DESIGN_WIDTH } from "./useViewportWidth";
 import NewHero from "./NewHero";
@@ -916,6 +917,7 @@ function HeroSlideshow() {
 }
 
 export default function HomePage({ onNavigate }: { onNavigate: (page: string) => void }) {
+  useHomeFont();
   const vw = useViewportWidth();
   const upscale = Math.max(1, vw / HOME_DESIGN_WIDTH);
   // The 2x2 grid is 1086px at design size (+104px section padding). Below the
