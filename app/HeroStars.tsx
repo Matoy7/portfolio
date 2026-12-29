@@ -51,6 +51,9 @@ export function HeroStars({
     const interactive = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!interactive) return; // touch screens: nothing to draw
     const R = 250 * k; // reach of the cursor's light
+    // the light follows movement: once the mouse rests for IDLE_MS the stars fade back on their own
+    const IDLE_MS = 650;
+    let lastMove = 0;
     let tx = -9999, ty = -9999, mx = -9999, my = -9999, strength = 0, targetStrength = 0;
     const area = pointerArea.current;
     const onMove = (e: PointerEvent) => {
@@ -59,6 +62,7 @@ export function HeroStars({
       ty = e.clientY - r.top;
       if (mx < -999) { mx = tx; my = ty; }
       targetStrength = 1;
+      lastMove = performance.now();
       wake();
     };
     const onLeave = () => { targetStrength = 0; wake(); };
@@ -97,7 +101,8 @@ export function HeroStars({
 
       // ── stars catching the cursor's light ──
       {
-        strength += ((sparkle?.current ? 0 : targetStrength) - strength) * 0.08;
+        if (targetStrength > 0 && now - lastMove > IDLE_MS) targetStrength = 0;
+        strength += ((sparkle?.current ? 0 : targetStrength) - strength) * 0.06;
         mx += (tx - mx) * 0.16;
         my += (ty - my) * 0.16;
         for (const s of stars) {
