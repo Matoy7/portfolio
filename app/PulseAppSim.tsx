@@ -87,7 +87,7 @@ export function PulseAppSim({ paused = false }: { paused?: boolean }) {
   const rangeRef = useRef(0);
   const openingDone = useRef(false);
   const [applied, setApplied] = useState(0); // "filter applied" feedback
-  const topRef = useRef<HTMLImageElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
 
   // the new screen comes in over the previous one, as a response to the click
   useEffect(() => {
@@ -227,8 +227,14 @@ export function PulseAppSim({ paused = false }: { paused?: boolean }) {
       `}</style>
 
       {/* content: the previous screen stays underneath while the new one comes in */}
-      <img src={under.content} alt="" draggable={false} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
-      <img ref={topRef} src={cur.content} alt="" draggable={false} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
+      <div style={{ position: "absolute", inset: 0 }}>
+        <img src={under.content} alt="" draggable={false} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
+        {prev === FEATURES && range > 0 && <FeaturesData range={range} />}
+      </div>
+      <div ref={topRef} style={{ position: "absolute", inset: 0 }}>
+        <img src={cur.content} alt="" draggable={false} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
+        {active === FEATURES && range > 0 && <FeaturesData range={range} />}
+      </div>
 
       {/* sidebar: fixed; only the active pill changes */}
       <img src={sidebarImg} alt="" draggable={false} style={layer(0, 0, SIDE_W, SIM_H)} />
@@ -423,6 +429,94 @@ function NotificationsPanel() {
       <div style={{ margin: `${u(12)} ${u(6)} ${u(6)}`, height: u(58), borderRadius: u(14), background: LAV, color: PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: u(22), fontWeight: 600 }}>
         View all notifications
       </div>
+    </div>
+  );
+}
+
+// ───────── Features data per period (index 0 = the screenshot's own "Last 24 Hours" figures) ─────────
+type FeatureFigures = { hero: string; badge: string; usage: string; dropoff: string; interactions: string; engagement: string; bars: number[]; trend: number[] };
+const FEATURE_DATA: Record<1 | 2, FeatureFigures> = {
+  1: { hero: "81.6%", badge: "+5.2% This week", usage: "47.1%", dropoff: "19.8%", interactions: "8.6M", engagement: "5.3", bars: [86, 61, 52, 39, 33], trend: [57, 52, 64, 79, 71, 60, 67, 82, 74] },
+  2: { hero: "84.2%", badge: "+7.9% This month", usage: "51.3%", dropoff: "17.4%", interactions: "36.2M", engagement: "5.9", bars: [88, 67, 57, 44, 37], trend: [48, 63, 55, 50, 68, 80, 72, 66, 84] },
+};
+
+/** A figure set in place of the screenshot's: `capTop` / `left` are where its digits start (screen px). */
+function Figure({ text, left, capTop, size, color, weight = 700, tracking = -1, patch }: { text: string; left: number; capTop: number; size: number; color: string; weight?: number; tracking?: number; patch: { x: number; y: number; w: number; h: number; bg: string } }) {
+  return (
+    <>
+      <div style={{ position: "absolute", left: u(patch.x), top: u(patch.y), width: u(patch.w), height: u(patch.h), background: patch.bg }} />
+      <div style={{ position: "absolute", left: u(left), top: u(capTop - 0.136 * size), fontSize: u(size), lineHeight: 1, fontWeight: weight, letterSpacing: u(tracking), color, whiteSpace: "nowrap" }}>{text}</div>
+    </>
+  );
+}
+
+const BAR = { x: 1429, w: 330, h: 50, tops: [658, 735, 811, 888, 965] };
+const BAR_FILL: [string, string, string][] = [
+  ["rgb(112,96,236)", "rgb(147,134,247)", "#fff"],
+  ["rgb(127,112,244)", "rgb(160,148,248)", "#fff"],
+  ["rgb(149,136,247)", "rgb(185,177,251)", "#fff"],
+  ["rgb(189,181,251)", "rgb(210,205,252)", "rgb(112,96,236)"],
+  ["rgb(245,197,60)", "rgb(248,215,101)", "rgb(139,98,0)"],
+];
+
+/** Plot of "Adoption Rate By Users": x 486–1222, value v at y 650 + (100 − v) × 2.933. */
+function trendPath(vals: number[]) {
+  const x0 = 486, x1 = 1222;
+  const pts = vals.map((v, i) => [x0 + ((x1 - x0) * i) / (vals.length - 1), 650 + (100 - v) * 2.933]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  return { line: d, area: `${d} L${x1},943 L${x0},943 Z` };
+}
+
+/** The Features screen's figures for the chosen period, drawn over the screenshot in its own styles. */
+function FeaturesData({ range }: { range: 1 | 2 | number }) {
+  const f = FEATURE_DATA[(range === 2 ? 2 : 1) as 1 | 2];
+  const heroBg = "linear-gradient(90deg, rgb(107,70,251), rgb(101,62,245))";
+  const card = { bg: "#fff" };
+  const t = trendPath(f.trend);
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {/* hero KPI */}
+      <Figure text={f.hero} left={391} capTop={227} size={80} color="#fff" tracking={-2.4} patch={{ x: 384, y: 218, w: 236, h: 76, bg: heroBg }} />
+      <div style={{ position: "absolute", left: u(700), top: u(186), width: u(190), height: u(31), background: "linear-gradient(90deg, rgb(102,62,246), rgb(96,55,240))" }} />
+      <div style={{ position: "absolute", right: u(SIM_W - 877), top: u(189), height: u(25), padding: `0 ${u(12)}`, borderRadius: u(13), background: "#fae07a", color: "#2d2100", display: "flex", alignItems: "center", gap: u(9), fontSize: u(14.5), fontWeight: 500, whiteSpace: "nowrap" }}>
+        <svg viewBox="0 0 24 24" style={{ width: u(13), height: u(13) }}><path d="M12 20V5M5.5 11 12 4.5 18.5 11" fill="none" stroke="#2d2100" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {f.badge}
+      </div>
+      {/* metric cards */}
+      <Figure text={f.usage} left={978} capTop={231} size={45} color="rgb(17,24,39)" patch={{ x: 974, y: 224, w: 160, h: 42, ...card }} />
+      <Figure text={f.dropoff} left={1386} capTop={231} size={45} color="rgb(17,24,39)" patch={{ x: 1382, y: 224, w: 160, h: 42, ...card }} />
+      <Figure text={f.interactions} left={978} capTop={395} size={45} color="rgb(17,24,39)" patch={{ x: 974, y: 388, w: 160, h: 42, ...card }} />
+      <Figure text={f.engagement} left={1386} capTop={395} size={45} color="rgb(17,24,39)" patch={{ x: 1382, y: 388, w: 120, h: 42, ...card }} />
+      {/* Adoption Rate By Users — same axes, new curve */}
+      <div style={{ position: "absolute", left: u(480), top: u(600), width: u(752), height: u(338), background: "#fff" }} />
+      <svg viewBox={`0 0 ${SIM_W} ${SIM_H}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+        <defs>
+          <linearGradient id="psim-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="rgb(123,108,245)" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="rgb(123,108,245)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={t.area} fill="url(#psim-area)" />
+        <path d={t.line} fill="none" stroke="rgb(123,108,245)" strokeWidth="3.6" strokeLinecap="round" />
+      </svg>
+      {/* Feature Adoption bars */}
+      {f.bars.map((v, i) => {
+        const [a, b, ink] = BAR_FILL[i];
+        const w = Math.min(BAR.w, Math.round(3.75 * v));
+        return (
+          <div key={i} style={{ position: "absolute", left: u(BAR.x), top: u(BAR.tops[i]), width: u(BAR.w), height: u(BAR.h), borderRadius: u(10), background: "rgb(243,244,246)" }}>
+            <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: u(w), borderRadius: u(10), background: `linear-gradient(90deg, ${a}, ${b})`, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: u(23), boxSizing: "border-box", color: ink, fontSize: u(16.5), fontWeight: 700 }}>
+              {v}%
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
