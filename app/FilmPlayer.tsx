@@ -58,9 +58,26 @@ function SunI() {
   // background of the "i" — no extra element inside the text, so the name copies cleanly
   const SIZE = 0.32; // em (the disc is 43% of the image ≈ the size of Jost Bold's i-dot)
   const PAD = 0.12; // em of extra paint room each side (cancelled by margins, so layout is untouched)
+  // a brief four-point diffraction sparkle (CSS pseudo-element, so it isn't part of the text)
+  const SPARK = 0.34; // em: the beams reach a little past the sun's disc (≈0.14em)
+  const sparkSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'>
+    <defs>
+      <linearGradient id='h' x1='-1' x2='1' y1='0' y2='0' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#fff3d6' stop-opacity='0'/><stop offset='0.5' stop-color='#fffaf0' stop-opacity='0.95'/><stop offset='1' stop-color='#fff3d6' stop-opacity='0'/></linearGradient>
+      <linearGradient id='v' x1='0' x2='0' y1='-1' y2='1' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#fff3d6' stop-opacity='0'/><stop offset='0.5' stop-color='#fffaf0' stop-opacity='0.95'/><stop offset='1' stop-color='#fff3d6' stop-opacity='0'/></linearGradient>
+      <radialGradient id='c'><stop offset='0' stop-color='#ffffff'/><stop offset='0.45' stop-color='#fff6dc' stop-opacity='0.75'/><stop offset='1' stop-color='#ffe2a0' stop-opacity='0'/></radialGradient>
+      <filter id='s' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='0.012'/></filter>
+    </defs>
+    <g filter='url(#s)'>
+      <ellipse rx='1' ry='0.028' fill='url(#h)'/>
+      <ellipse rx='0.028' ry='1' fill='url(#v)'/>
+      <circle r='0.2' fill='url(#c)'/>
+    </g>
+  </svg>`;
   return (
     <span
+      className="sun-i"
       style={{
+        position: "relative",
         // inline box spans the font's ascent..descent; the sun is centred on Jost Bold's i-dot
         padding: `0 ${PAD}em`,
         margin: `0 -${PAD}em`,
@@ -71,6 +88,29 @@ function SunI() {
         // clip the glyph's own dot: everything above 0.52em over the baseline (the stem stays)
       }}
     >
+      <style>{`
+        .sun-i::after {
+          content: "";
+          position: absolute;
+          left: ${PAD + J.dotX - SPARK / 2}em;
+          top: ${J.ascent - J.dotY - SPARK / 2}em;
+          width: ${SPARK}em;
+          height: ${SPARK}em;
+          background: url("data:image/svg+xml,${encodeURIComponent(sparkSvg)}") center / 100% 100% no-repeat;
+          opacity: 0;
+          transform: scale(0.35);
+          pointer-events: none;
+          animation: sun-spark 6.2s ease-in-out 2.4s infinite;
+        }
+        /* ~700ms of each cycle: the beams grow out and the centre brightens, then they fade back */
+        @keyframes sun-spark {
+          0% { opacity: 0; transform: scale(0.35); }
+          5.6% { opacity: 1; transform: scale(1); }
+          11.3% { opacity: 0; transform: scale(0.5); }
+          100% { opacity: 0; transform: scale(0.35); }
+        }
+        @media (prefers-reduced-motion: reduce) { .sun-i::after { animation: none; opacity: 0; } }
+      `}</style>
       {/* inline-block box (line-height 1): baseline 0.8475em from its top; keep only the stem */}
       <span style={{ display: "inline-block", clipPath: `inset(${J.baseline - 0.52}em -0.1em -0.3em -0.1em)` }}>i</span>
     </span>
