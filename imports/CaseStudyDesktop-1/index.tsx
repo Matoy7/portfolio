@@ -39,8 +39,6 @@ import imgImageChickenSalad3 from "./b31c260c2e0899384347731bb6f2bed0018dcddc.pn
 import imgImageChickenSalad4 from "./3ce7fcdab8898b63bc072fff244a3e39500460f7.png";
 import imgImageChickenSalad5 from "./33629e928d955e9b195ace709302738539af6f6f.png";
 import imgMainFrameInFrameIPhone17Black from "./ce44a89287f006f0dd4a72c233e0fbe75bdbcca6.png";
-import imgMainImage1 from "./39d4789caec75f82502a16d35dd19efb793b6608.png";
-import imgEscalators from "./e9adecc2cec9c9504cc7329feec797726cfd50ee.png";
 import { AlmaOnboardingIntroDesktop } from "@/app/AlmaOnboardingIntro";
 import { AlmaSearchFixDesktop } from "@/app/AlmaSearchFix";
 import { useRef } from "react";
@@ -3670,61 +3668,9 @@ function BackgroundFrame() {
   );
 }
 
-function Escalators() {
-  return (
-    <div className="absolute h-[66px] left-[704px] top-[125px] w-[61px]" data-name="Escalators">
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
-        <div className="absolute bg-[#e5b58c] inset-0" />
-        <div className="absolute inset-0 overflow-hidden">
-          <img alt="" className="absolute h-[112.5%] left-[-15.97%] max-w-none top-[-12%] w-[113.92%]" src={imgEscalators} />
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function AlmaBanner() {
-  return (
-    <div className="absolute h-[66px] left-[704px] top-[125px] w-[61px]" data-name="Alma Banner">
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
-        <div className="absolute bg-[#e5b58c] inset-0" />
-        <div className="absolute inset-0 overflow-hidden">
-          <img alt="" className="absolute h-[112.5%] left-[-15.97%] max-w-none top-[-12%] w-[113.92%]" src={imgEscalators} />
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function MangoStorefront() {
-  return (
-    <div className="absolute flex h-[69.586px] items-center justify-center left-[698.93px] top-[122.23px] w-[72.066px]">
-      <div className="flex-none rotate-[3.07deg]">
-        <div className="h-[66px] relative w-[68.624px]" data-name="Mango Storefront">
-          <div aria-hidden className="absolute inset-0 pointer-events-none">
-            <div className="absolute bg-gradient-to-b from-[#dba375] inset-0 to-[#e6b68e]" />
-            <div className="absolute inset-0 overflow-hidden">
-              <img alt="" className="absolute h-[139.77%] left-[-21.76%] max-w-none top-[-14.91%] w-[155.17%]" src={imgEscalators} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function MainImage1() {
-  return (
-    <div className="h-[900px] mb-[-1px] relative shrink-0 w-[1919px]" data-name="Main Image">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[120%] left-0 max-w-none top-[-15%] w-full" src={imgMainImage1} />
-      </div>
-      <Escalators />
-      <AlmaBanner />
-      <MangoStorefront />
-    </div>
-  );
-}
 
 
 
@@ -3744,7 +3690,6 @@ function MainContent() {
       <MainFrame />
       <Frame />
       <BackgroundFrame />
-      <MainImage1 />
     </div>
   );
 }
