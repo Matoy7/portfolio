@@ -85,9 +85,12 @@ export function HeroStars({
     document.addEventListener("visibilitychange", onVis);
 
     function glow(x: number, y: number, r: number, color: string, alpha: number) {
+      // soft, light-like falloff (no visible disc edge)
       const g = ctx!.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, `rgba(${color},${alpha})`);
-      g.addColorStop(0.35, `rgba(${color},${alpha * 0.35})`);
+      g.addColorStop(0.12, `rgba(${color},${alpha * 0.55})`);
+      g.addColorStop(0.3, `rgba(${color},${alpha * 0.2})`);
+      g.addColorStop(0.6, `rgba(${color},${alpha * 0.05})`);
       g.addColorStop(1, `rgba(${color},0)`);
       ctx!.fillStyle = g;
       ctx!.beginPath();
@@ -105,7 +108,7 @@ export function HeroStars({
       // ── the star above the "i" ──
       const tw = 0.5 + 0.26 * Math.sin(t * sp[0] + ph[0]) + 0.14 * Math.sin(t * sp[1] + ph[1]) + 0.1 * Math.sin(t * sp[2] + ph[2]);
       const I = Math.max(0, Math.min(1, tw));
-      glow(hx, hy, (34 + 16 * I) * k, "255,206,140", 0.1 + 0.22 * I); // warm outer glow
+      glow(hx, hy, (60 + 24 * I) * k, "255,206,140", 0.08 + 0.16 * I); // warm outer glow
       glow(hx, hy, (9 + 5 * I) * k, "255,246,226", 0.25 + 0.5 * I); // bright core
       // faint diffraction spikes, breathing with the star
       ctx!.globalAlpha = 0.12 + 0.22 * I;

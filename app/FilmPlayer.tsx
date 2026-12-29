@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HeroStars } from "./HeroStars";
+import starMap from "./heroStars.json";
 
 /**
  * Homepage hero film (desktop + mobile).
@@ -26,7 +27,80 @@ export type FilmFrame = {
   h: number;
   /** ring centre and diameter as fractions of the frame (x, y of centre; d of frame width) */
   ring?: { x: number; y: number; d: number };
+  /** live, selectable "Yotam Eliraz / Design Engineer" over the (text-free) still */
+  title?: boolean;
 };
+
+/* ── Live hero title ────────────────────────────────────────────────────
+ * Jost Light, letter-spaced so the dot of the "i" in "Eliraz" sits exactly on the
+ * bright star of the still (the star is the i's dot, as in the film's last frame).
+ * Metrics of Jost 300 per 1em: text width 4.925, left edge of the "i" 3.460,
+ * i-dot centre 0.113 right of it and 0.67 above the baseline; baseline sits
+ * 0.8475em below the top of a line-height:1 box.
+ */
+const NAME = "Yotam Eliraz";
+const J = { width: 4.925, iLeft: 3.46, dotX: 0.113, dotY: 0.67, baseline: 0.8475 };
+const NAME_EM = 140; // font size in poster px
+const NAME_CREAM = "#ecebe2"; // sampled from the original lettering
+const LINE_GOLD = "#c9a14f";
+
+function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
+  const map = (starMap as unknown as Record<string, { w: number; h: number; hero: [number, number] }>)[kind];
+  const sx = map.hero[0] * map.w;
+  const sy = map.hero[1] * map.h;
+  const cx = map.w / 2;
+  const F = NAME_EM;
+  // two conditions: the i-dot lands on the star, and the name stays visually centred
+  const ls = (sx - cx - (J.iLeft + J.dotX - J.width / 2) * F) / 2.5;
+  const left = sx - (J.iLeft * F + 8 * ls + J.dotX * F);
+  const baseline = sy + J.dotY * F;
+  const subY = baseline + 62; // centre line of the subtitle row
+  const u = (v: number) => v * scale; // poster px -> css px
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <h1
+        style={{
+          position: "absolute",
+          left: u(left),
+          top: u(baseline - J.baseline * F),
+          margin: 0,
+          fontFamily: "'Jost', sans-serif",
+          fontWeight: 300,
+          fontSize: u(F),
+          lineHeight: 1,
+          letterSpacing: u(ls),
+          whiteSpace: "nowrap",
+          color: NAME_CREAM,
+          textShadow: `0 ${u(2)}px ${u(18)}px rgba(0,0,0,0.35)`,
+          pointerEvents: "auto",
+        }}
+      >
+        {NAME}
+      </h1>
+      <div style={{ position: "absolute", left: 0, right: 0, top: u(subY), transform: "translateY(-50%)", display: "flex", justifyContent: "center", alignItems: "center", gap: u(36) }}>
+        <span aria-hidden style={{ width: u(104), height: Math.max(1, u(2)), background: LINE_GOLD, opacity: 0.9 }} />
+        <p
+          style={{
+            margin: 0,
+            fontFamily: "'Jost', sans-serif",
+            fontWeight: 400,
+            fontSize: u(32),
+            lineHeight: 1,
+            letterSpacing: u(13.5),
+            paddingLeft: u(13.5), // balances the trailing letter-space so the row stays centred
+            textTransform: "uppercase",
+            whiteSpace: "nowrap",
+            color: "#e4e1d8",
+            pointerEvents: "auto",
+          }}
+        >
+          Design Engineer
+        </p>
+        <span aria-hidden style={{ width: u(104), height: Math.max(1, u(2)), background: LINE_GOLD, opacity: 0.9 }} />
+      </div>
+    </div>
+  );
+}
 
 export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "desktop" | "mobile" }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -88,11 +162,12 @@ export function FilmPlayer({ film, variant }: { film: FilmFrame; variant: "deskt
     <div ref={boxRef} className="absolute inset-0 overflow-hidden" style={{ background: "#05070d" }}>
       {size && (
         <div style={{ position: "absolute", left: "50%", top: "50%", width: size.w, height: size.h, transform: "translate(-50%, -50%)" }}>
-          <img src={film.poster} alt="Yotam Eliraz, Design Engineer" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
+          <img src={film.poster} alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" }} />
           {/* twinkling star + cursor-lit stars over the still (hidden while the film plays) */}
           <div style={{ position: "absolute", inset: 0, opacity: playing ? 0 : 1, transition: `opacity 600ms ${EASE}`, pointerEvents: "none" }}>
             <HeroStars kind={film.w > film.h ? "wide" : "tall"} width={size.w} height={size.h} active={!playing} pointerArea={boxRef} sparkle={sparkle} />
           </div>
+          {film.title && <HeroTitle kind={film.w > film.h ? "wide" : "tall"} scale={size.w / film.w} />}
           {hasFilm && started && (
             <video
               ref={videoRef}

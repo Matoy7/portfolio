@@ -969,7 +969,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
       {/* ── New Hero (desktop only, full width, includes its own nav) ─── */}
       <div className="w-full">
         <NewHero
-          video={{ poster: heroPosterWide, w: 1920, h: 1080 }}
+          video={{ poster: heroPosterWide, w: 1920, h: 1080, title: true }}
           onNavigateAbout={() => document.getElementById("at-a-glance")?.scrollIntoView({ behavior: "smooth" })}
           onScrollContact={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
           onScrollWork={() => document.getElementById("case-studies")?.scrollIntoView({ behavior: "smooth" })}

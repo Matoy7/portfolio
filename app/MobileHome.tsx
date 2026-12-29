@@ -289,7 +289,7 @@ function MobileHero({ nav }: { nav: React.ReactNode }) {
   return (
     <div className="m-hero-film relative w-full" style={{ height: "100svh", background: "#0b0b0b", overflow: "hidden" }}>
       {/* the starry still with the name (+ twinkling stars); no film */}
-      <FilmPlayer film={{ poster: heroPosterTall, w: 1080, h: 1920 }} variant="mobile" />
+      <FilmPlayer film={{ poster: heroPosterTall, w: 1080, h: 1920, title: true }} variant="mobile" />
       <div className="absolute left-0 top-0 w-full" style={{ zIndex: 2 }}>
         {nav}
       </div>
