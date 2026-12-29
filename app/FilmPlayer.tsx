@@ -32,14 +32,14 @@ export type FilmFrame = {
 };
 
 /* ── Live hero title ────────────────────────────────────────────────────
- * Jost Light, letter-spaced so the dot of the "i" in "Eliraz" sits exactly on the
- * bright star of the still (the star is the i's dot, as in the film's last frame).
- * Metrics of Jost 300 per 1em: text width 4.925, left edge of the "i" 3.460,
- * i-dot centre 0.113 right of it and 0.67 above the baseline; baseline sits
+ * Jost Bold, spaced so the dot of the "i" in "Eliraz" sits exactly on the bright
+ * star of the still (the star is the i's dot, as in the film's last frame).
+ * Metrics of Jost 700 per 1em: text width 5.748, left edge of the "i" 4.0,
+ * i-dot centre 0.136 right of it and 0.635 above the baseline; baseline sits
  * 0.8475em below the top of a line-height:1 box.
  */
 const NAME = "Yotam Eliraz";
-const J = { width: 4.925, iLeft: 3.46, dotX: 0.113, dotY: 0.67, baseline: 0.8475 };
+const J = { width: 5.748, iLeft: 4.0, dotX: 0.136, dotY: 0.635, baseline: 0.8475 };
 const NAME_EM = 140; // font size in poster px
 const NAME_CREAM = "#ecebe2"; // sampled from the original lettering
 const LINE_GOLD = "#eba50e"; // sampled from the reference
@@ -67,7 +67,7 @@ function HeroTitle({ kind, scale }: { kind: "wide" | "tall"; scale: number }) {
           top: u(baseline - J.baseline * F),
           margin: 0,
           fontFamily: "'Jost', sans-serif",
-          fontWeight: 300,
+          fontWeight: 700,
           fontSize: u(F),
           lineHeight: 1,
           letterSpacing: u(ls),
