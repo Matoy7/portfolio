@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PulseScreenViz, VIZ_ASSETS, parseFigure, easeOut } from "./PulseScreenViz";
+import { PulsyAssistant, PULSY_INSIGHTS } from "./Pulsy";
 import sidebarImg from "@/imports/PulseSim/sim-sidebar.webp";
 import activeDashboard from "@/imports/PulseSim/sim-active-dashboard.webp";
 import activeRetentions from "@/imports/PulseSim/sim-active-retentions.webp";
@@ -108,6 +109,7 @@ export function PulseAppSim({ dark = false }: { dark?: boolean }) {
   const [applied, setApplied] = useState(0); // "filter applied" feedback
   const topRef = useRef<HTMLDivElement>(null);
 
+
   // the new screen comes in over the previous one, as a response to the click
   useEffect(() => {
     if (!seq || !topRef.current) return;
@@ -118,6 +120,17 @@ export function PulseAppSim({ dark = false }: { dark?: boolean }) {
     return () => a.cancel();
   }, [seq]);
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Pulsy surfaces the shown screen's insight once its charts have landed, and
+  // tucks it away before the next click (follows the screen; never drives it)
+  const [bubble, setBubble] = useState(false);
+  const live = seq > 0 || (ready && visible && !reduced);
+  useEffect(() => {
+    setBubble(false);
+    if (!live) return;
+    const a = setTimeout(() => setBubble(true), 1700);
+    const b = setTimeout(() => setBubble(false), 4300);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [seq, live]);
 
   // preload + decode every layer before starting, so no screen ever flashes in
   useEffect(() => {
@@ -272,6 +285,9 @@ export function PulseAppSim({ dark = false }: { dark?: boolean }) {
       <DateSelector label={RANGES[range]} show={range !== 0} glow={applied} dark={dark} />
       {dd && <DateDropdown selected={range} hover={ddHover} dark={dark} />}
       {notif && <NotificationsPanel dark={dark} />}
+
+      {/* Pulsy, the AI assistant: floating button at the app's bottom-left, on every screen */}
+      <PulsyAssistant insight={PULSY_INSIGHTS[cur.id]} show={bubble} dark={dark} />
 
       {/* click feedback */}
       {ripple && (
