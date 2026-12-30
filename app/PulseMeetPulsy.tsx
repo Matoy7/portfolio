@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { TabletFrame } from "./DeviceFrame";
 import { SIM_RATIO } from "./PulseAppSim";
 import { PulsyDemo } from "./PulsyDemo";
+import { Pulsy } from "./Pulsy";
 import { PULSE } from "./pulseTokens";
 import { PulseLabel, PULSE_SECTION } from "./PulseLabel";
 import { deviceH, useViewportFitWidth } from "./PulseDashboard";
@@ -17,6 +18,13 @@ const PURPLE = PULSE.color.accent;
 const MUTED = PULSE.color.inkMuted;
 const BLOB = PULSE.color.lav100;
 const FONT = PULSE.font;
+
+/** Pulsy's silhouette behind the section: the same drawing, in soft lavender, slightly tilted. */
+const Silhouette = ({ size, style }: { size: number; style: React.CSSProperties }) => (
+  <div aria-hidden style={{ position: "absolute", transform: "rotate(-8deg)", pointerEvents: "none", ...style }}>
+    <Pulsy size={size} color="#e3d8fb" face="#f8f5fe" />
+  </div>
+);
 
 const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={PULSE_SECTION.pulsy} text="AI Assistant" desktop={desktop} />;
 
@@ -43,6 +51,7 @@ export function PulseMeetPulsyDesktop() {
     <section ref={ref} data-name="Meet Pulsy" style={{ position: "relative", flexShrink: 0, width: "100%", height: DEVICE_TOP + deviceH(deviceW) + DEVICE_BOTTOM_GAP, background: "#fff", fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", left: -260, top: -220, width: 620, height: 620, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", left: 1620, top: 900, width: 600, height: 600, borderRadius: "50%", background: BLOB }} />
+      <Silhouette size={760} style={{ left: 1190, top: 20 }} />
       <div style={{ position: "absolute", left: 153.68, top: 112 }}>
         <Label desktop />
       </div>
@@ -63,6 +72,7 @@ export function PulseMeetPulsyMobile() {
     <section data-name="Meet Pulsy" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", left: -120, top: -110, width: 240, height: 240, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", right: -110, bottom: -90, width: 220, height: 220, borderRadius: "50%", background: BLOB }} />
+      <Silhouette size={190} style={{ right: -48, top: 34 }} />
       <div style={{ position: "relative", padding: "64px 16px 64px" }}>
         <Label desktop={false} />
         <div style={{ marginTop: 18 }}>
