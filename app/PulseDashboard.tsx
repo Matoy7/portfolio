@@ -29,6 +29,15 @@ const FONT = PULSE.font;
 const EASE = PULSE.ease;
 const SCREEN_RATIO = SIM_RATIO; // the app screens (1920 × 1566), shown whole
 
+/** A heartbeat line running behind the device (the "pulse"), in soft lavender. */
+function PulseLine({ top, width, height, d, stroke }: { top: number; width: number; height: number; d: string; stroke: number }) {
+  return (
+    <svg aria-hidden viewBox={`0 0 ${width} ${height}`} style={{ position: "absolute", left: 0, top, width, height, overflow: "visible", pointerEvents: "none" }}>
+      <path d={d} fill="none" stroke={PULSE.color.lav200} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={DASHBOARD_NUMBER} text="Dashboard" desktop={desktop} />;
 
 function Headline({ size, line, tracking }: { size: number; line: number; tracking: number }) {
@@ -160,6 +169,8 @@ export function PulseDashboardDesktop() {
       <div aria-hidden style={abs({ left: 1600, top: -300, width: 640, height: 640, borderRadius: "50%", background: BLOB })} />
       <div aria-hidden style={abs({ left: -330, top: 420, width: 560, height: 560, borderRadius: "50%", background: BLOB })} />
       <div aria-hidden style={abs({ left: 1580, top: 1100, width: 620, height: 620, borderRadius: "50%", background: BLOB })} />
+      {/* heartbeat behind the device: flat on the left, a beat on the right */}
+      <PulseLine top={DEVICE_TOP + 200} width={1920} height={320} stroke={30} d="M-60 250 H1500 L1556 286 L1606 224 L1664 300 L1846 26 L1990 300" />
 
       <div style={abs({ left: 153.68, top: 112 })}>
         <Label desktop />
@@ -189,6 +200,7 @@ export function PulseDashboardMobile() {
     <section ref={ref} data-name="Dashboard" style={{ position: "relative", flexShrink: 0, width: "100%", background: BG, fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", right: -120, top: -110, width: 240, height: 240, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", left: -110, bottom: -90, width: 220, height: 220, borderRadius: "50%", background: BLOB }} />
+      <PulseLine top={262} width={375} height={90} stroke={8} d="M-20 66 H300 L312 74 L323 60 L335 78 L360 8 L400 78" />
 
       <div style={{ position: "relative", padding: "64px 8px 64px" }}>
         <div style={{ padding: "0 16px" }}>
