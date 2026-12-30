@@ -13,28 +13,30 @@ import { deviceH, useViewportFitWidth } from "./PulseDashboard";
  * the stage is the same premium tablet frame on desktop and a portrait app
  * window on mobile, both running app/PulsyDemo.
  */
-const NAVY = PULSE.color.ink;
-const PURPLE = PULSE.color.accent;
-const MUTED = PULSE.color.inkMuted;
-const BLOB = PULSE.color.lav100;
+// dark section, like the case study's other dark sections (User Interviews, Problem…)
+const BG = PULSE.color.dark;
+const TITLE = PULSE.color.onDark;
+const HIGHLIGHT = PULSE.color.accentOnDark;
+const MUTED = PULSE.color.bodyOnDark;
+const BLOB = "rgba(170, 150, 252, 0.07)";
 const FONT = PULSE.font;
 
-/** Pulsy's silhouette behind the section: the same drawing, in soft lavender, slightly tilted. */
+/** Pulsy's silhouette behind the section: the same drawing, a shade off the dark background, slightly tilted. */
 const Silhouette = ({ size, style }: { size: number; style: React.CSSProperties }) => (
   <div aria-hidden style={{ position: "absolute", transform: "rotate(-8deg)", pointerEvents: "none", ...style }}>
-    <Pulsy size={size} color="#e3d8fb" face="#f8f5fe" />
+    <Pulsy size={size} color="#22145a" face="#120838" />
   </div>
 );
 
-const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={PULSE_SECTION.pulsy} text="AI Assistant" desktop={desktop} />;
+const Label = ({ desktop }: { desktop: boolean }) => <PulseLabel number={PULSE_SECTION.pulsy} text="AI Assistant" desktop={desktop} dark />;
 
 function Heading({ size, line, tracking, sub }: { size: number; line: number; tracking: number; sub: number }) {
   return (
     <div style={{ textAlign: "center" }}>
-      <h2 style={{ margin: 0, fontSize: size, lineHeight: `${line}px`, fontWeight: 800, letterSpacing: `${tracking}px`, color: NAVY }}>
-        Meet <span style={{ color: PURPLE }}>Pulsy</span>
+      <h2 style={{ margin: 0, fontSize: size, lineHeight: `${line}px`, fontWeight: 800, letterSpacing: `${tracking}px`, color: TITLE }}>
+        Meet <span style={{ color: HIGHLIGHT }}>Pulsy</span>
       </h2>
-      <p style={{ margin: `${Math.round(sub * 0.5)}px 0 0`, fontSize: sub, lineHeight: 1.3, fontWeight: 500, color: MUTED, fontStyle: "italic" }}>Your AI Assistant</p>
+      <p style={{ margin: `${Math.round(sub * 0.5)}px 0 0`, fontSize: sub, lineHeight: 1.3, fontWeight: 500, color: MUTED, opacity: 0.8, fontStyle: "italic" }}>Your AI Assistant</p>
     </div>
   );
 }
@@ -48,7 +50,7 @@ export function PulseMeetPulsyDesktop() {
   const deviceW = useViewportFitWidth(ref, 1920, DEVICE_MAX_W, 24);
   const screenW = deviceW / 1.0604;
   return (
-    <section ref={ref} data-name="Meet Pulsy" style={{ position: "relative", flexShrink: 0, width: "100%", height: DEVICE_TOP + deviceH(deviceW) + DEVICE_BOTTOM_GAP, background: "#fff", fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
+    <section ref={ref} data-name="Meet Pulsy" style={{ position: "relative", flexShrink: 0, width: "100%", height: DEVICE_TOP + deviceH(deviceW) + DEVICE_BOTTOM_GAP, background: BG, fontFamily: FONT, color: TITLE, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", left: -260, top: -220, width: 620, height: 620, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", left: 1620, top: 900, width: 600, height: 600, borderRadius: "50%", background: BLOB }} />
       <Silhouette size={760} style={{ left: 1190, top: 20 }} />
@@ -69,7 +71,7 @@ export function PulseMeetPulsyDesktop() {
 
 export function PulseMeetPulsyMobile() {
   return (
-    <section data-name="Meet Pulsy" style={{ position: "relative", flexShrink: 0, width: "100%", background: "#fff", fontFamily: FONT, color: NAVY, overflow: "hidden" }}>
+    <section data-name="Meet Pulsy" style={{ position: "relative", flexShrink: 0, width: "100%", background: BG, fontFamily: FONT, color: TITLE, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", left: -120, top: -110, width: 240, height: 240, borderRadius: "50%", background: BLOB }} />
       <div aria-hidden style={{ position: "absolute", right: -110, bottom: -90, width: 220, height: 220, borderRadius: "50%", background: BLOB }} />
       <Silhouette size={190} style={{ right: -48, top: 34 }} />
@@ -78,7 +80,7 @@ export function PulseMeetPulsyMobile() {
         <div style={{ marginTop: 18 }}>
           <Heading size={28} line={34} tracking={-1} sub={15} />
         </div>
-        <div style={{ marginTop: 22, position: "relative", width: "100%", aspectRatio: "343 / 520", borderRadius: 22, overflow: "hidden", border: "6px solid #14123c", boxShadow: "0 18px 40px rgba(20, 18, 60, 0.18)", background: "#fff" }}>
+        <div style={{ marginTop: 22, position: "relative", width: "100%", aspectRatio: "343 / 520", borderRadius: 22, overflow: "hidden", border: "6px solid #1d1436", boxShadow: "0 18px 44px rgba(0, 0, 0, 0.5)", background: "#fff" }}>
           <PulsyDemo mobile />
         </div>
       </div>
