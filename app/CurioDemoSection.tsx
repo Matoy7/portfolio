@@ -66,44 +66,28 @@ function Tablet({ fit }: { fit: Fit }) {
   );
 }
 
-/** Desktop artboard (1920 wide). `bg` is the case study's warm UI-design backdrop. */
-export function CurioDemoDesktop({ bg }: { bg: string }) {
+/** Desktop artboard (1920 wide): heading + landscape tablet, on the section's blue background. */
+export function CurioDemoDesktop({ heading }: { heading: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const fit = useTabletFit(ref, 1920, { ratio: 1.43, maxW: 1920 - 2 * 120, padX: 40, padY: 24, site: (px) => Math.min(1280, Math.max(1100, px)) });
-  const outerH = fit.screenH + fit.screenW * FRAME_Y;
-  const PAD = 110;
   return (
-    <div ref={ref} className="relative shrink-0 w-full overflow-clip" data-name="Curio interactive demo" style={{ height: outerH + 2 * PAD }}>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={bg} />
-      </div>
-      <p aria-hidden className="absolute font-['Quicksand',sans-serif] font-bold leading-[normal] left-[calc(50%-914px)] text-[400px] text-[rgba(255,255,255,0.7)] top-[60px] whitespace-nowrap pointer-events-none select-none">
-        UIDESIGN
+    <div ref={ref} className="content-stretch flex flex-col gap-[72px] items-center pb-[120px] pt-[110px] relative shrink-0 w-[1920px]" data-name="Curio interactive demo">
+      <p className="[word-break:break-word] font-['Quicksand',sans-serif] font-bold leading-[83.773px] relative shrink-0 text-[#1a2540] text-[50px] text-center tracking-[-0.6981px] whitespace-nowrap" dir="auto">
+        {heading}
       </p>
-      <div className="absolute left-1/2 -translate-x-1/2" style={{ top: PAD }}>
-        <Tablet fit={fit} />
-      </div>
+      <Tablet fit={fit} />
     </div>
   );
 }
 
-/** Mobile artboard (375 wide): a portrait tablet. */
-export function CurioDemoMobile({ bg }: { bg: string }) {
+/** Mobile artboard (375 wide): heading + portrait device showing the mobile site. */
+export function CurioDemoMobile({ heading }: { heading: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const fit = useTabletFit(ref, 375, { ratio: 0.5, maxW: 375 - 2 * 8, padX: 10, padY: 16, site: () => 393 });
-  const outerH = fit.screenH + fit.screenW * FRAME_Y;
-  const TOP = 84;
   return (
-    <div ref={ref} className="relative shrink-0 w-full overflow-clip" data-name="Curio interactive demo" style={{ height: outerH + TOP + 28 }}>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={bg} />
-      </div>
-      <p aria-hidden className="absolute font-['Quicksand',sans-serif] font-bold leading-[80px] left-[8px] text-[80px] text-[rgba(255,255,255,0.8)] top-[-2px] tracking-[-4px] whitespace-nowrap pointer-events-none select-none">
-        UI DESIGN
-      </p>
-      <div className="absolute left-1/2 -translate-x-1/2" style={{ top: TOP }}>
-        <Tablet fit={fit} />
-      </div>
+    <div ref={ref} className="content-stretch flex flex-col gap-[24px] items-center pb-[40px] pt-[40px] relative shrink-0 w-full" data-name="Curio interactive demo">
+      <p className="[word-break:break-word] font-['Quicksand',sans-serif] font-semibold leading-[28px] relative shrink-0 text-[#12243e] text-[20px] text-center">{heading}</p>
+      <Tablet fit={fit} />
     </div>
   );
 }

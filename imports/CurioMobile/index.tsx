@@ -5,7 +5,6 @@ import imgImageCurioAppMockup from "./529ad3cfe58aab9c9add0ed7f3208e3c7cdc7a92.p
 import imgFrame134 from "./f70d5818bf33df8ad5ce7d68559ef2ee32338bdd.png";
 import imgFrame143 from "./7b0a7f1180f3b4f8af29429acfb952135e99bfab.png";
 import imgImageDanaSharaCurioUser from "./7af0b0d4c57b9425187030e67df69e2cc319d596.png";
-import imgCatalogSection from "./335923626879c23a15ce159634a8f46411e6e567.png";
 import imgImage from "./ab748f8930d4532186a921dec87de8d419b55d05.png";
 
 function ImageCurioAppMockup() {
@@ -314,140 +313,10 @@ function Frame48() {
   );
 }
 
-function Heading5() {
-  return (
-    <div className="content-stretch flex h-[27.995px] items-start relative shrink-0 w-[332.005px]" data-name="Heading 2">
-      <p className="[word-break:break-word] flex-[1_0_0] font-['Quicksand',sans-serif] font-semibold leading-[28px] min-w-px relative text-[#12243e] text-[20px] text-center">What Curio Offers</p>
-    </div>
-  );
-}
-
-function ShieldCheck1StreamlineUltimate() {
-  return (
-    <div className="relative shrink-0 size-[36px]" data-name="Shield-Check-1--Streamline-Ultimate 1">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 36 36">
-        <g id="Shield-Check-1--Streamline-Ultimate 1">
-          <path d={svgPaths.p1b9d9340} fill="var(--fill-0, #E3E3E3)" id="Vector" />
-          <path d={svgPaths.p377c3a80} fill="var(--fill-0, white)" id="Vector_2" />
-          <path d={svgPaths.p1b9d9340} id="Vector_3" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p33e5480} fill="var(--fill-0, #78EB7B)" id="Vector_4" />
-          <path d={svgPaths.p2a9c2a40} fill="var(--fill-0, #C9F7CA)" id="Vector_5" />
-          <path d={svgPaths.p97fe980} id="Vector_6" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p2fccfb00} id="Vector_7" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function FeatureCard() {
-  return (
-    <div className="bg-white content-stretch flex flex-col gap-[8px] items-center justify-center px-[32px] py-[16px] relative rounded-[9999px] shrink-0 size-[100px]" data-name="FeatureCard">
-      <ShieldCheck1StreamlineUltimate />
-      <p className="[word-break:break-word] font-['Quicksand',sans-serif] font-bold leading-[15.389px] relative shrink-0 text-[#12243e] text-[13.85px] text-center whitespace-pre">
-        {`Safety `}
-        <br aria-hidden />
-        First
-      </p>
-    </div>
-  );
-}
-
-function AwardRibbonStar1StreamlineUltimate() {
-  return (
-    <div className="relative shrink-0 size-[36px]" data-name="Award-Ribbon-Star-1--Streamline-Ultimate 1">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 36 36">
-        <g id="Award-Ribbon-Star-1--Streamline-Ultimate 1">
-          <path d={svgPaths.p1a9de580} fill="var(--fill-0, #66E1FF)" id="Vector" />
-          <path d={svgPaths.p1a9de580} id="Vector_2" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p2beaa1c0} fill="var(--fill-0, #66E1FF)" id="Vector_3" />
-          <path d={svgPaths.p2beaa1c0} id="Vector_4" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p33c05a00} fill="var(--fill-0, #FFEF5E)" id="Vector_5" />
-          <path d={svgPaths.p21045b00} fill="var(--fill-0, #FFF9BF)" id="Vector_6" />
-          <path d={svgPaths.p33c05a00} id="Vector_7" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p1d9cda00} fill="var(--fill-0, white)" id="Vector_8" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function FeatureCard1() {
-  return (
-    <div className="bg-white content-stretch flex flex-col gap-[8px] items-center justify-center px-[32px] py-[16px] relative rounded-[9999px] shrink-0 size-[100px]" data-name="FeatureCard">
-      <AwardRibbonStar1StreamlineUltimate />
-      <p className="[word-break:break-word] font-['Quicksand',sans-serif] font-bold leading-[15.389px] relative shrink-0 text-[#12243e] text-[13.85px] text-center whitespace-pre">
-        {`Handpick `}
-        <br aria-hidden />
-        Toys
-      </p>
-    </div>
-  );
-}
-
-function DeliveryTruckCargoStreamlineUltimate() {
-  return (
-    <div className="relative shrink-0 size-[36px]" data-name="Delivery-Truck-Cargo--Streamline-Ultimate 1">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 36 36">
-        <g id="Delivery-Truck-Cargo--Streamline-Ultimate 1">
-          <path d={svgPaths.pdfcc800} fill="var(--fill-0, white)" id="Vector" />
-          <path d={svgPaths.p12fe1800} fill="var(--fill-0, #66E1FF)" id="Vector_2" />
-          <path d={svgPaths.p35fe5500} fill="var(--fill-0, #C2F3FF)" id="Vector_3" />
-          <path d={svgPaths.p28ae9b80} fill="var(--fill-0, #FF808C)" id="Vector_4" />
-          <path d={svgPaths.p17b82580} fill="var(--fill-0, #E3E3E3)" id="Vector_5" />
-          <path d={svgPaths.p2bcb9100} fill="var(--fill-0, #FFBFC5)" id="Vector_6" />
-          <path d={svgPaths.p3ac05700} fill="var(--fill-0, #FFBC44)" id="Vector_7" />
-          <path d={svgPaths.pac2aa00} fill="var(--fill-0, #FFBC44)" id="Vector_8" />
-          <path d={svgPaths.pd094d00} fill="var(--fill-0, #FFBC44)" id="Vector_9" />
-          <path d={svgPaths.p2ba07480} fill="var(--fill-0, #808080)" id="Vector_10" />
-          <path d={svgPaths.p23f22800} fill="var(--fill-0, #808080)" id="Vector_11" />
-          <path d="M17.2854 25.8902H14.4163" id="Vector_12" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p36cc9300} id="Vector_13" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M34.4992 24.4555H32.3473" id="Vector_14" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p3f1fad00} id="Vector_15" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M1.50513 15.8483H10.1125" id="Vector_16" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M5.80884 15.8483V20.1519" id="Vector_17" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p29ff9800} id="Vector_18" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M11.5466 10.11V12.9791" id="Vector_19" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M10.1126 15.8483V20.8692" id="Vector_20" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p238ead40} id="Vector_21" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p33bd4980} id="Vector_22" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p2ba07480} id="Vector_23" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={svgPaths.p23f22800} id="Vector_24" stroke="var(--stroke-0, #191919)" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function FeatureCard2() {
-  return (
-    <div className="bg-white content-stretch flex flex-col gap-[8px] items-center justify-center px-[32.317px] py-[18.467px] relative rounded-[9999px] shrink-0 size-[100px]" data-name="FeatureCard">
-      <DeliveryTruckCargoStreamlineUltimate />
-      <p className="[word-break:break-word] font-['Quicksand',sans-serif] font-bold leading-[15.389px] relative shrink-0 text-[#12243e] text-[13.85px] text-center whitespace-pre">
-        {`Rent `}
-        <br aria-hidden />
-        Model
-      </p>
-    </div>
-  );
-}
-
-function Trust1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[0px_32px] items-start justify-center relative shrink-0" data-name="Trust">
-      <FeatureCard />
-      <FeatureCard1 />
-      <FeatureCard2 />
-    </div>
-  );
-}
-
 function Trust() {
   return (
-    <div className="bg-[#c5e6f1] content-stretch flex flex-col gap-[24px] items-center justify-center py-[40px] relative shrink-0 w-full" data-name="Trust">
-      <Heading5 />
-      <Trust1 />
+    <div className="bg-[#c5e6f1] relative shrink-0 w-full" data-name="Trust">
+      <CurioDemoMobile heading="Try it yourself" />
     </div>
   );
 }
@@ -498,7 +367,6 @@ export default function App() {
       <Hero />
       <Frame48 />
       <WhatCurioOffers />
-      <CurioDemoMobile bg={imgCatalogSection} />
     </div>
   );
 }
