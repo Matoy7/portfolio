@@ -4,6 +4,7 @@ import { PopularScreensDevice } from "@/app/PulsePopularScreens";
 import { PulseKpiArt } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawerMobile } from "@/app/PulseRevenueDrawer";
 import { PulseDashboardMobile } from "@/app/PulseDashboard";
+import { PulseMeetPulsyMobile } from "@/app/PulseMeetPulsy";
 import svgPaths from "./svg-0vcmwq8lts";
 import imgFrame51 from "./8e3397b1cc7c9da7591fe5d03f126bfa8629900b.png";
 import imgImage from "./e80369b0bde9bc36bf18f9bf130673329ab18cff.png";
@@ -6073,6 +6074,7 @@ export default function Mobile() {
       <PulseKeyInsightsMobile />
       <Section5 />
       <PulseDashboardMobile />
+      <PulseMeetPulsyMobile />
     </div>
   );
 }

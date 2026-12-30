@@ -109,7 +109,7 @@ function Device({ dark, width }: { dark: boolean; width: number }) {
 }
 
 /** Device outer height for a given outer width (frame = screen + 3.02% bezel/rim per side). */
-const deviceH = (width: number) => (width / 1.0604) * (SCREEN_RATIO + 0.0604);
+export const deviceH = (width: number) => (width / 1.0604) * (SCREEN_RATIO + 0.0604);
 
 /**
  * Viewport fit for the dashboard device only: the largest outer width (artboard
@@ -117,7 +117,7 @@ const deviceH = (width: number) => (width / 1.0604) * (SCREEN_RATIO + 0.0604);
  * `padPx` free above and below. The artboard is scaled by CaseStudyLayout, so the
  * scale is read from the section's rendered width. Aspect ratio is never changed.
  */
-function useViewportFitWidth(ref: RefObject<HTMLElement | null>, designW: number, maxW: number, padPx: number) {
+export function useViewportFitWidth(ref: RefObject<HTMLElement | null>, designW: number, maxW: number, padPx: number) {
   const [w, setW] = useState(maxW);
   useLayoutEffect(() => {
     const el = ref.current;

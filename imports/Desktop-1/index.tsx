@@ -12,6 +12,7 @@ import imgImage281 from "./d3e77ac7d41159963c1dcb883249163c071d748f.png";
 import imgFrame49 from "./362c93b00f2285705f315b8a57cc4d242b42b940.png";
 import { PulseMyRoleDesktop } from "@/app/PulseMyRole";
 import { PulseDashboardDesktop } from "@/app/PulseDashboard";
+import { PulseMeetPulsyDesktop } from "@/app/PulseMeetPulsy";
 import { PulseKpiDrawer } from "@/app/PulseKpiDrawer";
 import { PulseRevenueDrawer } from "@/app/PulseRevenueDrawer";
 import { PulseCompetitorsDesktop } from "@/app/PulseCompetitors";
@@ -11122,6 +11123,7 @@ export default function Desktop() {
       <PulseKeyInsightsDesktop />
       <Container8 />
       <PulseDashboardDesktop />
+      <PulseMeetPulsyDesktop />
     </div>
   );
 }

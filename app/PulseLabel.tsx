@@ -30,4 +30,5 @@ export const PULSE_SECTION = {
   retentions: "10",
   revenue: "11",
   features: "12",
+  pulsy: "09", // follows "Pulse in Action" (the sections numbered 09–12 above were removed)
 } as const;

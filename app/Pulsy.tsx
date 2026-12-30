@@ -19,7 +19,22 @@ const EAR_L = "M478 424C446 410 382 420 367 504L367 588C382 668 446 682 478 668Z
 const EAR_R = "M1058 424C1090 410 1154 420 1169 504L1169 588C1154 668 1090 682 1058 668Z";
 const MOUTH = "M583 610H683L708 650L762 539L812 676L846 610H951";
 
-export function Pulsy({ size, color = PULSY_PURPLE, face = "#fff", style, title }: { size: number | string; color?: string; face?: string; style?: CSSProperties; title?: string }) {
+export type PulsyMood = "idle" | "thinking" | "responding";
+
+/** Subtle expression changes (same drawing): thinking = softened eyes and a pulse
+ * travelling along the waveform; responding = the waveform gently "speaks". */
+const MOOD_CSS = `
+.pulsy-eye { transform-box: fill-box; transform-origin: center; transition: transform 260ms ease; }
+.pulsy-thinking .pulsy-eye { transform: scaleY(0.58); }
+.pulsy-mouth { transform-box: fill-box; transform-origin: center; }
+.pulsy-thinking .pulsy-mouth { stroke-dasharray: 160 40; animation: pulsy-travel 1.1s linear infinite; }
+.pulsy-responding .pulsy-mouth { animation: pulsy-speak 0.7s ease-in-out infinite alternate; }
+@keyframes pulsy-travel { to { stroke-dashoffset: -200; } }
+@keyframes pulsy-speak { from { transform: scaleY(1); } to { transform: scaleY(0.6); } }
+@media (prefers-reduced-motion: reduce) { .pulsy-mouth { animation: none !important; } }
+`;
+
+export function Pulsy({ size, color = PULSY_PURPLE, face = "#fff", style, title, mood = "idle" }: { size: number | string; color?: string; face?: string; style?: CSSProperties; title?: string; mood?: PulsyMood }) {
   return (
     <svg
       viewBox="355 222 826 604"
@@ -27,15 +42,17 @@ export function Pulsy({ size, color = PULSY_PURPLE, face = "#fff", style, title 
       aria-label={title}
       aria-hidden={title ? undefined : true}
       preserveAspectRatio="xMidYMid meet"
+      className={mood === "idle" ? undefined : `pulsy-${mood}`}
       style={{ width: size, height: typeof size === "number" ? (size * 604) / 826 : `calc(${size} * 604 / 826)`, flexShrink: 0, display: "block", overflow: "visible", ...style }}
     >
+      <style>{MOOD_CSS}</style>
       <path d={EAR_L} fill={color} />
       <path d={EAR_R} fill={color} />
       <path d={HEAD} fill={color} />
       <path d={FACE} fill={face} />
-      <rect x="657" y="412" width="43" height="112" rx="21.5" fill={color} />
-      <rect x="833" y="412" width="43" height="112" rx="21.5" fill={color} />
-      <path d={MOUTH} fill="none" stroke={color} strokeWidth="28" strokeLinecap="round" strokeLinejoin="round" />
+      <rect className="pulsy-eye" x="657" y="412" width="43" height="112" rx="21.5" fill={color} />
+      <rect className="pulsy-eye" x="833" y="412" width="43" height="112" rx="21.5" fill={color} />
+      <path className="pulsy-mouth" d={MOUTH} fill="none" stroke={color} strokeWidth="28" strokeLinecap="round" strokeLinejoin="round" pathLength={200} />
     </svg>
   );
 }
