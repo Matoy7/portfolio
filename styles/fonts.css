@@ -28,3 +28,12 @@ html.home-jost .intro-fill-d,
 html.home-jost .intro-fill-d *,
 html.home-jost .intro-fill-m,
 html.home-jost .intro-fill-m * { font-family: Anton, 'Inter', sans-serif !important; }
+
+/* Pulse case study: KPI figures while they count up (Inter Display Bold, digits/symbols only; OFL) */
+@font-face {
+  font-family: 'Pulse Figures';
+  src: url('./fonts/inter-display-bold-figures.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}

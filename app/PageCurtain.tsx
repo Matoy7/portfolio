@@ -165,6 +165,21 @@ const PageCurtain = forwardRef<CurtainHandle, { initialLabel?: string | null }>(
 
   useImperativeHandle(ref, () => ({ cover, reveal }), [cover, reveal]);
 
+  // <html data-curtain="covered"> while the page underneath can't be seen yet, so
+  // entrance animations (e.g. the Pulse Hero charts) can wait for it (useCurtainClear)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (phase === "covering" || phase === "covered") {
+      root.dataset.curtain = "covered";
+      return;
+    }
+    if (phase === "revealing") {
+      const t = setTimeout(() => delete root.dataset.curtain, REVEAL_DELAY_MS + MOVE_MS * 0.45);
+      return () => clearTimeout(t);
+    }
+    delete root.dataset.curtain;
+  }, [phase]);
+
   // Keep the curtain sized to the viewport while it's covering the screen.
   useEffect(() => {
     if (phase !== "covered") return;
@@ -222,3 +237,16 @@ const PageCurtain = forwardRef<CurtainHandle, { initialLabel?: string | null }>(
 });
 
 export default PageCurtain;
+
+/** true once no curtain hides the page */
+export function useCurtainClear() {
+  const read = () => typeof document === "undefined" || document.documentElement.dataset.curtain !== "covered";
+  const [clear, setClear] = useState(read);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setClear(read()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-curtain"] });
+    setClear(read());
+    return () => mo.disconnect();
+  }, []);
+  return clear;
+}

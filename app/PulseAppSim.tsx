@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PulseScreenViz, VIZ_ASSETS, parseFigure, easeOut } from "./PulseScreenViz";
 import sidebarImg from "@/imports/PulseSim/sim-sidebar.webp";
 import activeDashboard from "@/imports/PulseSim/sim-active-dashboard.webp";
 import activeRetentions from "@/imports/PulseSim/sim-active-retentions.webp";
@@ -121,7 +122,7 @@ export function PulseAppSim({ dark = false }: { dark?: boolean }) {
   // preload + decode every layer before starting, so no screen ever flashes in
   useEffect(() => {
     let alive = true;
-    const srcs = [sidebarImg, sidebarImgDark, ...NAV.flatMap((n) => [n.active, n.content, n.activeDark, n.contentDark])];
+    const srcs = [sidebarImg, sidebarImgDark, ...NAV.flatMap((n) => [n.active, n.content, n.activeDark, n.contentDark]), ...VIZ_ASSETS];
     Promise.all(srcs.map((s) => { const i = new Image(); i.src = s; return i.decode().catch(() => undefined); })).then(() => alive && setReady(true));
     return () => { alive = false; };
   }, []);
@@ -247,11 +248,13 @@ export function PulseAppSim({ dark = false }: { dark?: boolean }) {
       {/* content: the previous screen stays underneath while the new one comes in */}
       <div style={{ position: "absolute", inset: 0 }}>
         <Themed light={under.content} dark={under.contentDark} on={dark} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
-        {prev === FEATURES && range > 0 && <FeaturesData range={range} dark={dark} />}
+        {prev === FEATURES && range > 0 && <FeaturesData range={range} dark={dark} animate={false} />}
       </div>
       <div ref={topRef} style={{ position: "absolute", inset: 0 }}>
         <Themed light={cur.content} dark={cur.contentDark} on={dark} style={layer(SIDE_W, 0, SIM_W - SIDE_W, SIM_H)} />
-        {active === FEATURES && range > 0 && <FeaturesData range={range} dark={dark} />}
+        {/* charts and figures come alive each time a screen is shown (the first one once it's seen) */}
+        {!reduced && ready && <PulseScreenViz key={`v${seq}`} screen={cur.id} dark={dark} run={seq > 0 || (ready && visible)} />}
+        {active === FEATURES && range > 0 && <FeaturesData key={`f${seq}-${range}`} range={range} dark={dark} animate />}
       </div>
 
       {/* sidebar: fixed; only the active pill changes */}
@@ -475,11 +478,26 @@ const FEATURE_DATA: Record<1 | 2, FeatureFigures> = {
 };
 
 /** A figure set in place of the screenshot's: `capTop` / `left` are where its digits start (screen px). */
-function Figure({ text, left, capTop, size, color, weight = 700, tracking = -1, patch }: { text: string; left: number; capTop: number; size: number; color: string; weight?: number; tracking?: number; patch: { x: number; y: number; w: number; h: number; bg: string } }) {
+function Figure({ text, left, capTop, size, color, weight = 700, tracking = -1, patch, count }: { text: string; left: number; capTop: number; size: number; color: string; weight?: number; tracking?: number; patch: { x: number; y: number; w: number; h: number; bg: string }; count?: { delay: number; dur: number } }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!count) return;
+    const { value, fmt } = parseFigure(text);
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, Math.max(0, (now - t0 - count.delay) / count.dur));
+      if (ref.current) ref.current.textContent = fmt(value * easeOut(p));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       <div style={{ position: "absolute", left: u(patch.x), top: u(patch.y), width: u(patch.w), height: u(patch.h), background: patch.bg, transition: `background-color ${ease}` }} />
-      <div style={{ position: "absolute", left: u(left), top: u(capTop - 0.136 * size), fontSize: u(size), lineHeight: 1, fontWeight: weight, letterSpacing: u(tracking), color, transition: `color ${ease}`, whiteSpace: "nowrap" }}>{text}</div>
+      <div ref={ref} style={{ position: "absolute", left: u(left), top: u(capTop - 0.136 * size), fontFamily: "'Pulse Figures', 'Inter', sans-serif", fontSize: u(size), lineHeight: 1, fontWeight: weight, letterSpacing: u(tracking), color, transition: `color ${ease}`, whiteSpace: "nowrap" }}>{count ? parseFigure(text).fmt(0) : text}</div>
     </>
   );
 }
@@ -508,7 +526,8 @@ function trendPath(vals: number[]) {
 }
 
 /** The Features screen's figures for the chosen period, drawn over the screenshot in its own styles. */
-function FeaturesData({ range, dark }: { range: number; dark: boolean }) {
+function FeaturesData({ range, dark, animate }: { range: number; dark: boolean; animate: boolean }) {
+  const cnt = (i: number) => (animate ? { delay: i === 0 ? 120 : 420 + (i - 1) * 80, dur: i === 0 ? 1100 : 1000 } : undefined);
   const t = dark ? THEME.dark : THEME.light;
   const f = FEATURE_DATA[(range === 2 ? 2 : 1) as 1 | 2];
   const heroBg = "linear-gradient(90deg, rgb(107,70,251), rgb(101,62,245))";
@@ -516,21 +535,23 @@ function FeaturesData({ range, dark }: { range: number; dark: boolean }) {
   const tp = trendPath(f.trend);
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <style>{`@keyframes fd-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } } @keyframes fd-grow { from { clip-path: inset(0 100% 0 0 round ${u(10)}); } to { clip-path: inset(0 0 0 0 round ${u(10)}); } }`}</style>
       {/* hero KPI (the purple card is the same in both themes) */}
-      <Figure text={f.hero} left={391} capTop={227} size={80} color="#fff" tracking={-2.4} patch={{ x: 384, y: 218, w: 236, h: 76, bg: heroBg }} />
+      <Figure text={f.hero} left={391} capTop={229} size={78.35} color="#fff" tracking={-2.44} patch={{ x: 384, y: 218, w: 236, h: 76, bg: heroBg }} count={cnt(0)} />
       <div style={{ position: "absolute", left: u(700), top: u(186), width: u(190), height: u(31), background: "linear-gradient(90deg, rgb(102,62,246), rgb(96,55,240))" }} />
       <div style={{ position: "absolute", right: u(SIM_W - 877), top: u(189), height: u(25), padding: `0 ${u(12)}`, borderRadius: u(13), background: "#fae07a", color: "#2d2100", display: "flex", alignItems: "center", gap: u(9), fontSize: u(14.5), fontWeight: 500, whiteSpace: "nowrap" }}>
         <svg viewBox="0 0 24 24" style={{ width: u(13), height: u(13) }}><path d="M12 20V5M5.5 11 12 4.5 18.5 11" fill="none" stroke="#2d2100" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         {f.badge}
       </div>
       {/* metric cards */}
-      <Figure text={f.usage} left={978} capTop={231} size={45} color={t.figure} patch={{ x: 974, y: 224, w: 160, h: 42, ...card }} />
-      <Figure text={f.dropoff} left={1386} capTop={231} size={45} color={t.figure} patch={{ x: 1382, y: 224, w: 160, h: 42, ...card }} />
-      <Figure text={f.interactions} left={978} capTop={395} size={45} color={t.figure} patch={{ x: 974, y: 388, w: 160, h: 42, ...card }} />
-      <Figure text={f.engagement} left={1386} capTop={395} size={45} color={t.figure} patch={{ x: 1382, y: 388, w: 120, h: 42, ...card }} />
+      <Figure text={f.usage} left={979} capTop={232} size={39.86} tracking={-1.64} color={t.figure} patch={{ x: 974, y: 224, w: 160, h: 42, ...card }} count={cnt(1)} />
+      <Figure text={f.dropoff} left={1386} capTop={232} size={39.86} tracking={-1.64} color={t.figure} patch={{ x: 1382, y: 224, w: 160, h: 42, ...card }} count={cnt(2)} />
+      <Figure text={f.interactions} left={978} capTop={396} size={39.86} tracking={-0.3} color={t.figure} patch={{ x: 974, y: 388, w: 160, h: 42, ...card }} count={cnt(3)} />
+      <Figure text={f.engagement} left={1386} capTop={396} size={39.86} tracking={-0.3} color={t.figure} patch={{ x: 1382, y: 388, w: 120, h: 42, ...card }} count={cnt(4)} />
       {/* Adoption Rate By Users — same axes, new curve */}
       <div style={{ position: "absolute", left: u(480), top: u(600), width: u(752), height: u(338), background: t.paper, transition: `background-color ${ease}` }} />
-      <svg viewBox={`0 0 ${SIM_W} ${SIM_H}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+      <div style={{ position: "absolute", left: u(480), top: u(600), width: u(752), height: u(345), overflow: "hidden", animation: animate ? "fd-reveal 1600ms cubic-bezier(0.42, 0, 0.3, 1) 280ms both" : undefined }}>
+      <svg viewBox={`0 0 ${SIM_W} ${SIM_H}`} preserveAspectRatio="none" style={{ position: "absolute", left: u(-480), top: u(-600), width: u(SIM_W), height: u(SIM_H), overflow: "visible" }}>
         <defs>
           <linearGradient id="psim-area" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="rgb(123,108,245)" stopOpacity={dark ? 0.32 : 0.24} />
@@ -540,13 +561,14 @@ function FeaturesData({ range, dark }: { range: number; dark: boolean }) {
         <path d={tp.area} fill="url(#psim-area)" />
         <path d={tp.line} fill="none" stroke="rgb(123,108,245)" strokeWidth="3.6" strokeLinecap="round" />
       </svg>
+      </div>
       {/* Feature Adoption bars (fills are the same in both themes, as in the dark screens) */}
       {f.bars.map((v, i) => {
         const [a, b, ink] = BAR_FILL[i];
         const w = Math.min(BAR.w, Math.round(3.75 * v));
         return (
           <div key={i} style={{ position: "absolute", left: u(BAR.x), top: u(BAR.tops[i]), width: u(BAR.w), height: u(BAR.h), borderRadius: u(10), background: t.track, transition: `background-color ${ease}` }}>
-            <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: u(w), borderRadius: u(10), background: `linear-gradient(90deg, ${a}, ${b})`, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: u(23), boxSizing: "border-box", color: ink, fontSize: u(16.5), fontWeight: 700 }}>
+            <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: u(w), borderRadius: u(10), overflow: "hidden", animation: animate ? `fd-grow 900ms cubic-bezier(0.33, 0, 0.2, 1) ${300 + i * 80}ms both` : undefined, background: `linear-gradient(90deg, ${a}, ${b})`, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: u(23), boxSizing: "border-box", color: ink, fontSize: u(16.5), fontWeight: 700 }}>
               {v}%
             </div>
           </div>
