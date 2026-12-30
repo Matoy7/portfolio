@@ -15,6 +15,10 @@ import imgHeroCurio from "@/imports/Frame11/hero_curio.png";
 import imgPulseCard from "@/imports/Frame13/b408d64d475512d56275485cd8a85bf540ac8e83.png";
 import imgAlmaCard from "@/imports/Frame13/fde8b98f3f8528432f9f6c69d09f5bccf388e844.png";
 import imgCurioCard from "@/imports/Frame13/c51554de7237f51893371d0ee285af660281af21.png";
+import vidPulseCard from "@/imports/HomeCards/pulse-card.mp4";
+import vidAlmaCard from "@/imports/HomeCards/alma-card.mp4";
+import vidCurioCard from "@/imports/HomeCards/curio-card.mp4";
+import { CinemagraphImage } from "./CinemagraphImage";
 
 /* ── Global motion system ──────────────────────────────────
    One consistent set of durations/easing used everywhere on the page.
@@ -1014,10 +1018,10 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
             {/* Pulse */}
             <Reveal delay={0} duration={600}>
               <CaseStudyGridCard onClick={() => onNavigate("pulse")}>
-                <img
-                  alt=""
+                <CinemagraphImage
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]"
-                  src={imgPulseCard}
+                  image={imgPulseCard}
+                  video={vidPulseCard}
                 />
                 <CaseStudyCardOverlay title="Pulse" tags={["Dashboard", "B2B"]} top="212px" />
               </CaseStudyGridCard>
@@ -1026,10 +1030,10 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
             {/* Alma */}
             <Reveal delay={90} duration={600}>
               <CaseStudyGridCard onClick={() => onNavigate("alma")}>
-                <img
-                  alt=""
+                <CinemagraphImage
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]"
-                  src={imgAlmaCard}
+                  image={imgAlmaCard}
+                  video={vidAlmaCard}
                 />
                 <CaseStudyCardOverlay title="Alma" tags={["Mobile App", "B2C"]} top="212px" />
               </CaseStudyGridCard>
@@ -1038,10 +1042,10 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
             {/* Curio */}
             <Reveal delay={180} duration={600}>
               <CaseStudyGridCard onClick={() => onNavigate("curio")}>
-                <img
-                  alt=""
+                <CinemagraphImage
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]"
-                  src={imgCurioCard}
+                  image={imgCurioCard}
+                  video={vidCurioCard}
                 />
                 <CaseStudyCardOverlay title="Curio" tags={["E-Commerce", "B2C"]} top="212px" />
               </CaseStudyGridCard>

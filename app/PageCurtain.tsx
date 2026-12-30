@@ -165,6 +165,11 @@ const PageCurtain = forwardRef<CurtainHandle, { initialLabel?: string | null }>(
 
   useImperativeHandle(ref, () => ({ cover, reveal }), [cover, reveal]);
 
+  // fetch the label's font up front, so it is ready before the first curtain
+  useEffect(() => {
+    document.fonts?.load("600 64px 'Curtain Inter'", "Pulse Alma Curio").catch(() => undefined);
+  }, []);
+
   // <html data-curtain="covered"> while the page underneath can't be seen yet, so
   // entrance animations (e.g. the Pulse Hero charts) can wait for it (useCurtainClear)
   useEffect(() => {
