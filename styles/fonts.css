@@ -37,3 +37,16 @@ html.home-jost .intro-fill-m * { font-family: Anton, 'Inter', sans-serif !import
   font-style: normal;
   font-display: block;
 }
+
+/* Page curtain label ("Pulse", "Alma"…): self-hosted Inter SemiBold so the label never
+   renders in a fallback and then swaps (display: block waits for it instead). */
+@font-face {
+  font-family: 'Curtain Inter';
+  src: url('./fonts/inter-semibold-curtain.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+/* the homepage's Jost override must not reach the curtain (it stays up while the homepage unmounts) */
+html.home-jost .page-curtain,
+html.home-jost .page-curtain * { font-family: 'Curtain Inter', 'Inter', sans-serif !important; }

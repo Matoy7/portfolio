@@ -195,6 +195,7 @@ const PageCurtain = forwardRef<CurtainHandle, { initialLabel?: string | null }>(
       aria-hidden={phase === "revealing"}
       role="status"
       aria-live="polite"
+      className="page-curtain"
       style={{ position: "fixed", inset: 0, zIndex: 1000, pointerEvents: phase === "revealing" ? "none" : "auto", overflow: "hidden" }}
     >
       <svg
@@ -222,7 +223,7 @@ const PageCurtain = forwardRef<CurtainHandle, { initialLabel?: string | null }>(
           transform: "translate(-50%, -50%)",
           opacity: 0,
           color: "#ffffff",
-          fontFamily: "Inter, sans-serif",
+          fontFamily: "'Curtain Inter', Inter, sans-serif",
           fontWeight: 600,
           fontSize: "clamp(36px, 4.2vw, 64px)",
           letterSpacing: "-0.02em",
