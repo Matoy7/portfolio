@@ -26,7 +26,8 @@ export function Pulsy({ size, color = PULSY_PURPLE, face = "#fff", style, title 
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
-      style={{ width: size, height: "auto", display: "block", overflow: "visible", ...style }}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ width: size, height: typeof size === "number" ? (size * 604) / 826 : `calc(${size} * 604 / 826)`, flexShrink: 0, display: "block", overflow: "visible", ...style }}
     >
       <path d={EAR_L} fill={color} />
       <path d={EAR_R} fill={color} />
@@ -49,54 +50,24 @@ const LOOK = {
 };
 
 /**
- * Floating assistant button, fixed to the app's bottom-left corner (over the
- * empty foot of the sidebar), with Pulsy's insight bubble above it.
+ * Floating assistant button with Pulsy's face, fixed to the app's bottom-left
+ * corner (over the empty foot of the sidebar), with a small "Ask" tag under it.
  * Render inside a container-query box the size of the app area.
  */
-export function PulsyAssistant({ insight, show, dark = false }: { insight?: string; show: boolean; dark?: boolean }) {
+export function PulsyAssistant({ dark = false, left = 30, bottom = 28 }: { dark?: boolean; left?: number; bottom?: number }) {
   const t = dark ? LOOK.dark : LOOK.light;
-  const tr = `background-color ${THEME_MS}ms ease, border-color ${THEME_MS}ms ease, color ${THEME_MS}ms ease, box-shadow ${THEME_MS}ms ease`;
-  const on = show && !!insight;
+  const tr = `background-color ${THEME_MS}ms ease, border-color ${THEME_MS}ms ease, box-shadow ${THEME_MS}ms ease`;
+  const D = 86; // button diameter
   return (
-    <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {/* insight bubble */}
+    <div aria-hidden style={{ position: "absolute", left: u(left), bottom: u(bottom), width: u(D), height: u(D + 22), pointerEvents: "none" }}>
       <div
         style={{
           position: "absolute",
-          left: u(30),
-          bottom: u(140),
-          width: u(262),
+          left: 0,
+          top: 0,
+          width: u(D),
+          height: u(D),
           boxSizing: "border-box",
-          padding: `${u(18)} ${u(20)} ${u(20)}`,
-          borderRadius: u(20),
-          background: t.surface,
-          border: `${u(1.5)} solid ${t.border}`,
-          boxShadow: `0 ${u(14)} ${u(36)} ${t.shadow}`,
-          color: t.ink,
-          fontFamily: "'Inter', sans-serif",
-          opacity: on ? 1 : 0,
-          transform: on ? "none" : `translateY(${u(10)}) scale(0.98)`,
-          transformOrigin: "bottom left",
-          transition: `opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), ${tr}`,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: u(10), marginBottom: u(10) }}>
-          <Pulsy size={u(30)} />
-          <span style={{ fontSize: u(19), fontWeight: 700 }}>Pulsy</span>
-          <span style={{ fontSize: u(15), fontWeight: 500, color: t.muted, transition: tr }}>AI insight</span>
-        </div>
-        <div style={{ fontSize: u(17), lineHeight: 1.45, fontWeight: 500 }}>{insight}</div>
-        {/* tail towards the button */}
-        <div style={{ position: "absolute", left: u(30), bottom: u(-9), width: u(16), height: u(16), background: t.surface, borderRight: `${u(1.5)} solid ${t.border}`, borderBottom: `${u(1.5)} solid ${t.border}`, transform: "rotate(45deg)", transition: tr }} />
-      </div>
-      {/* floating button */}
-      <div
-        style={{
-          position: "absolute",
-          left: u(30),
-          bottom: u(30),
-          width: u(86),
-          height: u(86),
           borderRadius: "50%",
           background: t.surface,
           border: `${u(2)} solid ${t.border}`,
@@ -107,17 +78,33 @@ export function PulsyAssistant({ insight, show, dark = false }: { insight?: stri
           transition: tr,
         }}
       >
-        <Pulsy size={u(58)} />
+        <Pulsy size={u(56)} style={{ marginTop: u(-6) }} />
+      </div>
+      {/* "Ask" tag */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          bottom: 0,
+          transform: "translateX(-50%)",
+          height: u(30),
+          padding: `0 ${u(14)}`,
+          borderRadius: u(15),
+          background: PULSY_PURPLE,
+          color: "#fff",
+          fontFamily: "'Inter', sans-serif",
+          fontSize: u(16),
+          fontWeight: 600,
+          letterSpacing: u(0.2),
+          display: "flex",
+          alignItems: "center",
+          boxShadow: `0 0 0 ${u(3)} ${t.surface}`,
+          transition: `box-shadow ${THEME_MS}ms ease`,
+          whiteSpace: "nowrap",
+        }}
+      >
+        Ask
       </div>
     </div>
   );
 }
-
-/** Pulsy's line for each screen — taken from that screen's own insights. */
-export const PULSY_INSIGHTS: Record<string, string> = {
-  dashboard: "Retention rate is up 3.4% in the last 24 hours.",
-  retentions: "Players who completed the tutorial in their first session had 3.2x higher 30-day retention.",
-  players: "Peak concurrent users fall between 6–8 PM UTC — 41% of daily active users.",
-  features: "Players who use Battle Pass have 2.8x higher D30 retention than non-users.",
-  revenue: "Battle Pass users spend 40% more in total lifetime revenue than non-subscribers.",
-};

@@ -8,7 +8,7 @@ import { Enlargeable } from "./Enlargeable";
 import { PULSE } from "./pulseTokens";
 import { PulseScreenViz, VIZ_ASSETS, type VizScreen } from "./PulseScreenViz";
 import { useCurtainClear } from "./PageCurtain";
-import { PulsyAssistant, PULSY_INSIGHTS } from "./Pulsy";
+import { PulsyAssistant } from "./Pulsy";
 
 /**
  * Pulse case study — desktop Hero "product showcase".
@@ -53,15 +53,6 @@ const FADE = `opacity ${FADE_MS}ms ${PULSE.ease}`;
 
 /** One drawing of the composition at any width (the page and the lightbox share it). */
 function Showcase({ index, prev, width, baseSrc, vizKey, vizRun }: { index: number; prev: number | null; width: number; baseSrc: string; vizKey: number; vizRun: boolean | null }) {
-  const screenId: VizScreen = index === 0 ? "dashboard" : SCREENS[index - 1].viz;
-  // Pulsy's insight for the shown screen, once its charts have landed
-  const [bubble, setBubble] = useState(false);
-  useEffect(() => {
-    setBubble(false);
-    if (!vizRun) return;
-    const t = setTimeout(() => setBubble(true), 2300);
-    return () => clearTimeout(t);
-  }, [index, vizRun]);
   return (
     <div style={{ position: "relative", width, height: (width * H) / W, overflow: "hidden" }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: width === W ? undefined : `scale(${width / W})`, transformOrigin: "0 0" }}>
@@ -84,7 +75,8 @@ function Showcase({ index, prev, width, baseSrc, vizKey, vizRun }: { index: numb
           {/* Pulsy, the AI assistant: floating button at the app's bottom-left */}
           <div style={{ position: "absolute", left: 0, top: 0, width: 1949, height: 1567, transformOrigin: "0 0", transform: SCREEN_MATRIX, zIndex: 4 }}>
             <div style={{ position: "absolute", ...APP_BOX, containerType: "inline-size" } as React.CSSProperties}>
-              <PulsyAssistant insight={PULSY_INSIGHTS[screenId]} show={bubble} />
+              {/* raised a little here so the holding thumb in the photo doesn't cover it */}
+              <PulsyAssistant left={44} bottom={150} />
             </div>
           </div>
           {index === 0 && vizRun !== null && (
