@@ -4,6 +4,7 @@ import { useHomeFont } from "./useHomeFont";
 import { PersonalNote } from "./PersonalNote";
 import heroPosterTall from "@/imports/hero-poster-tall.webp";
 import { FilmPlayer } from "./FilmPlayer";
+import { HeroScrollIndicator } from "./HeroScrollIndicator";
 import CurvedTop from "./CurvedTop";
 import FooterCurve from "./FooterCurve";
 import { IntroStatement, ExpandingCard } from "./IntroStory";
@@ -291,6 +292,7 @@ function MobileHero({ nav }: { nav: React.ReactNode }) {
     <div className="m-hero-film relative w-full" style={{ height: "100svh", background: "#0b0b0b", overflow: "hidden" }}>
       {/* the starry still with the name (+ twinkling stars); no film */}
       <FilmPlayer film={{ poster: heroPosterTall, w: 1080, h: 1920, title: true, hills: heroHillsTall }} variant="mobile" />
+      <HeroScrollIndicator variant="mobile" />
       <div className="absolute left-0 top-0 w-full" style={{ zIndex: 2 }}>
         {nav}
       </div>

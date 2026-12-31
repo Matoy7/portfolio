@@ -3,6 +3,7 @@ import { FilmPlayer, type FilmFrame } from "./FilmPlayer";
 import { useTextScramble } from "./useTextScramble";
 import { useViewportWidth } from "./useViewportWidth";
 import HighlightMark from "./HighlightMark";
+import { HeroScrollIndicator } from "./HeroScrollIndicator";
 import heroPhoto from "@/imports/Frame_19__3_.png";
 
 interface Props {
@@ -278,6 +279,7 @@ export default function NewHero({ video, onNavigateAbout, onScrollContact, onScr
         </div>
         </>)}
       </div>
+      {video && <HeroScrollIndicator variant="desktop" />}
     </div>
   );
 }
