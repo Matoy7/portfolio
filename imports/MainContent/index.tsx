@@ -5,7 +5,6 @@ import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-d.svg";
 import decorSolution from "@/imports/CurioDecor/curio-decor-solution-d.json";
 import { CurioDecor } from "@/app/CurioDecor";
 import { ImageSequence, SequenceFrames } from "@/app/CurioScrollSequence";
-import danaFrame1 from "@/imports/CurioDecor/curio-decor-dana-1.webp";
 import danaFrame2 from "@/imports/CurioDecor/curio-decor-dana-2.webp";
 import danaFrame3 from "@/imports/CurioDecor/curio-decor-dana-3.webp";
 import svgPaths from "./svg-ty8cwiye9b";
@@ -165,8 +164,8 @@ function Frame5() {
   return (
     <ImageSequence className="h-[745px] relative shrink-0 w-[696.269px]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none" data-motion="illustration">
-        {/* image sequence: examining the toy → reaching for the mug → lifting it (wheel over the image) */}
-        <SequenceFrames frames={[danaFrame1, danaFrame2, danaFrame3]} className="absolute h-full left-[0.49%] max-w-none top-[0.03%] w-[95.5%]" />
+        {/* image swap on scroll: default pose → holding the mug */}
+        <SequenceFrames frames={[danaFrame2, danaFrame3]} className="absolute h-full left-[0.49%] max-w-none top-[0.03%] w-[95.5%]" />
       </div>
     </ImageSequence>
   );
