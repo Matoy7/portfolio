@@ -1,80 +1,85 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { haltSmoothScroll } from "./smoothScroll";
 
 /**
- * Scroll-driven image sequence (Dana Shara, Curio case study).
+ * Dana Shara image sequence (Curio case study): toy → reaching for the mug → lifting it.
  *
- * <ScrollPin> holds its block in place (sticky-style, centred in the viewport)
- * while the page scrolls through an extra distance below it, and reports the
- * progress 0→1. <SequenceFrames> crossfades its frames from that progress.
+ * The interaction is isolated to the image container — nothing else on the
+ * page moves, and no layout space is added:
  *
- * The artboard is a scaled, transformed Figma export, so CSS `position: sticky`
- * is not reliable here; the pin is done with a translate driven by the scroll
- * position (transform only — no layout change while scrolling). The extra
- * distance is real layout space added under the block, and the page's
- * background decorations below it are shifted by the same amount through the
- * --seq-shift CSS variable (see CurioDecor's shift props).
+ *  - Mouse / trackpad: wheel events *over the image* drive the sequence while
+ *    (most of) the image is on screen. Scrolling down plays 1→2→3, up reverses it.
+ *    Only those wheel events are claimed (preventDefault on this element, which
+ *    the site's smooth scroll respects); at frame 3 going down, or frame 1 going
+ *    up, the wheel is left alone and the page scrolls normally. Wheel anywhere
+ *    else on the page is never touched.
+ *  - Touch: no locking — the sequence follows the image's own passage through
+ *    the viewport as the page is scrolled naturally.
+ *  - prefers-reduced-motion: frame 1 only.
  *
- * prefers-reduced-motion: no pin, no extra space, the first frame only.
+ * Frames crossfade (both visible during a transition), driven by a smoothed
+ * progress value so wheel steps never cause jumps.
  */
 type Sub = (p: number) => void;
 const Ctx = createContext<{ subscribe: (fn: Sub) => () => void } | null>(null);
 
-const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WHEEL_RANGE = 1100; // wheel delta (px) for the whole sequence
+const SMOOTH = 0.14; // per-frame easing of the displayed progress
 
-export function ScrollPin({ height, extraVh = 1.15, varHost, className, children }: {
-  height: number; // the pinned block's height (artboard px)
-  extraVh?: number; // scroll distance of the sequence, in viewport heights
-  varHost: string; // selector of the ancestor that receives --seq-shift
-  className?: string;
-  children: ReactNode;
-}) {
-  const outer = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
+export function ImageSequence({ className, style, children }: { className?: string; style?: CSSProperties; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
   const subs = useRef(new Set<Sub>());
-  const [extra, setExtra] = useState(0); // artboard px
-  const extraRef = useRef(0);
-
-  // extra scroll distance: extraVh × viewport height, in artboard units
-  useLayoutEffect(() => {
-    if (reduced()) return;
-    const el = outer.current!;
-    const measure = () => {
-      const s = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1;
-      const e = Math.round((window.innerHeight * extraVh) / s);
-      extraRef.current = e;
-      setExtra((o) => (Math.abs(o - e) < 2 ? o : e));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [extraVh]);
-
-  useLayoutEffect(() => {
-    const host = outer.current?.closest<HTMLElement>(varHost);
-    host?.style.setProperty("--seq-shift", `${extra}px`);
-  }, [extra, varHost]);
 
   useEffect(() => {
-    if (reduced()) return;
-    const el = outer.current!;
+    const el = box.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    let target = 0;
+    let shown = 0;
     let raf = 0;
-    let last = -1;
-    const update = () => {
+    const emit = () => subs.current.forEach((fn) => fn(shown));
+    const tick = () => {
       raf = 0;
-      const e = extraRef.current;
-      if (!e) return;
-      const s = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1;
-      const top = el.getBoundingClientRect().top;
-      const blockH = height * s;
-      const y0 = Math.max(0, (window.innerHeight - blockH) / 2); // pinned position: centred
-      const p = Math.min(1, Math.max(0, (y0 - top) / (e * s)));
-      if (Math.abs(p - last) < 0.0005) return;
-      last = p;
-      if (inner.current) inner.current.style.transform = p > 0 ? `translate3d(0, ${p * e}px, 0)` : "";
-      subs.current.forEach((fn) => fn(p));
+      shown += (target - shown) * SMOOTH;
+      if (Math.abs(target - shown) < 0.001) shown = target;
+      emit();
+      if (shown !== target) raf = requestAnimationFrame(tick);
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+    if (fine) {
+      let lastClaim = 0;
+      const onWheel = (e: WheelEvent) => {
+        if (e.ctrlKey) return; // pinch-zoom
+        const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+        if (!dy) return;
+        // only while (most of) the image is on screen
+        const r = el.getBoundingClientRect();
+        const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        if (visible < r.height * 0.75) return;
+        if ((dy > 0 && target >= 1) || (dy < 0 && target <= 0)) return; // ends: let the page scroll
+        e.preventDefault();
+        // the wheel now drives the image: stop any page glide still in progress
+        if (performance.now() - lastClaim > 400) haltSmoothScroll();
+        lastClaim = performance.now();
+        target = Math.min(1, Math.max(0, target + dy / WHEEL_RANGE));
+        kick();
+      };
+      el.addEventListener("wheel", onWheel, { passive: false });
+      return () => { el.removeEventListener("wheel", onWheel); cancelAnimationFrame(raf); };
+    }
+
+    // touch: follow the image's passage through the viewport (no locking)
+    const onScroll = () => {
+      const r = el.getBoundingClientRect();
+      const c = r.top + r.height / 2;
+      const vh = window.innerHeight;
+      target = Math.min(1, Math.max(0, (vh * 0.82 - c) / (vh * 0.6)));
+      kick();
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -82,7 +87,7 @@ export function ScrollPin({ height, extraVh = 1.15, varHost, className, children
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [height, extra]);
+  }, []);
 
   const api = useRef({
     subscribe: (fn: Sub) => {
@@ -93,8 +98,8 @@ export function ScrollPin({ height, extraVh = 1.15, varHost, className, children
 
   return (
     <Ctx.Provider value={api}>
-      <div ref={outer} className={className} style={{ position: "relative", width: "100%", paddingBottom: extra }}>
-        <div ref={inner} style={{ willChange: extra ? "transform" : undefined }}>{children}</div>
+      <div ref={box} className={className} style={style} data-image-sequence="">
+        {children}
       </div>
     </Ctx.Provider>
   );
@@ -107,10 +112,9 @@ const ramp = (p: number, a: number, b: number) => {
 };
 
 /**
- * Crossfading frames, all at the same size and position (no movement).
- * 1→2 over the first part of the scroll, 2→3 over the second, with a short
- * hold on each pose. The frame underneath stays opaque while the next one
- * fades in and only then fades out, so the image never thins out mid-fade.
+ * The frames, stacked at identical size/position. Transition 1→2 over the first
+ * half of the progress, 2→3 over the second (short holds between): the incoming
+ * frame fades in while the outgoing one fades out, overlapping in the middle.
  */
 export function SequenceFrames({ frames, className, style, alt }: { frames: string[]; className: string; style?: CSSProperties; alt?: string }) {
   const ctx = useContext(Ctx);
@@ -118,9 +122,9 @@ export function SequenceFrames({ frames, className, style, alt }: { frames: stri
   useEffect(() => {
     if (!ctx) return;
     const apply = (p: number) => {
-      const a = ramp(p, 0.12, 0.46); // 1 → 2
-      const b = ramp(p, 0.56, 0.9); // 2 → 3
-      const op = [1 - ramp(a, 0.55, 1), a * (1 - ramp(b, 0.55, 1)), b];
+      const a = ramp(p, 0.08, 0.46); // 1 → 2
+      const b = ramp(p, 0.54, 0.92); // 2 → 3
+      const op = [1 - ramp(a, 0.3, 1), ramp(a, 0, 0.7) * (1 - ramp(b, 0.3, 1)), ramp(b, 0, 0.7)];
       refs.current.forEach((img, i) => { if (img) img.style.opacity = String(op[i] ?? 0); });
     };
     apply(0);

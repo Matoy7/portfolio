@@ -61,8 +61,7 @@ export function CurioMotion({ compact }: { compact: boolean }) {
       // a decoration that is cropped away (outside its svg / clipping box) stays as is
       const visibleIn = (el: Element) => {
         const r = el.getBoundingClientRect();
-        const sb = el.closest("svg")!.getBoundingClientRect();
-        let box = { left: sb.left, right: sb.right, top: sb.top, bottom: Infinity } as DOMRect; // shifted pieces may sit below the svg box
+        let box = el.closest("svg")!.getBoundingClientRect();
         const clip = el.closest("svg")!.parentElement?.getBoundingClientRect();
         if (clip) box = { left: Math.max(box.left, clip.left), right: Math.min(box.right, clip.right), top: Math.max(box.top, clip.top), bottom: Math.min(box.bottom, clip.bottom) } as DOMRect;
         return r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom;

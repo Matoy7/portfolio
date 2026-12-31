@@ -4,7 +4,7 @@ import decorHero from "@/imports/CurioDecor/curio-decor-hero-d.webp";
 import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-d.svg";
 import decorSolution from "@/imports/CurioDecor/curio-decor-solution-d.json";
 import { CurioDecor } from "@/app/CurioDecor";
-import { ScrollPin, SequenceFrames } from "@/app/CurioScrollSequence";
+import { ImageSequence, SequenceFrames } from "@/app/CurioScrollSequence";
 import danaFrame1 from "@/imports/CurioDecor/curio-decor-dana-1.webp";
 import danaFrame2 from "@/imports/CurioDecor/curio-decor-dana-2.webp";
 import danaFrame3 from "@/imports/CurioDecor/curio-decor-dana-3.webp";
@@ -163,12 +163,12 @@ function MainProblem() {
 
 function Frame5() {
   return (
-    <div className="h-[745px] relative shrink-0 w-[696.269px]">
+    <ImageSequence className="h-[745px] relative shrink-0 w-[696.269px]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none" data-motion="illustration">
-        {/* scroll sequence: examining the toy → reaching for the mug → lifting it */}
+        {/* image sequence: examining the toy → reaching for the mug → lifting it (wheel over the image) */}
         <SequenceFrames frames={[danaFrame1, danaFrame2, danaFrame3]} className="absolute h-full left-[0.49%] max-w-none top-[0.03%] w-[95.5%]" />
       </div>
-    </div>
+    </ImageSequence>
   );
 }
 
@@ -220,15 +220,6 @@ function Frame4() {
         </div>
       </div>
     </div>
-  );
-}
-
-/** the quote row, held in place while the Dana image sequence plays */
-function Frame4Pinned() {
-  return (
-    <ScrollPin height={809} varHost='[data-name="Main content"]'>
-      <Frame4 />
-    </ScrollPin>
   );
 }
 
@@ -335,10 +326,10 @@ function Frame3() {
   return (
     <div className="content-stretch flex flex-col items-center justify-end relative shrink-0">
       <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[#fdf2eb]">
-        <CurioDecor data={decorSolution} fit="stretch" className="absolute left-0 max-w-none w-full" style={{ top: -69.19, height: 2466.48 }} shiftFrom={881.7} shiftScale={0.57248} />
+        <CurioDecor data={decorSolution} fit="stretch" className="absolute h-[117.62%] left-0 max-w-none top-[-3.3%] w-full" />
       </div>
       <MainProblem />
-      <Frame4Pinned />
+      <Frame4 />
       <MainProblem1 />
     </div>
   );
