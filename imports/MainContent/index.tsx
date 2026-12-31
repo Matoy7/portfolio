@@ -1,3 +1,4 @@
+import { CurioHeroFit } from "@/app/CurioHeroFit";
 import { CurioDemoDesktop } from "@/app/CurioDemoSection";
 import decorHero from "@/imports/CurioDecor/curio-decor-hero-d.webp";
 import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-d.svg";
@@ -30,7 +31,7 @@ function Paragraph() {
 
 function Frame9() {
   return (
-    <div className="absolute content-stretch flex flex-col gap-[24px] items-start left-[772px] top-[473px]">
+    <div className="ch-copy absolute content-stretch flex flex-col gap-[24px] items-start left-[772px] top-[473px]">
       <Heading1 />
       <Paragraph />
     </div>
@@ -39,19 +40,15 @@ function Frame9() {
 
 function Frame78() {
   return (
-    <div className="h-[1063px] relative shrink-0 w-[1920px]">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[100.75%] left-0 max-w-none top-0 w-full" src={decorHero} />
-        <img alt="" className="absolute h-[100.75%] left-0 max-w-none top-0 w-full" src={decorHeroSvg} />
-      </div>
+    <CurioHeroFit layers={[decorHero, decorHeroSvg]}>
       <Frame9 />
-      <p className="[word-break:break-word] absolute font-['Quicksand',sans-serif] font-medium leading-[normal] left-[772px] text-[#1e3a5f] text-[25px] top-[956px] whitespace-nowrap" dir="auto">
+      <p className="ch-credit [word-break:break-word] absolute font-['Quicksand',sans-serif] font-medium leading-[normal] left-[772px] text-[#1e3a5f] text-[25px] top-[956px] whitespace-nowrap" dir="auto">
         UX UI • Curio E Commerce • Yotam Eliraz
       </p>
-      <div className="absolute h-[709px] left-[264px] top-[362px] w-[434px]" data-name="MOCUP 123 1">
+      <div className="ch-phone absolute h-[709px] left-[264px] top-[362px] w-[434px]" data-name="MOCUP 123 1">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgMocup1231} />
       </div>
-    </div>
+    </CurioHeroFit>
   );
 }
 
