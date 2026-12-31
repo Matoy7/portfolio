@@ -1,9 +1,10 @@
 import { CurioDemoMobile } from "@/app/CurioDemoSection";
+import decorHero from "@/imports/CurioDecor/curio-decor-hero-m.webp";
+import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-m.svg";
+import decorSolutionSvg from "@/imports/CurioDecor/curio-decor-solution-m.svg";
 import svgPaths from "./svg-plldh6moh1";
-import imgContainer from "./fbbc92639fa15cf59f05c24e9e14ffc983e783ed.png";
 import imgImageCurioAppMockup from "./529ad3cfe58aab9c9add0ed7f3208e3c7cdc7a92.png";
 import imgFrame134 from "./f70d5818bf33df8ad5ce7d68559ef2ee32338bdd.png";
-import imgFrame143 from "./7b0a7f1180f3b4f8af29429acfb952135e99bfab.png";
 import imgImageDanaSharaCurioUser from "./7af0b0d4c57b9425187030e67df69e2cc319d596.png";
 import imgImage from "./ab748f8930d4532186a921dec87de8d419b55d05.png";
 
@@ -32,7 +33,8 @@ function Container() {
   return (
     <div className="h-[449.156px] relative shrink-0 w-[375px]" data-name="Container">
       <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-full left-[-112.59%] max-w-none top-[14.57%] w-[216.34%]" src={imgContainer} />
+        <img alt="" className="absolute h-full left-[-112.59%] max-w-none top-[14.57%] w-[216.34%]" src={decorHero} />
+        <img alt="" className="absolute h-full left-[-112.59%] max-w-none top-[14.57%] w-[216.34%]" src={decorHeroSvg} />
       </div>
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-start justify-center pt-[8px] relative size-full">
         <ImageCurioAppMockup />
@@ -303,7 +305,8 @@ function OurSolution() {
 function Frame48() {
   return (
     <div className="relative shrink-0 w-full">
-      <img alt="" className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame143} />
+      <div aria-hidden className="absolute inset-0 pointer-events-none bg-[#fef4ec]" />
+      <img alt="" className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 max-w-none object-cover pointer-events-none size-full" src={decorSolutionSvg} />
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
         <MainProblem />
         <UserQuote />

@@ -1,8 +1,9 @@
 import { CurioDemoDesktop } from "@/app/CurioDemoSection";
+import decorHero from "@/imports/CurioDecor/curio-decor-hero-d.webp";
+import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-d.svg";
+import decorSolutionSvg from "@/imports/CurioDecor/curio-decor-solution-d.svg";
 import svgPaths from "./svg-ty8cwiye9b";
-import imgFrame106 from "./21eb2353986544ef27da0953e2aa53d3195422bf.png";
 import imgMocup1231 from "./529ad3cfe58aab9c9add0ed7f3208e3c7cdc7a92.png";
-import imgFrame3 from "./cb0b23cfc55dbc9154a9283ddd2b534a147a99bd.png";
 import imgFrame5 from "./7af0b0d4c57b9425187030e67df69e2cc319d596.png";
 
 function Heading1() {
@@ -40,7 +41,8 @@ function Frame78() {
   return (
     <div className="h-[1063px] relative shrink-0 w-[1920px]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[100.75%] left-0 max-w-none top-0 w-full" src={imgFrame106} />
+        <img alt="" className="absolute h-[100.75%] left-0 max-w-none top-0 w-full" src={decorHero} />
+        <img alt="" className="absolute h-[100.75%] left-0 max-w-none top-0 w-full" src={decorHeroSvg} />
       </div>
       <Frame9 />
       <p className="[word-break:break-word] absolute font-['Quicksand',sans-serif] font-medium leading-[normal] left-[772px] text-[#1e3a5f] text-[25px] top-[956px] whitespace-nowrap" dir="auto">
@@ -321,8 +323,8 @@ function MainProblem1() {
 function Frame3() {
   return (
     <div className="content-stretch flex flex-col items-center justify-end relative shrink-0">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[117.62%] left-0 max-w-none top-[-3.3%] w-full" src={imgFrame3} />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[#fdf2eb]">
+        <img alt="" className="absolute h-[117.62%] left-0 max-w-none top-[-3.3%] w-full" src={decorSolutionSvg} />
       </div>
       <MainProblem />
       <Frame4 />
