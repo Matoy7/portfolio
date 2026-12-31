@@ -22,7 +22,15 @@ export type DecorItem = {
 };
 export type DecorData = { w: number; h: number; items: DecorItem[] };
 
-export function CurioDecor({ data: raw, className, fit }: { data: unknown; className?: string; fit: "stretch" | "cover" }) {
+export function CurioDecor({ data: raw, className, fit, style, shiftFrom, shiftScale = 1 }: {
+  data: unknown;
+  className?: string;
+  fit: "stretch" | "cover";
+  style?: React.CSSProperties;
+  /** decorations below this y (viewBox units) move down by var(--seq-shift) × shiftScale (the scroll sequence's added space) */
+  shiftFrom?: number;
+  shiftScale?: number;
+}) {
   const data = raw as DecorData;
   const uid = useId().replace(/:/g, "");
   return (
@@ -31,6 +39,8 @@ export function CurioDecor({ data: raw, className, fit }: { data: unknown; class
       className={className}
       viewBox={`0 0 ${data.w} ${data.h}`}
       preserveAspectRatio={fit === "cover" ? "xMidYMid slice" : "none"}
+      // shifted pieces may sit below the box: let them overflow downwards only
+      style={shiftFrom !== undefined ? { ...style, overflow: "visible", clipPath: "inset(0 0 -100000px 0)" } : style}
       data-curio-decor=""
     >
       <defs>
@@ -42,18 +52,25 @@ export function CurioDecor({ data: raw, className, fit }: { data: unknown; class
           ) : null,
         )}
       </defs>
-      {data.items.map((it, i) => (
-        <path
-          key={i}
-          d={it.d}
-          fill={it.fill}
-          data-decor={it.k}
-          data-decor-index={i}
-          {...(it.k === "trail" && it.line ? { mask: `url(#${uid}-t${i})`, "data-star": it.star ?? "" } : {})}
-          {...(it.afterTrail ? { "data-after-trail": "" } : {})}
-          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-        />
-      ))}
+      {data.items.map((it, i) => {
+        const path = (
+          <path
+            key={i}
+            d={it.d}
+            fill={it.fill}
+            data-decor={it.k}
+            data-decor-index={i}
+            {...(it.k === "trail" && it.line ? { mask: `url(#${uid}-t${i})`, "data-star": it.star ?? "" } : {})}
+            {...(it.afterTrail ? { "data-after-trail": "" } : {})}
+            style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
+          />
+        );
+        return shiftFrom !== undefined && it.cy > shiftFrom ? (
+          <g key={i} style={{ transform: `translateY(calc(var(--seq-shift, 0px) * ${shiftScale}))` }}>{path}</g>
+        ) : (
+          path
+        );
+      })}
     </svg>
   );
 }

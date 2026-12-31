@@ -3,10 +3,13 @@ import decorHero from "@/imports/CurioDecor/curio-decor-hero-m.webp";
 import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-m.svg";
 import decorSolution from "@/imports/CurioDecor/curio-decor-solution-m.json";
 import { CurioDecor } from "@/app/CurioDecor";
+import { ScrollPin, SequenceFrames } from "@/app/CurioScrollSequence";
+import danaFrame1 from "@/imports/CurioDecor/curio-decor-dana-1.webp";
+import danaFrame2 from "@/imports/CurioDecor/curio-decor-dana-2.webp";
+import danaFrame3 from "@/imports/CurioDecor/curio-decor-dana-3.webp";
 import svgPaths from "./svg-plldh6moh1";
 import imgImageCurioAppMockup from "./529ad3cfe58aab9c9add0ed7f3208e3c7cdc7a92.png";
 import imgFrame134 from "./f70d5818bf33df8ad5ce7d68559ef2ee32338bdd.png";
-import imgImageDanaSharaCurioUser from "./7af0b0d4c57b9425187030e67df69e2cc319d596.png";
 import imgImage from "./ab748f8930d4532186a921dec87de8d419b55d05.png";
 
 function ImageCurioAppMockup() {
@@ -146,8 +149,9 @@ function MainProblem() {
 function ImageDanaSharaCurioUser() {
   return (
     <div className="h-[268px] relative shrink-0 w-full" data-name="Image (Dana Shara, Curio user)">
-      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[166.49%] left-[2.86%] max-w-none top-[-21.05%] w-[104.46%]" data-motion="illustration" src={imgImageDanaSharaCurioUser} />
+      <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none" data-motion="illustration">
+        {/* scroll sequence: examining the toy → reaching for the mug → lifting it */}
+        <SequenceFrames frames={[danaFrame1, danaFrame2, danaFrame3]} className="absolute h-[166.49%] left-[2.86%] max-w-none top-[-21.05%] w-[110.94%]" />
       </div>
     </div>
   );
@@ -223,7 +227,9 @@ function Container4() {
 function UserQuote() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="UserQuote">
-      <Container3 />
+      <ScrollPin height={280} varHost='[data-name="App"]'>
+        <Container3 />
+      </ScrollPin>
       <Container4 />
     </div>
   );
@@ -307,7 +313,7 @@ function Frame48() {
   return (
     <div className="relative shrink-0 w-full">
       <div aria-hidden className="absolute inset-0 pointer-events-none bg-[#fef4ec]" />
-      <CurioDecor data={decorSolution} fit="cover" className="absolute inset-0 pointer-events-none size-full" />
+      <CurioDecor data={decorSolution} fit="cover" className="absolute left-0 top-0 pointer-events-none w-full" style={{ height: 1136.78 }} shiftFrom={1010.6} shiftScale={1.6221} />
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
         <MainProblem />
         <UserQuote />
