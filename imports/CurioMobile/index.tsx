@@ -1,7 +1,8 @@
 import { CurioDemoMobile } from "@/app/CurioDemoSection";
 import decorHero from "@/imports/CurioDecor/curio-decor-hero-m.webp";
 import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-m.svg";
-import decorSolutionSvg from "@/imports/CurioDecor/curio-decor-solution-m.svg";
+import decorSolution from "@/imports/CurioDecor/curio-decor-solution-m.json";
+import { CurioDecor } from "@/app/CurioDecor";
 import svgPaths from "./svg-plldh6moh1";
 import imgImageCurioAppMockup from "./529ad3cfe58aab9c9add0ed7f3208e3c7cdc7a92.png";
 import imgFrame134 from "./f70d5818bf33df8ad5ce7d68559ef2ee32338bdd.png";
@@ -146,7 +147,7 @@ function ImageDanaSharaCurioUser() {
   return (
     <div className="h-[268px] relative shrink-0 w-full" data-name="Image (Dana Shara, Curio user)">
       <div className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[166.49%] left-[2.86%] max-w-none top-[-21.05%] w-[104.46%]" src={imgImageDanaSharaCurioUser} />
+        <img alt="" className="absolute h-[166.49%] left-[2.86%] max-w-none top-[-21.05%] w-[104.46%]" data-motion="illustration" src={imgImageDanaSharaCurioUser} />
       </div>
     </div>
   );
@@ -306,7 +307,7 @@ function Frame48() {
   return (
     <div className="relative shrink-0 w-full">
       <div aria-hidden className="absolute inset-0 pointer-events-none bg-[#fef4ec]" />
-      <img alt="" className="absolute bg-clip-padding border-0 border-[transparent] border-solid inset-0 max-w-none object-cover pointer-events-none size-full" src={decorSolutionSvg} />
+      <CurioDecor data={decorSolution} fit="cover" className="absolute inset-0 pointer-events-none size-full" />
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
         <MainProblem />
         <UserQuote />
@@ -347,7 +348,7 @@ function WhatCurioOffers() {
 function Image() {
   return (
     <div className="h-[203.097px] relative shrink-0 w-full" data-name="Image">
-      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
+      <img alt="" data-motion="illustration" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
     </div>
   );
 }

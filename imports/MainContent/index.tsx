@@ -2,7 +2,8 @@ import { CurioHeroFit } from "@/app/CurioHeroFit";
 import { CurioDemoDesktop } from "@/app/CurioDemoSection";
 import decorHero from "@/imports/CurioDecor/curio-decor-hero-d.webp";
 import decorHeroSvg from "@/imports/CurioDecor/curio-decor-hero-d.svg";
-import decorSolutionSvg from "@/imports/CurioDecor/curio-decor-solution-d.svg";
+import decorSolution from "@/imports/CurioDecor/curio-decor-solution-d.json";
+import { CurioDecor } from "@/app/CurioDecor";
 import svgPaths from "./svg-ty8cwiye9b";
 import imgMocup1231 from "./529ad3cfe58aab9c9add0ed7f3208e3c7cdc7a92.png";
 import imgFrame5 from "./7af0b0d4c57b9425187030e67df69e2cc319d596.png";
@@ -161,7 +162,7 @@ function Frame5() {
   return (
     <div className="h-[745px] relative shrink-0 w-[696.269px]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-full left-[0.49%] max-w-none top-[0.03%] w-[89.92%]" src={imgFrame5} />
+        <img alt="" data-motion="illustration" className="absolute h-full left-[0.49%] max-w-none top-[0.03%] w-[89.92%]" src={imgFrame5} />
       </div>
     </div>
   );
@@ -321,7 +322,7 @@ function Frame3() {
   return (
     <div className="content-stretch flex flex-col items-center justify-end relative shrink-0">
       <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[#fdf2eb]">
-        <img alt="" className="absolute h-[117.62%] left-0 max-w-none top-[-3.3%] w-full" src={decorSolutionSvg} />
+        <CurioDecor data={decorSolution} fit="stretch" className="absolute h-[117.62%] left-0 max-w-none top-[-3.3%] w-full" />
       </div>
       <MainProblem />
       <Frame4 />
